@@ -1,0 +1,106 @@
+"""The Pantry: the app's in-memory food repository.
+
+Loads `FoodItem`s from any set of sources, then offers the two things the
+nutrition pillar needs from its data layer:
+
+  * search  — find a food by name (build-your-own: "add chicken breast")
+  * toggle  — enable/disable foods so a later recommender only suggests what
+              you'll actually eat (the spec's on/off foods). Build-your-own
+              ignores the flags; they're here so step 3 can lean on them.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Iterable
+
+from .schema import FoodItem
+from .sources.base import FoodSource
+from .sources.off import OffAdapter
+from .sources.usda import UsdaAdapter
+
+
+def _tokens(text: str) -> list[str]:
+    return [t for t in re.split(r"[^a-z0-9]+", text.lower()) if t]
+
+
+def _score(query_tokens: list[str], name: str) -> float:
+    """Cheap word-level relevance: full-word matches score highest, word-prefix
+    matches (plurals, 'oat' -> 'Oats') a bit less. Matching whole words rather
+    than raw substrings avoids nonsense like 'oil' hitting 'hard-bOILed'."""
+    name_tokens = _tokens(name)
+    name_set = set(name_tokens)
+    score = 0.0
+    for q in query_tokens:
+        if q in name_set:
+            score += 2.0
+        elif any(w.startswith(q) for w in name_tokens):
+            score += 1.0
+    return score
+
+
+class Pantry:
+    def __init__(self, sources: Iterable[FoodSource]) -> None:
+        self._items: dict[str, FoodItem] = {}
+        self._enabled: set[str] = set()
+        for source in sources:
+            for item in source.load():
+                self._items[item.id] = item
+                self._enabled.add(item.id)
+
+    @classmethod
+    def from_usda(cls, path=None) -> "Pantry":
+        """Convenience: a pantry backed by the bundled USDA snapshot."""
+        return cls([UsdaAdapter(path)])
+
+    @classmethod
+    def from_default(cls) -> "Pantry":
+        """A pantry merging every bundled source — USDA whole foods + OFF branded.
+        Ids are namespaced per source, so the same food from two sources coexists."""
+        return cls([UsdaAdapter(), OffAdapter()])
+
+    # -- access -------------------------------------------------------------
+    def __len__(self) -> int:
+        return len(self._items)
+
+    def all(self) -> list[FoodItem]:
+        return list(self._items.values())
+
+    def get(self, food_id: str) -> FoodItem:
+        try:
+            return self._items[food_id]
+        except KeyError:
+            raise KeyError(f"no food with id {food_id!r} in pantry") from None
+
+    def search(
+        self, query: str, limit: int = 10, enabled_only: bool = False
+    ) -> list[FoodItem]:
+        q = _tokens(query)
+        if not q:
+            return []
+        pool = self.enabled() if enabled_only else self.all()
+        scored = [(s, it) for it in pool if (s := _score(q, it.name)) > 0]
+        scored.sort(key=lambda t: (-t[0], len(t[1].name), t[1].name.lower()))
+        return [it for _, it in scored[:limit]]
+
+    def find(self, query: str, enabled_only: bool = False) -> FoodItem:
+        """Best single match — handy for scripting build-your-own by name."""
+        hits = self.search(query, limit=1, enabled_only=enabled_only)
+        if not hits:
+            raise LookupError(f"no food matches {query!r}")
+        return hits[0]
+
+    # -- toggles ------------------------------------------------------------
+    def enable(self, food_id: str) -> None:
+        self.get(food_id)  # validate existence
+        self._enabled.add(food_id)
+
+    def disable(self, food_id: str) -> None:
+        self.get(food_id)
+        self._enabled.discard(food_id)
+
+    def is_enabled(self, food_id: str) -> bool:
+        return food_id in self._enabled
+
+    def enabled(self) -> list[FoodItem]:
+        return [self._items[i] for i in self._items if i in self._enabled]

@@ -1,0 +1,14 @@
+# Render blueprint — deploy the bbapp web app from the Dockerfile.
+# Connect this repo at https://dashboard.render.com/blueprints and Render does
+# the rest. (Equivalent one-liners exist for Railway/Fly — see the README.)
+services:
+  - type: web
+    name: bbapp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    # NOTE: the free plan has an ephemeral filesystem, so the SQLite db resets on
+    # redeploy/restart. Attach a Render Disk (or move to managed Postgres) for
+    # durable logs/workouts.

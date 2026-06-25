@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime state written by the web app (not source).
+bbapp/web/data/*.db

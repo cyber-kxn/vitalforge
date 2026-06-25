@@ -1,0 +1,8 @@
+# Keep the image lean and avoid baking in runtime state.
+**/__pycache__/
+*.pyc
+prototypes/
+bbapp/tests/
+bbapp/web/data/*.db
+.claude/
+*.md

@@ -1,0 +1,260 @@
+"""Tests for nutrition step 2: USDA adapter, pantry, build-your-own, logging.
+
+Run:  python -m bbapp.tests.test_nutrition     (self-runs; also pytest-compatible)
+"""
+
+from __future__ import annotations
+
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+from bbapp.foods import Pantry
+from bbapp.foods.schema import FoodItem
+from bbapp.foods.sources import OffAdapter, UsdaAdapter
+from bbapp.macros import FEASIBLE_TOL, MacroTargets, targets_from_calories
+from bbapp.planner import (
+    LogBook,
+    build_your_own,
+    portions_macros,
+    recommend_day,
+    role_of,
+    round_portions,
+)
+
+PANTRY = Pantry.from_usda()
+TARGETS = targets_from_calories(2400, protein_pct=35, carb_pct=40, fat_pct=25)
+
+
+# -- adapter / schema -------------------------------------------------------
+def test_adapter_loads_and_normalises():
+    items = UsdaAdapter().load()
+    assert len(items) >= 10, "expected a meaningful bundled sample"
+    for it in items:
+        assert it.id.startswith("usda:")
+        assert it.protein >= 0 and it.carb >= 0 and it.fat >= 0
+        assert it.kcal > 0
+        assert it.typical_serving_g > 0
+
+
+def test_chicken_maps_to_sane_macros():
+    # The nutrient-id mapping must land protein high, carb ~0 for chicken breast.
+    chicken = PANTRY.find("chicken breast")
+    assert chicken.protein > 20, chicken
+    assert chicken.carb < 5, chicken
+    assert chicken.fat < 15, chicken
+
+
+def test_ids_are_unique():
+    ids = [it.id for it in PANTRY.all()]
+    assert len(ids) == len(set(ids))
+
+
+def test_to_solver_food_preserves_macros():
+    item = PANTRY.find("olive oil")
+    f = item.to_solver_food()
+    assert (f.protein, f.carb, f.fat) == (item.protein, item.carb, item.fat)
+    assert f.typical_serving == item.typical_serving_g
+
+
+# -- pantry search / toggle -------------------------------------------------
+def test_search_finds_by_name():
+    assert any("rice" in it.name.lower() for it in PANTRY.search("rice"))
+    assert PANTRY.search("") == []  # empty query -> no guesses
+
+
+def test_toggle_excludes_from_enabled_only():
+    item = PANTRY.find("broccoli")
+    assert PANTRY.is_enabled(item.id)
+    PANTRY.disable(item.id)
+    try:
+        assert item.id not in {h.id for h in PANTRY.search("broccoli", enabled_only=True)}
+        assert any(h.id == item.id for h in PANTRY.search("broccoli"))  # still found w/o filter
+    finally:
+        PANTRY.enable(item.id)
+    assert PANTRY.is_enabled(item.id)
+
+
+# -- build-your-own (the solver, via real foods) ----------------------------
+def test_build_your_own_hits_target():
+    picks = [PANTRY.find(q) for q in
+             ("chicken breast", "rice white cooked", "olive oil", "broccoli")]
+    plan = build_your_own(picks, TARGETS)
+    assert plan.feasible, plan.report()
+    assert plan.max_pct_error < FEASIBLE_TOL * 100, plan.report()
+
+
+def test_build_your_own_respects_bounds():
+    picks = [PANTRY.find(q) for q in
+             ("chicken breast", "rice white cooked", "olive oil", "broccoli")]
+    # cap olive oil (index 2) at 10 g
+    plan = build_your_own(picks, TARGETS, upper=[1000, 1000, 10, 1000])
+    assert plan.foods[2].grams <= 10 + 1e-6
+
+
+# -- logging ----------------------------------------------------------------
+def _plan():
+    picks = [PANTRY.find(q) for q in
+             ("chicken breast", "rice white cooked", "olive oil", "broccoli")]
+    return build_your_own(picks, TARGETS)
+
+
+def test_eat_as_planned_matches_plan():
+    book = LogBook()
+    book.record_plan(_plan(), "2026-06-25")
+    book.eat_as_planned("2026-06-25")
+    day = book.days["2026-06-25"]
+    assert np.allclose(day.eaten_macros(), day.planned_macros(), atol=1e-6)
+
+
+def test_eating_extra_increases_eaten_macros():
+    book = LogBook()
+    book.record_plan(_plan(), "2026-06-25")
+    book.eat_as_planned("2026-06-25")
+    base = book.days["2026-06-25"].eaten_kcal()
+    book.eat("2026-06-25", PANTRY.find("peanut butter"), 40)
+    assert book.days["2026-06-25"].eaten_kcal() > base
+
+
+def test_eat_before_plan_raises():
+    book = LogBook()
+    try:
+        book.eat("2026-06-25", PANTRY.find("broccoli"), 100)
+    except KeyError:
+        return
+    raise AssertionError("expected KeyError eating before a plan is recorded")
+
+
+def test_logbook_save_load_roundtrip():
+    book = LogBook()
+    book.record_plan(_plan(), "2026-06-25")
+    book.eat_as_planned("2026-06-25")
+    before = book.days["2026-06-25"].eaten_macros()
+    path = Path(tempfile.gettempdir()) / "bbapp_test_log.json"
+    book.save(path)
+    after = LogBook.load(path).days["2026-06-25"].eaten_macros()
+    assert np.allclose(before, after, atol=1e-6)
+
+
+# -- second source: Open Food Facts (step 4) --------------------------------
+def test_off_adapter_loads_and_normalises():
+    items = OffAdapter().load()
+    assert len(items) >= 5
+    for it in items:
+        assert it.id.startswith("off:")
+        assert it.source == "off"
+        assert it.kcal > 0
+        assert it.protein >= 0 and it.carb >= 0 and it.fat >= 0
+
+
+def test_off_parses_serving_size():
+    whey = next(it for it in OffAdapter().load() if "whey" in it.name.lower())
+    assert whey.typical_serving_g == 31.0  # from "31 g"
+    assert whey.protein > 50               # protein powder
+
+
+def test_pantry_merges_sources_with_namespaced_ids():
+    merged = Pantry.from_default()
+    sources = {it.source for it in merged.all()}
+    assert sources == {"usda", "off"}
+    assert len(merged) == len(UsdaAdapter().load()) + len(OffAdapter().load())
+    # a branded item is searchable alongside whole foods
+    assert any(it.source == "off" for it in merged.search("protein bar"))
+
+
+# -- recommender (step 3: app picks the foods, same solver) -----------------
+def test_role_classification():
+    assert role_of(PANTRY.find("chicken breast")) == "protein"
+    assert role_of(PANTRY.find("rice white cooked")) == "carb"
+    assert role_of(PANTRY.find("olive oil")) == "fat"
+    assert role_of(PANTRY.find("broccoli")) == "veg"
+
+
+def test_recommender_hits_daily_target():
+    rec = recommend_day(PANTRY, TARGETS, meals=3)
+    assert len(rec.meals) == 3
+    assert rec.feasible, rec.report()
+    assert rec.max_pct_error < FEASIBLE_TOL * 100, rec.report()
+
+
+def test_recommender_labels_by_meal_count():
+    assert [m.label for m in recommend_day(PANTRY, TARGETS, meals=3).meals] \
+        == ["Breakfast", "Lunch", "Dinner"]
+    assert [m.label for m in recommend_day(PANTRY, TARGETS, meals=2).meals] \
+        == ["Lunch", "Dinner"]
+
+
+def test_recommender_varies_foods_across_meals():
+    rec = recommend_day(PANTRY, TARGETS, meals=3)
+    proteins = []
+    for meal in rec.meals:
+        proteins += [pf.item.id for pf in meal.plan.foods if role_of(pf.item) == "protein"]
+    assert len(set(proteins)) >= 2, "recommender repeated the same protein every meal"
+
+
+def test_recommender_respects_toggles():
+    chicken = PANTRY.find("chicken breast")
+    PANTRY.disable(chicken.id)
+    try:
+        rec = recommend_day(PANTRY, TARGETS, meals=3)
+        used = {pf.item.id for meal in rec.meals for pf in meal.plan.foods}
+        assert chicken.id not in used, "disabled food still recommended"
+    finally:
+        PANTRY.enable(chicken.id)
+
+
+# -- realism pass: role minimums, rounding, per-meal weighting --------------
+def test_recommender_enforces_role_minimums():
+    rec = recommend_day(PANTRY, TARGETS, meals=3)
+    for meal in rec.meals:
+        veg = [pf for pf in meal.plan.foods if role_of(pf.item) == "veg" and pf.grams > 0]
+        assert veg, "meal has no veg portion"
+        assert all(pf.grams >= 80 - 1e-6 for pf in veg), meal.plan.report()
+    assert rec.feasible, rec.report()
+
+
+def test_per_meal_weights_shift_meal_size():
+    rec = recommend_day(PANTRY, TARGETS, meals=3, weights=[1, 1, 2])  # bigger dinner
+    kcals = [m.plan.achieved_kcal for m in rec.meals]
+    assert kcals[2] > kcals[0] * 1.5, kcals
+
+
+def test_round_portions_to_increment_barely_moves_macros():
+    picks = [PANTRY.find(q) for q in
+             ("chicken breast", "rice white cooked", "olive oil", "broccoli")]
+    plan = build_your_own(picks, TARGETS)
+    rounded = round_portions(plan.used(), increment=5.0)
+    assert all(abs(pf.grams % 5) < 1e-6 for pf in rounded)
+    drift = np.max(np.abs(portions_macros(rounded) - plan.achieved))
+    assert drift < 5.0, f"rounding moved a macro by {drift:.1f} g"
+
+
+def test_round_portions_to_whole_units():
+    egg = PANTRY.find("egg")
+    plan = build_your_own([egg, PANTRY.find("rice white cooked")],
+                          MacroTargets(protein=40, carb=60, fat=20))
+    rounded = round_portions(plan.used(), unit_grams={egg.id: 50.0})
+    egg_portion = next(pf for pf in rounded if pf.item.id == egg.id)
+    assert abs(egg_portion.grams % 50) < 1e-6, egg_portion.grams  # whole eggs only
+
+
+def _run_all():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    passed = 0
+    for t in tests:
+        try:
+            t()
+        except AssertionError as e:
+            print(f"FAIL  {t.__name__}\n      {e}")
+        except Exception as e:  # noqa: BLE001
+            print(f"ERROR {t.__name__}: {type(e).__name__}: {e}")
+        else:
+            print(f"ok    {t.__name__}")
+            passed += 1
+    print(f"\n{passed}/{len(tests)} passed")
+    return passed == len(tests)
+
+
+if __name__ == "__main__":
+    raise SystemExit(0 if _run_all() else 1)

@@ -1,0 +1,218 @@
+[
+  {
+    "fdcId": 171477,
+    "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "dataType": "SR Legacy",
+    "foodCategory": "Poultry Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 30.5},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 3.6},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0.0},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 165}
+    ]
+  },
+  {
+    "fdcId": 174036,
+    "description": "Beef, ground, 90% lean meat / 10% fat, patty, cooked, pan-broiled",
+    "dataType": "SR Legacy",
+    "foodCategory": "Beef Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 25.6},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 11.4},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0.0},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 211}
+    ]
+  },
+  {
+    "fdcId": 175168,
+    "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+    "dataType": "SR Legacy",
+    "foodCategory": "Finfish and Shellfish Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 22.5},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 12.4},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0.0},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 206}
+    ]
+  },
+  {
+    "fdcId": 173423,
+    "description": "Egg, whole, cooked, hard-boiled",
+    "dataType": "SR Legacy",
+    "foodCategory": "Dairy and Egg Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 12.6},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 10.6},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 1.1},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 155}
+    ]
+  },
+  {
+    "fdcId": 175159,
+    "description": "Fish, tuna, light, canned in water, drained solids",
+    "dataType": "SR Legacy",
+    "foodCategory": "Finfish and Shellfish Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 19.4},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.8},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0.0},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 86}
+    ]
+  },
+  {
+    "fdcId": 170890,
+    "description": "Yogurt, Greek, plain, nonfat",
+    "dataType": "SR Legacy",
+    "foodCategory": "Dairy and Egg Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 10.2},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.4},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 3.6},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 59}
+    ]
+  },
+  {
+    "fdcId": 173417,
+    "description": "Cheese, cottage, lowfat, 2% milkfat",
+    "dataType": "SR Legacy",
+    "foodCategory": "Dairy and Egg Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 11.1},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 2.3},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 4.6},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 84}
+    ]
+  },
+  {
+    "fdcId": 169756,
+    "description": "Rice, white, long-grain, regular, enriched, cooked",
+    "dataType": "SR Legacy",
+    "foodCategory": "Cereal Grains and Pasta",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 2.7},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.3},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 28.2},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 130}
+    ]
+  },
+  {
+    "fdcId": 169705,
+    "description": "Oats",
+    "dataType": "SR Legacy",
+    "foodCategory": "Cereal Grains and Pasta",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 16.9},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 6.9},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 66.3},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 389}
+    ]
+  },
+  {
+    "fdcId": 168482,
+    "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+    "dataType": "SR Legacy",
+    "foodCategory": "Vegetables and Vegetable Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 2.0},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.15},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 20.7},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 90}
+    ]
+  },
+  {
+    "fdcId": 173944,
+    "description": "Bananas, raw",
+    "dataType": "SR Legacy",
+    "foodCategory": "Fruits and Fruit Juices",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 1.1},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.33},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 22.8},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 89}
+    ]
+  },
+  {
+    "fdcId": 172686,
+    "description": "Bread, whole-wheat, commercially prepared",
+    "dataType": "SR Legacy",
+    "foodCategory": "Baked Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 12.3},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 3.6},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 43.1},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 247}
+    ]
+  },
+  {
+    "fdcId": 173735,
+    "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+    "dataType": "SR Legacy",
+    "foodCategory": "Legumes and Legume Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 8.9},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.5},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 23.7},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 132}
+    ]
+  },
+  {
+    "fdcId": 170379,
+    "description": "Broccoli, cooked, boiled, drained, without salt",
+    "dataType": "SR Legacy",
+    "foodCategory": "Vegetables and Vegetable Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 2.4},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 0.4},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 7.2},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 35}
+    ]
+  },
+  {
+    "fdcId": 171413,
+    "description": "Oil, olive, salad or cooking",
+    "dataType": "SR Legacy",
+    "foodCategory": "Fats and Oils",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 0.0},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 100.0},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 0.0},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 884}
+    ]
+  },
+  {
+    "fdcId": 170567,
+    "description": "Nuts, almonds",
+    "dataType": "SR Legacy",
+    "foodCategory": "Nut and Seed Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 21.2},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 49.9},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 21.6},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 579}
+    ]
+  },
+  {
+    "fdcId": 172470,
+    "description": "Peanut butter, smooth style, with salt",
+    "dataType": "SR Legacy",
+    "foodCategory": "Legumes and Legume Products",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 22.5},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 51.4},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 22.3},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 588}
+    ]
+  },
+  {
+    "fdcId": 171705,
+    "description": "Avocados, raw, all commercial varieties",
+    "dataType": "SR Legacy",
+    "foodCategory": "Fruits and Fruit Juices",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 2.0},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 14.7},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 8.5},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 160}
+    ]
+  }
+]

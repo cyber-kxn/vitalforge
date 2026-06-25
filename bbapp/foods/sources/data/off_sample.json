@@ -1,0 +1,106 @@
+[
+  {
+    "code": "0749826001234",
+    "product_name": "Gold Standard 100% Whey, Double Rich Chocolate",
+    "brands": "Optimum Nutrition",
+    "categories": "Dietary supplements, Protein powders",
+    "serving_size": "31 g",
+    "nutriments": {
+      "energy-kcal_100g": 387,
+      "proteins_100g": 77.4,
+      "carbohydrates_100g": 12.9,
+      "fat_100g": 9.7
+    }
+  },
+  {
+    "code": "0888849000014",
+    "product_name": "Protein Bar, Chocolate Chip Cookie Dough",
+    "brands": "Quest Nutrition",
+    "categories": "Snacks, Protein bars",
+    "serving_size": "60 g",
+    "nutriments": {
+      "energy-kcal_100g": 350,
+      "proteins_100g": 35.0,
+      "carbohydrates_100g": 41.7,
+      "fat_100g": 23.3
+    }
+  },
+  {
+    "code": "0894700010045",
+    "product_name": "Clif Bar, Chocolate Chip",
+    "brands": "Clif",
+    "categories": "Snacks, Energy bars",
+    "serving_size": "68 g",
+    "nutriments": {
+      "energy-kcal_100g": 357,
+      "proteins_100g": 13.2,
+      "carbohydrates_100g": 64.7,
+      "fat_100g": 8.8
+    }
+  },
+  {
+    "code": "0038000138416",
+    "product_name": "Corn Flakes",
+    "brands": "Kellogg's",
+    "categories": "Breakfast cereals",
+    "serving_size": "30 g",
+    "nutriments": {
+      "energy-kcal_100g": 357,
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 84.0,
+      "fat_100g": 0.9
+    }
+  },
+  {
+    "code": "0894000000045",
+    "product_name": "Plain Nonfat Greek Yogurt",
+    "brands": "Chobani",
+    "categories": "Dairies, Fermented foods, Yogurts",
+    "serving_size": "170 g",
+    "nutriments": {
+      "energy-kcal_100g": 59,
+      "proteins_100g": 10.3,
+      "carbohydrates_100g": 3.6,
+      "fat_100g": 0.0
+    }
+  },
+  {
+    "code": "0037600106340",
+    "product_name": "Creamy Peanut Butter",
+    "brands": "Skippy",
+    "categories": "Spreads, Nut butters",
+    "serving_size": "32 g",
+    "nutriments": {
+      "energy-kcal_100g": 588,
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 22.0,
+      "fat_100g": 50.0
+    }
+  },
+  {
+    "code": "0028400157827",
+    "product_name": "Almond Milk, Unsweetened Original",
+    "brands": "Almond Breeze",
+    "categories": "Plant-based foods, Beverages, Plant milks",
+    "serving_size": "240 ml",
+    "nutriments": {
+      "energy-kcal_100g": 13,
+      "proteins_100g": 0.42,
+      "carbohydrates_100g": 0.13,
+      "fat_100g": 1.13
+    }
+  },
+  {
+    "code": "0013000006033",
+    "product_name": "Baked Beans in Tomato Sauce",
+    "brands": "Heinz",
+    "categories": "Canned foods, Legumes",
+    "serving_size": "200 g",
+    "nutriments": {
+      "energy-kcal_100g": 78,
+      "proteins_100g": 4.7,
+      "carbohydrates_100g": 12.9,
+      "fat_100g": 0.6
+    }
+  }
+]

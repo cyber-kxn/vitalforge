@@ -1,0 +1,66 @@
+[
+  {
+    "id": "progressive-overload",
+    "title": "Progressive Overload",
+    "summary": "Muscle and strength keep coming only if the training stimulus keeps rising over time.",
+    "body": "Your body adapts to the demand you place on it, then stops once that demand is no longer challenging. To keep progressing you have to gradually do more: add weight, add reps at the same weight, add sets, or improve control and range of motion. The simplest practical rule is to beat your logbook — most sessions, aim to add a rep or a little load to at least one set versus last time. Progress is rarely linear, so judge it over weeks, not single workouts.",
+    "tags": ["training", "progression", "strength", "hypertrophy"],
+    "related": ["training-volume", "hypertrophy-rep-ranges"]
+  },
+  {
+    "id": "protein-intake",
+    "title": "Protein Intake for Muscle",
+    "summary": "About 1.6–2.2 g of protein per kg of bodyweight per day maximises muscle gain for most lifters.",
+    "body": "Protein supplies the amino acids that build muscle and drives muscle protein synthesis. Meta-analyses converge on roughly 1.6 g/kg/day as the point where gains plateau, with up to ~2.2 g/kg/day a sensible ceiling that also helps with fullness when dieting. Going much higher rarely adds muscle but isn't harmful for healthy individuals. Total daily intake matters far more than any specific source or timing.",
+    "tags": ["protein", "nutrition", "muscle-gain", "hypertrophy"],
+    "related": ["protein-distribution", "energy-balance"]
+  },
+  {
+    "id": "energy-balance",
+    "title": "Energy Balance: Bulking and Cutting",
+    "summary": "You gain or lose weight by calories in vs out; a small surplus builds, a moderate deficit strips fat.",
+    "body": "Bodyweight change is governed by energy balance. To build muscle with minimal fat, run a modest surplus of roughly 10–20% over maintenance; to lose fat while keeping muscle, run a deficit of around 20% and keep protein high and training hard. Slower changes (about 0.25–0.5% of bodyweight per week) keep a higher ratio of muscle to fat in either direction.",
+    "tags": ["calories", "nutrition", "bulk", "cut", "fat-loss", "energy-balance"],
+    "related": ["protein-intake"]
+  },
+  {
+    "id": "hypertrophy-rep-ranges",
+    "title": "Rep Ranges for Hypertrophy",
+    "summary": "Most sets of 6–15 reps taken close to failure grow muscle; effort and volume matter more than the exact number.",
+    "body": "Muscle grows across a wide rep range — roughly 5 to 30 reps — as long as sets are taken close to failure (about 0–3 reps in reserve). The 6–15 range is a practical sweet spot: heavy enough to load the muscle, light enough to accumulate volume without excessive fatigue or grinding. Use lower reps for the big compounds and higher reps for isolations where heavy load is awkward.",
+    "tags": ["training", "hypertrophy", "reps"],
+    "related": ["training-volume", "progressive-overload"]
+  },
+  {
+    "id": "training-volume",
+    "title": "Training Volume",
+    "summary": "Roughly 10–20 hard sets per muscle per week is the productive range for most trainees.",
+    "body": "Weekly hard sets per muscle is one of the strongest levers on growth. Most people do well with about 10–20 sets per muscle per week, split across two or more sessions so each muscle is trained while fresh and recovers between bouts. More is not automatically better — volume only counts if you can recover from it, so increase it gradually and back off if performance or sleep suffer.",
+    "tags": ["training", "hypertrophy", "volume", "sets"],
+    "related": ["progressive-overload", "recovery-sleep"]
+  },
+  {
+    "id": "compound-vs-isolation",
+    "title": "Compound vs Isolation",
+    "summary": "Build sessions around compounds for efficiency and load; add isolations to bring up lagging muscles.",
+    "body": "Compound lifts (squat, bench, row, deadlift, overhead press) train several muscles at once and let you move the most weight, making them the efficient backbone of a program. Isolation lifts (curls, pushdowns, lateral raises) let you add targeted volume to a specific muscle that the compounds under-stimulate. A good template is a couple of compounds per session followed by isolations for weak points.",
+    "tags": ["training", "compound", "isolation", "exercise-selection"],
+    "related": ["training-volume"]
+  },
+  {
+    "id": "recovery-sleep",
+    "title": "Recovery and Sleep",
+    "summary": "Muscle is built between sessions; 7–9 hours of sleep and enough rest set the ceiling on progress.",
+    "body": "Training is the stimulus, but adaptation happens during recovery. Chronic under-recovery blunts gains and raises injury risk no matter how good the program is. Sleep is the highest-leverage recovery tool: 7–9 hours supports muscle protein synthesis, hormonal balance, and next-session performance. Manage total stress and leave enough easy days around hard ones.",
+    "tags": ["recovery", "sleep", "training"],
+    "related": ["training-volume"]
+  },
+  {
+    "id": "protein-distribution",
+    "title": "Protein Distribution",
+    "summary": "Spreading protein across 3–5 meals of ~0.4 g/kg each slightly beats cramming it into one or two.",
+    "body": "Each meal triggers a burst of muscle protein synthesis up to a point, so dividing your daily protein into 3–5 feedings of about 0.4 g/kg gives a small edge over very uneven distribution. It's a minor optimisation — hitting your daily total is what matters most — but it's an easy one to apply when you're already planning meals.",
+    "tags": ["protein", "nutrition", "timing"],
+    "related": ["protein-intake"]
+  }
+]

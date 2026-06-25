@@ -1,0 +1,240 @@
+[
+  {
+    "id": "Barbell_Bench_Press",
+    "name": "Barbell Bench Press",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["shoulders", "triceps"],
+    "category": "strength",
+    "instructions": [
+      "Lie flat on the bench with eyes under the bar; plant your feet and set a slight arch with shoulder blades pulled back and down.",
+      "Grip the bar slightly wider than shoulder-width and unrack to lockout over your chest.",
+      "Lower under control to the lower chest, keeping elbows about 45-75 degrees from your torso.",
+      "Press back up and slightly back toward the rack, keeping wrists stacked over elbows."
+    ]
+  },
+  {
+    "id": "Barbell_Back_Squat",
+    "name": "Barbell Back Squat",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["quadriceps", "glutes"],
+    "secondaryMuscles": ["hamstrings", "lower back", "calves"],
+    "category": "strength",
+    "instructions": [
+      "Set the bar on your upper traps, brace your core, and unrack with feet about shoulder-width, toes slightly out.",
+      "Take the tension and break at the hips and knees together, keeping your chest up.",
+      "Descend until your hip crease is below the top of your knee, knees tracking over your toes.",
+      "Drive through mid-foot to stand, keeping the bar over mid-foot the whole way."
+    ]
+  },
+  {
+    "id": "Conventional_Deadlift",
+    "name": "Conventional Deadlift",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["lower back", "glutes", "hamstrings"],
+    "secondaryMuscles": ["lats", "traps", "forearms", "quadriceps"],
+    "category": "strength",
+    "instructions": [
+      "Stand with mid-foot under the bar, shins an inch away, feet hip-width.",
+      "Hinge and grip just outside your knees; drop your hips until your shins touch the bar.",
+      "Brace, pull the slack out of the bar, and push the floor away while keeping the bar against your legs.",
+      "Lock out by squeezing your glutes; lower by hinging the hips back first, then bending the knees."
+    ]
+  },
+  {
+    "id": "Overhead_Press",
+    "name": "Standing Overhead Press",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps", "traps"],
+    "category": "strength",
+    "instructions": [
+      "Rack the bar on your front delts with hands just outside shoulder-width, elbows slightly in front of the bar.",
+      "Brace your core and squeeze your glutes; keep ribs down to avoid leaning back.",
+      "Press straight up, moving your head back slightly so the bar clears your face.",
+      "Lock out with the bar over mid-foot and shrug the traps up; lower under control to the front delts."
+    ]
+  },
+  {
+    "id": "Barbell_Bent_Over_Row",
+    "name": "Barbell Bent-Over Row",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["middle back", "lats"],
+    "secondaryMuscles": ["biceps", "shoulders", "lower back"],
+    "category": "strength",
+    "instructions": [
+      "Hinge to about 45 degrees with a flat back, bar hanging at arms' length over mid-foot.",
+      "Grip just outside your knees and brace your core hard.",
+      "Pull the bar to your lower ribs / upper stomach, driving your elbows back and squeezing your shoulder blades.",
+      "Lower under control without rounding your back or jerking with the hips."
+    ]
+  },
+  {
+    "id": "Pull_Up",
+    "name": "Pull-Up",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["biceps", "middle back", "forearms"],
+    "category": "strength",
+    "instructions": [
+      "Hang from the bar with an overhand grip slightly wider than shoulders, shoulders pulled down away from your ears.",
+      "Brace your core and pull your elbows down toward your ribs, leading with your chest.",
+      "Pull until your chin clears the bar without swinging.",
+      "Lower under control to a full hang each rep."
+    ]
+  },
+  {
+    "id": "Lat_Pulldown",
+    "name": "Lat Pulldown",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["biceps", "middle back"],
+    "category": "strength",
+    "instructions": [
+      "Set the thigh pad, grip the bar wider than shoulder-width, and sit with a tall chest.",
+      "Lean back slightly and pull the bar to your upper chest, driving elbows down and back.",
+      "Squeeze your lats at the bottom without shrugging up.",
+      "Return under control to a full stretch overhead."
+    ]
+  },
+  {
+    "id": "Romanian_Deadlift",
+    "name": "Romanian Deadlift",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["lower back", "forearms"],
+    "category": "strength",
+    "instructions": [
+      "Start standing with the bar against your thighs, knees softly bent.",
+      "Push your hips straight back, letting the bar drag down your legs while keeping a flat back.",
+      "Stop when you feel a strong hamstring stretch (around mid-shin), shoulders staying over the bar.",
+      "Drive your hips forward to stand tall, squeezing your glutes at the top."
+    ]
+  },
+  {
+    "id": "Dumbbell_Shoulder_Press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps"],
+    "category": "strength",
+    "instructions": [
+      "Sit upright with back support, dumbbells at shoulder height, palms facing forward.",
+      "Brace your core and keep your ribs down.",
+      "Press the dumbbells up and slightly together until your elbows are nearly locked.",
+      "Lower under control until your upper arms are just below parallel."
+    ]
+  },
+  {
+    "id": "Dumbbell_Biceps_Curl",
+    "name": "Dumbbell Biceps Curl",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "category": "strength",
+    "instructions": [
+      "Stand tall with dumbbells at your sides, palms facing in, elbows tucked.",
+      "Curl the weight up while rotating your palm to face you, keeping the elbow pinned at your side.",
+      "Squeeze the biceps at the top without swinging.",
+      "Lower slowly to a full stretch."
+    ]
+  },
+  {
+    "id": "Triceps_Pushdown",
+    "name": "Cable Triceps Pushdown",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": [],
+    "category": "strength",
+    "instructions": [
+      "Face a high pulley, grip the bar or rope, and pin your elbows to your sides.",
+      "Keep a tall chest and a slight forward lean.",
+      "Extend your elbows fully, driving your hands down until your arms are straight.",
+      "Return under control without letting your elbows flare forward."
+    ]
+  },
+  {
+    "id": "Leg_Press",
+    "name": "Machine Leg Press",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "primaryMuscles": ["quadriceps", "glutes"],
+    "secondaryMuscles": ["hamstrings"],
+    "category": "strength",
+    "instructions": [
+      "Sit with your back flat against the pad and feet shoulder-width on the platform.",
+      "Release the safeties and lower the platform until your knees reach about 90 degrees.",
+      "Keep your lower back on the pad and don't let your hips round under.",
+      "Press through mid-foot to extend without locking the knees hard."
+    ]
+  },
+  {
+    "id": "Barbell_Hip_Thrust",
+    "name": "Barbell Hip Thrust",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": ["glutes"],
+    "secondaryMuscles": ["hamstrings"],
+    "category": "strength",
+    "instructions": [
+      "Sit with your upper back against a bench, bar across your hips (use a pad).",
+      "Plant your feet so your shins are vertical at the top; tuck your chin.",
+      "Drive through your heels and squeeze your glutes to lift until your torso is parallel to the floor.",
+      "Lower under control and keep your ribs down — don't hyperextend your lower back."
+    ]
+  },
+  {
+    "id": "Plank",
+    "name": "Front Plank",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": ["abdominals"],
+    "secondaryMuscles": ["lower back", "glutes"],
+    "category": "strength",
+    "instructions": [
+      "Set your forearms on the floor under your shoulders, legs extended behind you.",
+      "Form a straight line from head to heels — no sagging hips or piked butt.",
+      "Brace your abs, squeeze your glutes, and tuck your pelvis slightly.",
+      "Breathe steadily and hold the position for time."
+    ]
+  }
+]
