@@ -17,6 +17,7 @@ from bbapp.macros import FEASIBLE_TOL, MacroTargets, targets_from_calories
 from bbapp.planner import (
     LogBook,
     build_your_own,
+    meals_for,
     portions_macros,
     recommend_day,
     role_of,
@@ -207,11 +208,32 @@ def test_recommender_respects_toggles():
 # -- realism pass: role minimums, rounding, per-meal weighting --------------
 def test_recommender_enforces_role_minimums():
     rec = recommend_day(PANTRY, TARGETS, meals=3)
+    # where a veg IS on the plate (lunch/dinner), it's a real serving, not a token.
     for meal in rec.meals:
         veg = [pf for pf in meal.plan.foods if role_of(pf.item) == "veg" and pf.grams > 0]
-        assert veg, "meal has no veg portion"
         assert all(pf.grams >= 80 - 1e-6 for pf in veg), meal.plan.report()
     assert rec.feasible, rec.report()
+
+
+def test_meals_for_classification():
+    # the heuristic that keeps meals realistic
+    assert "breakfast" not in meals_for(PANTRY.find("broccoli"))
+    assert "breakfast" in meals_for(PANTRY.find("oats"))
+    assert {"lunch", "dinner"} <= meals_for(PANTRY.find("chicken breast"))
+
+
+def test_breakfast_has_no_vegetable():
+    # the exact complaint: no broccoli (or any veg) as a breakfast side.
+    breakfast = recommend_day(PANTRY, TARGETS, meals=3).meals[0]
+    assert breakfast.label == "Breakfast"
+    veg = [pf.item.name for pf in breakfast.plan.used() if role_of(pf.item) == "veg"]
+    assert veg == [], f"breakfast should have no veg, got {veg}"
+
+
+def test_breakfast_foods_suit_breakfast():
+    breakfast = recommend_day(PANTRY, TARGETS, meals=3).meals[0]
+    for pf in breakfast.plan.used():
+        assert "breakfast" in meals_for(pf.item), f"{pf.item.name} isn't a breakfast food"
 
 
 def test_per_meal_weights_shift_meal_size():
