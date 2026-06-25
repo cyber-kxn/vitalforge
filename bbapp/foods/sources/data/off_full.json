@@ -1,0 +1,5345 @@
+[
+  {
+    "code": "7610900251902",
+    "product_name": "Pro time yogurt",
+    "brands": "Emmi",
+    "categories": "Yogurts, High protein yogurts",
+    "serving_size": "170 f",
+    "nutriments": {
+      "proteins_100g": 9.6,
+      "carbohydrates_100g": 5.4,
+      "fat_100g": 0.2,
+      "energy-kcal_100g": 64.0
+    }
+  },
+  {
+    "code": "6111242103702",
+    "product_name": "Yaourt Grec Muesli",
+    "brands": "Jaouda",
+    "categories": "Sheep milk yogurts, Greek-style yogurts",
+    "serving_size": "110g",
+    "nutriments": {
+      "proteins_100g": 3.3,
+      "carbohydrates_100g": 16.1,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 140.0
+    }
+  },
+  {
+    "code": "20047559",
+    "product_name": "Yogurt Greek Style",
+    "brands": "Pilos",
+    "categories": "Greek-style yogurts (plain)",
+    "serving_size": "100 gram",
+    "nutriments": {
+      "proteins_100g": 4.6,
+      "carbohydrates_100g": 3.2,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 96.1759082217972
+    }
+  },
+  {
+    "code": "6111242102361",
+    "product_name": "Raib vani jaouda",
+    "brands": "Jaouda",
+    "categories": "Greek-style yogurts on a bed of fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.0,
+      "carbohydrates_100g": 13.0,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 81.0
+    }
+  },
+  {
+    "code": "6111242103696",
+    "product_name": "Yaourt grec",
+    "brands": "Jaouda",
+    "categories": "Greek-style yogurts",
+    "serving_size": "110g",
+    "nutriments": {
+      "proteins_100g": 3.3,
+      "carbohydrates_100g": 16.1,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 150.0
+    }
+  },
+  {
+    "code": "8480000213587",
+    "product_name": "Griego Ligero Natural",
+    "brands": "Hacendado",
+    "categories": "Greek-style yogurts (plain), Plain low-fat yogurts",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 5.8,
+      "carbohydrates_100g": 4.7,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 60.0
+    }
+  },
+  {
+    "code": "5201037709774",
+    "product_name": "Yaourt Grec 10%MG",
+    "brands": "Delta",
+    "categories": "Cow milk yogurts, Greek-style yogurts (plain)",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 6.5,
+      "carbohydrates_100g": 3.8,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 134.0
+    }
+  },
+  {
+    "code": "20416690",
+    "product_name": "Greek Style Natural Light 2% fat",
+    "brands": "Milbona",
+    "categories": "Greek-style yogurts, de:Grichischer Joghurt",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 6.0,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 58.4
+    }
+  },
+  {
+    "code": "4056489148739",
+    "product_name": "Creamy Greek Style Natural Yogurt",
+    "brands": "Milbona",
+    "categories": "Greek-style yogurts",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 4.1,
+      "carbohydrates_100g": 4.6,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 126.4
+    }
+  },
+  {
+    "code": "8480000205599",
+    "product_name": "Yogur natural al estilo griego",
+    "brands": "Hacendado",
+    "categories": "Plain yogurts, Greek-style yogurts",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 3.9,
+      "carbohydrates_100g": 3.9,
+      "fat_100g": 10.8,
+      "energy-kcal_100g": 103.2
+    }
+  },
+  {
+    "code": "8402001012051",
+    "product_name": "Yogur griego ligero",
+    "brands": "Hacendado",
+    "categories": "Cow milk yogurts, Greek-style yogurts",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 5.8,
+      "carbohydrates_100g": 4.7,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 48.0
+    }
+  },
+  {
+    "code": "5201054017418",
+    "product_name": "Total 0% fat",
+    "brands": "FAGE",
+    "categories": "Greek-style yogurts",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 10.3,
+      "carbohydrates_100g": 3.0,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 54.0
+    }
+  },
+  {
+    "code": "4088600060941",
+    "product_name": "Greek 0% Fat Authentic Greek Yogurt",
+    "brands": "Brooklea",
+    "categories": "Plain yogurts, Greek-style yogurts",
+    "serving_size": "100.0g",
+    "nutriments": {
+      "proteins_100g": 10.4,
+      "carbohydrates_100g": 3.9,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 57.0
+    }
+  },
+  {
+    "code": "3023290076354",
+    "product_name": "Yaos",
+    "brands": "Nestl\u00e9",
+    "categories": "Greek-style yogurts (plain)",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 3.9,
+      "carbohydrates_100g": 4.4,
+      "fat_100g": 9.9,
+      "energy-kcal_100g": 127.0
+    }
+  },
+  {
+    "code": "5201054017432",
+    "product_name": "Total 5% Fat Greek Yogurt",
+    "brands": "FAGE",
+    "categories": "Cow milk yogurts, Greek-style yogurts",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 3.0,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 93.0
+    }
+  },
+  {
+    "code": "3073781141429",
+    "product_name": "Kiri 7.5g protein creamy cheese with fresh yogurt greek style",
+    "brands": "Kiri",
+    "categories": "Cheese spreads, Cottage cheeses, Cream cheeses, Greek-style yogurts, fr:A",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 208.0
+    }
+  },
+  {
+    "code": "4088600060880",
+    "product_name": "Greek 10% fat authentic yogurt",
+    "brands": "Brooklea",
+    "categories": "Greek-style yogurts (plain)",
+    "serving_size": "125g",
+    "nutriments": {
+      "proteins_100g": 5.9,
+      "carbohydrates_100g": 4.6,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 132.0
+    }
+  },
+  {
+    "code": "5201054017517",
+    "product_name": "Total 0% Fat",
+    "brands": "FAGE",
+    "categories": "Greek-style yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 10.3,
+      "carbohydrates_100g": 3.0,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 54.0
+    }
+  },
+  {
+    "code": "0096619483556",
+    "product_name": "organic GREEK YOGURT plain",
+    "brands": "KIRKLAND Signature",
+    "categories": "Greek-style yogurts",
+    "serving_size": "0.667 cup (170 g)",
+    "nutriments": {
+      "proteins_100g": 10.5882352941176,
+      "carbohydrates_100g": 4.11764705882353,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 58.8235294117647
+    }
+  },
+  {
+    "code": "5036589200970",
+    "product_name": "Greek style natural yoghurt",
+    "brands": "Yeo Valley",
+    "categories": "Greek-style yogurts, Multifruit yoghurts",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 4.5,
+      "carbohydrates_100g": 4.9,
+      "fat_100g": 8.3,
+      "energy-kcal_100g": 115.0
+    }
+  },
+  {
+    "code": "3023290077719",
+    "product_name": "Yaourt Grec",
+    "brands": "Nestl\u00e9, Yaos",
+    "categories": "Plain yogurts, Greek-style yogurts",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 3.1,
+      "carbohydrates_100g": 3.5,
+      "fat_100g": 7.9,
+      "energy-kcal_100g": 101.0
+    }
+  },
+  {
+    "code": "3560071411220",
+    "product_name": "Yaourt grec",
+    "brands": "Carrefour",
+    "categories": "Greek-style yogurts (plain)",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 5.6,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 128.0
+    }
+  },
+  {
+    "code": "3250391040681",
+    "product_name": "Yaourt a la grecque nature 4x150g",
+    "brands": "P\u00e2turages",
+    "categories": "Greek-style yogurts (plain), Plain stirred yogurts, fr:Yaourts et laits fermentes sucres gourmands",
+    "serving_size": "150 g",
+    "nutriments": {
+      "proteins_100g": 3.0,
+      "carbohydrates_100g": 3.9,
+      "fat_100g": 8.2,
+      "energy-kcal_100g": 101.0
+    }
+  },
+  {
+    "code": "5201054017531",
+    "product_name": "Total 5% Fat",
+    "brands": "FAGE",
+    "categories": "Dairy by-products, Greek-style yogurts",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 3.0,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 93.0
+    }
+  },
+  {
+    "code": "4056489258346",
+    "product_name": "High Protein Joghurterzeugnis - Heidelbeere",
+    "brands": "Lidl",
+    "categories": "Greek-style yogurts",
+    "serving_size": "1 vasetto (200 g)",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 6.0,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 65.0
+    }
+  },
+  {
+    "code": "0894700010137",
+    "product_name": "Greek Yogurt Nonfat Plain",
+    "brands": "chobani",
+    "categories": "Greek-style yogurts",
+    "serving_size": "0.75 cup (170 g)",
+    "nutriments": {
+      "proteins_100g": 9.5,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 52.9411764705882
+    }
+  },
+  {
+    "code": "3700286924416",
+    "product_name": "Yaourt Grec au lait de vache",
+    "brands": "mavromm\u00e1tis",
+    "categories": "Greek-style yogurts",
+    "serving_size": "200g",
+    "nutriments": {
+      "proteins_100g": 7.0,
+      "carbohydrates_100g": 3.5,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 132.0
+    }
+  },
+  {
+    "code": "3250392542733",
+    "product_name": "Yaourt a la grecque pot 1kg",
+    "brands": "Itineraire des saveurs",
+    "categories": "Greek-style yogurts (plain), Plain stirred yogurts, fr:Yaourts et laits fermentes nature non sucres gourmands",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 3.5,
+      "carbohydrates_100g": 5.0,
+      "fat_100g": 8.5,
+      "energy-kcal_100g": 110.5
+    }
+  },
+  {
+    "code": "5000462416772",
+    "product_name": "Greek Style Yogurt",
+    "brands": "Tesco",
+    "categories": "Plain yogurts, Greek-style yogurts",
+    "serving_size": "1.0 portion (100.0 g)",
+    "nutriments": {
+      "proteins_100g": 3.7,
+      "carbohydrates_100g": 4.2,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 99.0
+    }
+  },
+  {
+    "code": "20577414",
+    "product_name": "Greek Natural Yogurt 10% Fat",
+    "brands": "Milbona",
+    "categories": "Greek-style yogurts",
+    "serving_size": "0.25 pot (125 g)",
+    "nutriments": {
+      "proteins_100g": 6.0,
+      "carbohydrates_100g": 4.5,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 132.0
+    }
+  },
+  {
+    "code": "0689544083016",
+    "product_name": "Total 0% Milkfat",
+    "brands": "Fage",
+    "categories": "Greek-style yogurts",
+    "serving_size": "170g",
+    "nutriments": {
+      "proteins_100g": 10.5882352941176,
+      "carbohydrates_100g": 2.94117647058824,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 52.9411764705882
+    }
+  },
+  {
+    "code": "4088600284897",
+    "product_name": "Greek Style Natural Yogurt",
+    "brands": "Brooklea",
+    "categories": "Cow milk yogurts, Greek-style yogurts",
+    "serving_size": "1 portion (125 g)",
+    "nutriments": {
+      "proteins_100g": 3.1,
+      "carbohydrates_100g": 4.3,
+      "fat_100g": 10.3,
+      "energy-kcal_100g": 121.6
+    }
+  },
+  {
+    "code": "5201037711234",
+    "product_name": "Yaourt grec 0%",
+    "brands": "DELTA",
+    "categories": "Greek-style yogurts",
+    "serving_size": "132 g",
+    "nutriments": {
+      "proteins_100g": 9.6,
+      "carbohydrates_100g": 3.8,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 57.0
+    }
+  },
+  {
+    "code": "20577391",
+    "product_name": "Greek Natural Yogurt 0% Fat",
+    "brands": "Milikana",
+    "categories": "Greek-style yogurts",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 8.3,
+      "carbohydrates_100g": 4.1,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 50.0
+    }
+  },
+  {
+    "code": "6111242105867",
+    "product_name": "Grec",
+    "brands": "Jaouda",
+    "categories": "Fruit yogurts, Greek-style yogurts",
+    "serving_size": "165g",
+    "nutriments": {
+      "proteins_100g": 2.1,
+      "carbohydrates_100g": 13.3,
+      "fat_100g": 4.5,
+      "energy-kcal_100g": 102.0
+    }
+  },
+  {
+    "code": "5057373489593",
+    "product_name": "Greek style yogurt",
+    "brands": "TESCO",
+    "categories": "Greek-style yogurts",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 3.7,
+      "carbohydrates_100g": 4.2,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 99.0
+    }
+  },
+  {
+    "code": "3256229807419",
+    "product_name": "Yaourt Grec Nature",
+    "brands": "U",
+    "categories": "Plain yogurts, Greek-style yogurts, fr:Yaourt grec",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 5.6,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 129.0
+    }
+  },
+  {
+    "code": "3453190000003",
+    "product_name": "yaourt grec",
+    "brands": "Lynos",
+    "categories": "Greek-style yogurts, fr:Laiage",
+    "serving_size": "1 portion (200 g)",
+    "nutriments": {
+      "proteins_100g": 6.0,
+      "carbohydrates_100g": 4.5,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 124.0
+    }
+  },
+  {
+    "code": "5036589253532",
+    "product_name": "Greek Recipe",
+    "brands": "Yeo Valley",
+    "categories": "Cow milk yogurts, Greek-style yogurts, Plain fermented dairy desserts with cream",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 3.5,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 95.0
+    }
+  },
+  {
+    "code": "01206111",
+    "product_name": "Greek style natural yogurt",
+    "brands": "Sainsbury's",
+    "categories": "Plain yogurts, Greek-style yogurts",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 4.0,
+      "carbohydrates_100g": 4.2,
+      "fat_100g": 7.6,
+      "energy-kcal_100g": 103.0
+    }
+  },
+  {
+    "code": "0689544083023",
+    "product_name": "Total 2% Milkfat",
+    "brands": "FAGE",
+    "categories": "Low-fat yogurts, Greek-style yogurts",
+    "serving_size": "1 portion (170 g)",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 2.94117647058824,
+      "fat_100g": 2.05882352941176,
+      "energy-kcal_100g": 70.5882352941177
+    }
+  },
+  {
+    "code": "00277679",
+    "product_name": "GREEK STYLE NATURAL YOGURT",
+    "brands": "Sainsbury's",
+    "categories": "Greek-style yogurts",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 4.0,
+      "carbohydrates_100g": 4.2,
+      "fat_100g": 7.6,
+      "energy-kcal_100g": 103.0
+    }
+  },
+  {
+    "code": "6111242109414",
+    "product_name": "Yaourt grec jaouda",
+    "brands": "Jaouda",
+    "categories": "Greek-style yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.1,
+      "carbohydrates_100g": 13.2,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 96.0
+    }
+  },
+  {
+    "code": "6111242100206",
+    "product_name": "Le nature",
+    "brands": "Jaouda",
+    "categories": "Plain yogurts",
+    "serving_size": "100",
+    "nutriments": {
+      "proteins_100g": 4.2,
+      "carbohydrates_100g": 8.0,
+      "fat_100g": 3.3,
+      "energy-kcal_100g": 78.5
+    }
+  },
+  {
+    "code": "6111242100305",
+    "product_name": "jaouda Cremy",
+    "brands": "jaouda",
+    "categories": "Yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.6,
+      "carbohydrates_100g": 16.9,
+      "fat_100g": 3.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "6111032001003",
+    "product_name": "Assil vanille",
+    "brands": "Danone",
+    "categories": "Yogurts",
+    "serving_size": "3g",
+    "nutriments": {
+      "proteins_100g": 3.4,
+      "carbohydrates_100g": 14.0,
+      "fat_100g": 2.7,
+      "energy-kcal_100g": 95.5
+    }
+  },
+  {
+    "code": "5411188103387",
+    "product_name": "Vanille Yoghurt",
+    "brands": "alpro",
+    "categories": "Non-dairy yogurts, Vanilla yogurt, Plantaardige-yoghurt, Plantaardige-yoghurt-met-smaak, Plantaardige-zuivel-alternatieven, Vegan-en-plantaardig, Vegetarisch",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 3.7,
+      "carbohydrates_100g": 7.5,
+      "fat_100g": 2.2,
+      "energy-kcal_100g": 65.0
+    }
+  },
+  {
+    "code": "6111032008453",
+    "product_name": "danino",
+    "brands": "Danone",
+    "categories": "Strawberry yogurts, Yogurt with fruits and sugar",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 6.5,
+      "carbohydrates_100g": 12.3,
+      "fat_100g": 6.3,
+      "energy-kcal_100g": 132.2
+    }
+  },
+  {
+    "code": "6111242102781",
+    "product_name": "Tendre nature",
+    "brands": "Tendre, jouda",
+    "categories": "Yogurts",
+    "serving_size": "3g",
+    "nutriments": {
+      "proteins_100g": 4.2,
+      "carbohydrates_100g": 14.3,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 119.0
+    }
+  },
+  {
+    "code": "6111032002925",
+    "product_name": "Danone nature",
+    "brands": "Danone",
+    "categories": "Plain yogurts",
+    "serving_size": "110g",
+    "nutriments": {
+      "proteins_100g": 3.0,
+      "carbohydrates_100g": 6.7,
+      "fat_100g": 3.0,
+      "energy-kcal_100g": 66.2
+    }
+  },
+  {
+    "code": "6111242102767",
+    "product_name": "Yaourt tendre",
+    "brands": "Jaouda",
+    "categories": "Fruit yogurts, fr:Laitier",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 4.2,
+      "carbohydrates_100g": 14.3,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 119.0
+    }
+  },
+  {
+    "code": "6111242102187",
+    "product_name": "Ghani",
+    "brands": "Jaouda",
+    "categories": "Yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.2,
+      "carbohydrates_100g": 13.3,
+      "fat_100g": 1.6,
+      "energy-kcal_100g": 80.0
+    }
+  },
+  {
+    "code": "3273220541012",
+    "product_name": "Fromage blanc au lait de brebis",
+    "brands": "Vrai",
+    "categories": "Pasteurized cheeses, Plain yogurts, sheep's-milk cheeses, Fresh cream cheese with sheeps's milk, fr:Fromages blancs natures",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 5.3,
+      "carbohydrates_100g": 4.5,
+      "fat_100g": 6.3,
+      "energy-kcal_100g": 96.0
+    }
+  },
+  {
+    "code": "3661344688339",
+    "product_name": "Les 2 Vaches Vanille Bio de Madagascar 4 x 115 g",
+    "brands": "Les 2 Vaches",
+    "categories": "Sweetened yogurts, Cow milk yogurts, Flavoured yogurts",
+    "serving_size": "1 pot 115 g",
+    "nutriments": {
+      "proteins_100g": 3.7,
+      "carbohydrates_100g": 13.3,
+      "fat_100g": 2.8,
+      "energy-kcal_100g": 93.0
+    }
+  },
+  {
+    "code": "6111126001711",
+    "product_name": "Jnane nature sans sucre",
+    "brands": "Chergui",
+    "categories": "Plain yogurts",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 3.8,
+      "carbohydrates_100g": 4.7,
+      "fat_100g": 3.0,
+      "energy-kcal_100g": 75.4
+    }
+  },
+  {
+    "code": "3033490004521",
+    "product_name": "Danone le nature 125 g x 4",
+    "brands": "Danone, Danone set plain",
+    "categories": "Plain yogurts",
+    "serving_size": "125 g (Pot)",
+    "nutriments": {
+      "proteins_100g": 4.0,
+      "carbohydrates_100g": 5.3,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 46.0
+    }
+  },
+  {
+    "code": "6111032004455",
+    "product_name": "Dan up",
+    "brands": "Danone",
+    "categories": "Fermented milk drinks, Yogurts",
+    "serving_size": "170g",
+    "nutriments": {
+      "proteins_100g": 1.4118,
+      "carbohydrates_100g": 8.6471,
+      "fat_100g": 0.7059,
+      "energy-kcal_100g": 46.4706
+    }
+  },
+  {
+    "code": "6111242101272",
+    "product_name": "Muscly la force pour grandir",
+    "brands": "Jaouda",
+    "categories": "Yogurts, fr:Muscly",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 7.6,
+      "carbohydrates_100g": 15.7,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 161.0
+    }
+  },
+  {
+    "code": "6111032010333",
+    "product_name": "Danone-Peche",
+    "brands": "Danone",
+    "categories": "Yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.4,
+      "carbohydrates_100g": 14.3,
+      "fat_100g": 2.7,
+      "energy-kcal_100g": 95.0
+    }
+  },
+  {
+    "code": "6111242102552",
+    "product_name": "Dessert gourmand choco",
+    "brands": "Jaouda",
+    "categories": "Chocolate desserts, Caramel yogurts, Stirred vanilla yogurt",
+    "serving_size": "60g",
+    "nutriments": {
+      "proteins_100g": 3.33333333333333,
+      "carbohydrates_100g": 31.6666666666667,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 233.333333333333
+    }
+  },
+  {
+    "code": "3661344221772",
+    "product_name": "Yaourt saveur myrtille sauvage",
+    "brands": "LES 2 VACHES",
+    "categories": "Blueberry yogurts, Cow milk yogurts, Fruit stirred yogurts",
+    "serving_size": "115g",
+    "nutriments": {
+      "proteins_100g": 3.5,
+      "carbohydrates_100g": 13.1,
+      "fat_100g": 2.6,
+      "energy-kcal_100g": 90.4347826086957
+    }
+  },
+  {
+    "code": "4056489491217",
+    "product_name": "Skyr",
+    "brands": "Milbona",
+    "categories": "Yogurts, Plain skyrs",
+    "serving_size": "1 portion (150 g)",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 0.2,
+      "energy-kcal_100g": 62.0
+    }
+  },
+  {
+    "code": "6111266962774",
+    "product_name": "Leben",
+    "brands": "Jaouda, jaouda",
+    "categories": "Milks, Yogurts",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 3.1,
+      "carbohydrates_100g": 4.7,
+      "fat_100g": 2.4,
+      "energy-kcal_100g": 52.8
+    }
+  },
+  {
+    "code": "3560070845408",
+    "product_name": "Yaourt nature au lait entier",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Plain yogurts, Whole milk yogurts",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 3.9,
+      "carbohydrates_100g": 4.1,
+      "fat_100g": 3.4,
+      "energy-kcal_100g": 63.0
+    }
+  },
+  {
+    "code": "6111032009443",
+    "product_name": "Activia ananas fraise",
+    "brands": "Danone, \u0633\u0646\u0637\u0631\u0627\u0644 \u062f\u0627\u0646\u0648\u0646",
+    "categories": "Yogurts, Bifidus yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.7,
+      "carbohydrates_100g": 9.6,
+      "fat_100g": 1.2,
+      "energy-kcal_100g": 60.0
+    }
+  },
+  {
+    "code": "3278692111145",
+    "product_name": "Yaourt nature",
+    "brands": "Malo",
+    "categories": "Plain yogurts, fr:YAOURTS & FROMAGES BLANCS",
+    "serving_size": "125",
+    "nutriments": {
+      "proteins_100g": 4.3,
+      "carbohydrates_100g": 6.7,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 53.0
+    }
+  },
+  {
+    "code": "6111032009146",
+    "product_name": "Actimel",
+    "brands": "Danone",
+    "categories": "Yogurt drinks, Milk drinks fermented with L casei",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 1.9,
+      "carbohydrates_100g": 13.0,
+      "fat_100g": 1.8,
+      "energy-kcal_100g": 74.0
+    }
+  },
+  {
+    "code": "3329770082342",
+    "product_name": "Skyr nature (8x Nature)",
+    "brands": "Yoplait",
+    "categories": "Yogurts, Plain skyrs",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 9.3,
+      "carbohydrates_100g": 3.6,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 56.0
+    }
+  },
+  {
+    "code": "6111242102941",
+    "product_name": "Yogurt Bnine BANANA",
+    "brands": "Jaouda",
+    "categories": "Cow milk yogurts, Flavoured yogurts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.9,
+      "carbohydrates_100g": 14.3,
+      "fat_100g": 1.7,
+      "energy-kcal_100g": 88.1
+    }
+  },
+  {
+    "code": "6111126005719",
+    "product_name": "Sport",
+    "brands": "Chergui",
+    "categories": "Milks, Flavoured yogurts, Protein shakes",
+    "serving_size": "450 g",
+    "nutriments": {
+      "proteins_100g": 8.0,
+      "carbohydrates_100g": 5.3,
+      "fat_100g": 0.7,
+      "energy-kcal_100g": 60.0
+    }
+  },
+  {
+    "code": "3273220530351",
+    "product_name": "Yaourt nature 4 x 125 g",
+    "brands": "Vrai",
+    "categories": "Refrigerated foods, Plain yogurts",
+    "serving_size": "125 g (1 pot)",
+    "nutriments": {
+      "proteins_100g": 3.9,
+      "carbohydrates_100g": 4.3,
+      "fat_100g": 1.9,
+      "energy-kcal_100g": 50.0
+    }
+  },
+  {
+    "code": "3033490004514",
+    "product_name": "Yaourt le nature",
+    "brands": "Danone",
+    "categories": "Plain yogurts",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 3.8,
+      "carbohydrates_100g": 5.1,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 45.0
+    }
+  },
+  {
+    "code": "3278692111169",
+    "product_name": "Yaourt au Lait Entier saveur Vanille",
+    "brands": "Malo",
+    "categories": "Fresh foods, Sweetened yogurts, Vanilla yogurt, Flavoured yogurts, Whole milk yogurts",
+    "serving_size": "1 pot 125 g",
+    "nutriments": {
+      "proteins_100g": 3.3,
+      "carbohydrates_100g": 14.0,
+      "fat_100g": 3.1,
+      "energy-kcal_100g": 97.0
+    }
+  },
+  {
+    "code": "3229820160672",
+    "product_name": "Croustillant Chocolat",
+    "brands": "Bjorg",
+    "categories": "Breakfast cereals rich in fibre, Cereal clusters with chocolate",
+    "serving_size": "60 g",
+    "nutriments": {
+      "proteins_100g": 9.27,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 431.666666666667
+    }
+  },
+  {
+    "code": "3229820019307",
+    "product_name": "Flocons d'avoine",
+    "brands": "BJORG",
+    "categories": "Rolled oats",
+    "serving_size": "60 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 58.0,
+      "fat_100g": 7.1,
+      "energy-kcal_100g": 363.333333333333
+    }
+  },
+  {
+    "code": "3229820129488",
+    "product_name": "Muesli Raisin, Figue, Abricot",
+    "brands": "Bjorg",
+    "categories": "Mueslis with fruits",
+    "serving_size": "60g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 5.8,
+      "energy-kcal_100g": 352.0
+    }
+  },
+  {
+    "code": "3387390123210",
+    "product_name": "Chocapic",
+    "brands": "Nestl\u00e9, Chocapic",
+    "categories": "Chocolate wheat shells, Unfilled breakfast chocolate cereals fortified with vitamins and chemical elements",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 8.5,
+      "carbohydrates_100g": 73.8,
+      "fat_100g": 4.4,
+      "energy-kcal_100g": 384.0
+    }
+  },
+  {
+    "code": "5010477348678",
+    "product_name": "Special Muesli 30% fruits & noix",
+    "brands": "Jordans",
+    "categories": "Mueslis with fruits",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 7.2,
+      "energy-kcal_100g": 360.0
+    }
+  },
+  {
+    "code": "3229820782560",
+    "product_name": "Muesli Superfruits Raisins, cassis, cranberry, myrtille",
+    "brands": "Bjorg",
+    "categories": "Mueslis with fruits",
+    "serving_size": "1 serving (70 g)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 358.571428571429
+    }
+  },
+  {
+    "code": "5010029000023",
+    "product_name": "Original",
+    "brands": "Weetabix",
+    "categories": "Breakfast cereals rich in fibre, fr:Weetabix",
+    "serving_size": "37.5 g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 69.0,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 362.0
+    }
+  },
+  {
+    "code": "5010477348357",
+    "product_name": "Country Crisp 4 noix",
+    "brands": "Jordans",
+    "categories": "Breakfast cereals rich in fibre, Cereal clusters with nuts",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 58.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 465.0
+    }
+  },
+  {
+    "code": "3159470000120",
+    "product_name": "CORN FLAKES",
+    "brands": "Kellogg's",
+    "categories": "Corn flakes",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 7.0,
+      "carbohydrates_100g": 84.0,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 376.666666666667
+    }
+  },
+  {
+    "code": "3229820769165",
+    "product_name": "Muesli avoine chocolat bio",
+    "brands": "Bjorg",
+    "categories": "Mueslis with chocolate",
+    "serving_size": "30",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 8.8,
+      "energy-kcal_100g": 386.0
+    }
+  },
+  {
+    "code": "3168930010906",
+    "product_name": "Cruesli Chocolat noir",
+    "brands": "Quaker",
+    "categories": "Breakfast cereals rich in fibre, Cereal clusters with chocolate",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 8.1,
+      "carbohydrates_100g": 57.0,
+      "fat_100g": 19.0,
+      "energy-kcal_100g": 455.0
+    }
+  },
+  {
+    "code": "20003166",
+    "product_name": "FIOCCHI D'AVENA",
+    "brands": "Crownfield",
+    "categories": "Extruded flakes, Rolled oats, ro:Cereale",
+    "serving_size": "100.0g",
+    "nutriments": {
+      "proteins_100g": 13.5,
+      "carbohydrates_100g": 58.7,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "5010477348630",
+    "product_name": "Muesli bio 36% fruits, noix & graines",
+    "brands": "Jordans",
+    "categories": "Mueslis with fruits",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 9.3,
+      "carbohydrates_100g": 60.7,
+      "fat_100g": 8.4,
+      "energy-kcal_100g": 373.0
+    }
+  },
+  {
+    "code": "5010477348395",
+    "product_name": "Country Crisp - Chocolat noir 70% cacao",
+    "brands": "Jordans",
+    "categories": "Breakfast cereals rich in fibre, Cereal clusters with chocolate",
+    "serving_size": "1 portion (45 g)",
+    "nutriments": {
+      "proteins_100g": 8.8,
+      "carbohydrates_100g": 66.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 446.0
+    }
+  },
+  {
+    "code": "5010477348517",
+    "product_name": "Country Crisp 4 Baies",
+    "brands": "Jordans",
+    "categories": "Mueslis with fruits, Breakfast cereals rich in fibre, Cereal clusters with fruits",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 9.1,
+      "carbohydrates_100g": 67.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 432.0
+    }
+  },
+  {
+    "code": "3229820798110",
+    "product_name": "Granola Chocolat",
+    "brands": "Bjorg",
+    "categories": "Mueslis with chocolate",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 420.0
+    }
+  },
+  {
+    "code": "3229820797861",
+    "product_name": "Croustillant 3 noix",
+    "brands": "Bjorg",
+    "categories": "Breakfast cereals rich in fibre, Cereal clusters with nuts, Mueslis with nuts",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 56.0,
+      "fat_100g": 17.0,
+      "energy-kcal_100g": 486.666666666667
+    }
+  },
+  {
+    "code": "4008713713411",
+    "product_name": "Copos de Avena extra suaves",
+    "brands": "Br\u00fcggen",
+    "categories": "Rolled oats",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 367.5
+    }
+  },
+  {
+    "code": "5059319023762",
+    "product_name": "Miel Pops",
+    "brands": "KELLOG'S",
+    "categories": "Honey cereal balls, Cereals with honey",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 5.2,
+      "carbohydrates_100g": 85.0,
+      "fat_100g": 1.5,
+      "energy-kcal_100g": 384.0
+    }
+  },
+  {
+    "code": "5010029229110",
+    "product_name": "Crispy Minis Choco",
+    "brands": "Weetabix",
+    "categories": "Chocolate cereals",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 70.0,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 386.0
+    }
+  },
+  {
+    "code": "3421557501722",
+    "product_name": "Muesli croustillant tradition",
+    "brands": "Terres et C\u00e9r\u00e9ales",
+    "categories": "Mueslis",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 9.1,
+      "carbohydrates_100g": 68.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 440.0
+    }
+  },
+  {
+    "code": "3229820786605",
+    "product_name": "Crousti' Avoine Chocolat",
+    "brands": "Bjorg",
+    "categories": "Mueslis with chocolate, Cereal clusters with chocolate",
+    "serving_size": "60 g + 100 ml lait d'amande calcium Bjorg",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 416.0
+    }
+  },
+  {
+    "code": "3168930003632",
+    "product_name": "Quaker Oats",
+    "brands": "Quaker",
+    "categories": "Rolled oats",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "3229820116716",
+    "product_name": "Muesli aux fruits",
+    "brands": "Bjorg",
+    "categories": "Bircher-style mueslis with fruits",
+    "serving_size": "60g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 358.333333333333
+    }
+  },
+  {
+    "code": "3229820796857",
+    "product_name": "Flocons d'avoine",
+    "brands": "Bjorg",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 10.8333333333333,
+      "carbohydrates_100g": 69.1666666666667,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 363.333333333333
+    }
+  },
+  {
+    "code": "7613032779566",
+    "product_name": "chocapic",
+    "brands": "Nestl\u00e9, Chocapic",
+    "categories": "Breakfast cereals rich in fibre, Chocolate wheat shells, Unfilled breakfast chocolate cereals fortified with vitamins and chemical elements",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 8.5,
+      "carbohydrates_100g": 73.8,
+      "fat_100g": 4.4,
+      "energy-kcal_100g": 384.0
+    }
+  },
+  {
+    "code": "3168930010890",
+    "product_name": "Quaker Cruesli Chocolat au lait",
+    "brands": "Quaker",
+    "categories": "Breakfast cereals rich in fibre, Cereal clusters with chocolate",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 7.7,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 19.0,
+      "energy-kcal_100g": 471.111111111111
+    }
+  },
+  {
+    "code": "5010477365316",
+    "product_name": "Oh my crisp ! - Noix",
+    "brands": "JORDANS",
+    "categories": "Mueslis",
+    "serving_size": "400",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 47.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 440.0
+    }
+  },
+  {
+    "code": "3421557502446",
+    "product_name": "T&C Muesli croustillant avoine amandes sans gluten",
+    "brands": "Terres & c\u00e9r\u00e9ales bio",
+    "categories": "Mueslis with nuts",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 66.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 447.0
+    }
+  },
+  {
+    "code": "8402001010873",
+    "product_name": "Muesli Crunchy",
+    "brands": "Hacendado",
+    "categories": "Cereal grains, Mueslis, es:Cereales-muesly",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.8,
+      "carbohydrates_100g": 52.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 401.0
+    }
+  },
+  {
+    "code": "5010477356277",
+    "product_name": "Granola Amandes Noisettes & Graines",
+    "brands": "Jordans",
+    "categories": "Mueslis, Breakfast cereals rich in fibre",
+    "serving_size": "100",
+    "nutriments": {
+      "proteins_100g": 12.6,
+      "carbohydrates_100g": 58.9,
+      "fat_100g": 14.8,
+      "energy-kcal_100g": 451.0
+    }
+  },
+  {
+    "code": "5010477354051",
+    "product_name": "Muesli Bio Superfruits",
+    "brands": "Jordans",
+    "categories": "Mueslis with fruits",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 11.2,
+      "carbohydrates_100g": 61.8,
+      "fat_100g": 5.5,
+      "energy-kcal_100g": 360.0
+    }
+  },
+  {
+    "code": "3560071407650",
+    "product_name": "Muesli de quinoa y chocolate",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Crunchy muesli with chocolate not fortified with vitamins and chemical elements",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 9.1,
+      "carbohydrates_100g": 67.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 424.0
+    }
+  },
+  {
+    "code": "20621469",
+    "product_name": "Special Flakes Original",
+    "brands": "Crownfield",
+    "categories": "Breakfast cereals rich in fibre, Mixed cereal flakes",
+    "serving_size": "1 serving (50 g)",
+    "nutriments": {
+      "proteins_100g": 8.9,
+      "carbohydrates_100g": 79.5,
+      "fat_100g": 1.8,
+      "energy-kcal_100g": 386.0
+    }
+  },
+  {
+    "code": "5010477348555",
+    "product_name": "Country Crisp 4 Noix",
+    "brands": "Jordans",
+    "categories": "Cereal clusters with nuts",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 58.6,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 465.0
+    }
+  },
+  {
+    "code": "3560070614202",
+    "product_name": "Copos de Avena Integral",
+    "brands": "Original",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "3421557910203",
+    "product_name": "Flocons d'avoine complets",
+    "brands": "Terres & C\u00e9r\u00e9ales, Terres & C\u00e9r\u00e9ales BIO",
+    "categories": "Rolled oats",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 371.0
+    }
+  },
+  {
+    "code": "5053827199568",
+    "product_name": "Tresor - Choco Nut",
+    "brands": "Kellogg's",
+    "categories": "Flakes, Filled cereals, Beleg, Loops, Ontbijtgranen, Pops",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 7.1,
+      "carbohydrates_100g": 69.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 458.094327597195
+    }
+  },
+  {
+    "code": "3564706604360",
+    "product_name": "Muesli Chocolat-Noisette",
+    "brands": "Grainea",
+    "categories": "Crunchy muesli with chocolate not fortified with vitamins and chemical elements",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 9.9,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 17.0,
+      "energy-kcal_100g": 446.0
+    }
+  },
+  {
+    "code": "20283360",
+    "product_name": "Fiocchi di avena integrali",
+    "brands": "Crownfield",
+    "categories": "Extruded flakes, Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 5.4,
+      "carbohydrates_100g": 23.5,
+      "fat_100g": 2.8,
+      "energy-kcal_100g": 149.0
+    }
+  },
+  {
+    "code": "5050083296079",
+    "product_name": "Cereales special K original",
+    "brands": "Kellogg's",
+    "categories": "Breakfast cereals rich in fibre, Mixed cereal flakes",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 8.0,
+      "carbohydrates_100g": 84.0,
+      "fat_100g": 1.3,
+      "energy-kcal_100g": 392.0
+    }
+  },
+  {
+    "code": "8480000156112",
+    "product_name": "Avena crunchy",
+    "brands": "Hacendado",
+    "categories": "Extruded cereals",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 66.0,
+      "fat_100g": 5.8,
+      "energy-kcal_100g": 387.0
+    }
+  },
+  {
+    "code": "40897677",
+    "product_name": "Hafer Flocken Zart",
+    "brands": "Crownfield",
+    "categories": "Rolled oats",
+    "serving_size": "40 gram",
+    "nutriments": {
+      "proteins_100g": 13.2,
+      "carbohydrates_100g": 59.5,
+      "fat_100g": 6.7,
+      "energy-kcal_100g": 372.5
+    }
+  },
+  {
+    "code": "5900617002983",
+    "product_name": "Granola chocolate / pieces of chocolate",
+    "brands": "Nutrition sante, Sante",
+    "categories": "Mueslis with chocolate",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.6,
+      "carbohydrates_100g": 66.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 456.0
+    }
+  },
+  {
+    "code": "3421557110313",
+    "product_name": "Krounchy chocolat",
+    "brands": "Grillon d'Or",
+    "categories": "Vegan products, Mueslis with chocolate, Breakfast cereals rich in fibre, Cereal clusters with chocolate",
+    "serving_size": "50 g",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 65.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 442.0
+    }
+  },
+  {
+    "code": "3229820800721",
+    "product_name": "muesli superfruits",
+    "brands": "Bjorg",
+    "categories": "Mueslis with fruits",
+    "serving_size": "70g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 357.0
+    }
+  },
+  {
+    "code": "3421557501630",
+    "product_name": "Muesli aux fruits",
+    "brands": "T&C Terres & Cereales BIO",
+    "categories": "Bircher-style mueslis with fruits",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 9.7,
+      "carbohydrates_100g": 61.0,
+      "fat_100g": 5.4,
+      "energy-kcal_100g": 354.0
+    }
+  },
+  {
+    "code": "3421557502767",
+    "product_name": "Muesli au chocolat",
+    "brands": "Terres et C\u00e9r\u00e9ales",
+    "categories": "Frozen foods, Mueslis with chocolate",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 407.0
+    }
+  },
+  {
+    "code": "3421557110221",
+    "product_name": "Muesli avoine amandes chocolat",
+    "brands": "TERRES ET C\u00c9R\u00c9ALES",
+    "categories": "Mueslis with chocolate",
+    "serving_size": "50g",
+    "nutriments": {
+      "proteins_100g": 8.7,
+      "carbohydrates_100g": 65.0,
+      "fat_100g": 17.0,
+      "energy-kcal_100g": 456.0
+    }
+  },
+  {
+    "code": "5010477360755",
+    "product_name": "Granola chocolat noir - faible en sucre",
+    "brands": "Jordans",
+    "categories": "Frozen foods, Mueslis with chocolate",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 11.1,
+      "carbohydrates_100g": 65.4,
+      "fat_100g": 13.3,
+      "energy-kcal_100g": 460.0
+    }
+  },
+  {
+    "code": "3111902100037",
+    "product_name": "Muesli Bio Croustillant Amande Vanille",
+    "brands": "Charles Vignon",
+    "categories": "Mueslis with nuts",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 9.2,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 457.777777777778
+    }
+  },
+  {
+    "code": "3560071407773",
+    "product_name": "Croustillant graines de courge et de tournesol",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Mueslis, fr:Muesli-croustillant-au-graines-de-courge-et-de-tournesol",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 61.0,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 425.0
+    }
+  },
+  {
+    "code": "4056489687337",
+    "product_name": "Muesli Crunchy",
+    "brands": "Crownfield",
+    "categories": "Mueslis with chocolate",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.9,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 15.8,
+      "energy-kcal_100g": 445.0
+    }
+  },
+  {
+    "code": "3229820786599",
+    "product_name": "Flocons d'avoine 4 graines et raisins",
+    "brands": "Bjorg",
+    "categories": "Mueslis with fruits",
+    "serving_size": "60g",
+    "nutriments": {
+      "proteins_100g": 15.0,
+      "carbohydrates_100g": 51.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 394.0
+    }
+  },
+  {
+    "code": "3564706612792",
+    "product_name": "Muesli 4 Noix",
+    "brands": "Marque Rep\u00e8re, Grain\u00e9a",
+    "categories": "Mueslis with nuts",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 463.0
+    }
+  },
+  {
+    "code": "3560071407568",
+    "product_name": "Muesli 35 fruits, noix et graines",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Mueslis with fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.8,
+      "carbohydrates_100g": 63.0,
+      "fat_100g": 8.3,
+      "energy-kcal_100g": 380.0
+    }
+  },
+  {
+    "code": "3564707186315",
+    "product_name": "Muesli croustillant 3 noix",
+    "brands": "Bio Village, Marque Rep\u00e8re",
+    "categories": "Mueslis with fruits, Mueslis with nuts",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 64.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 446.0
+    }
+  },
+  {
+    "code": "4056489210016",
+    "product_name": "Muesli 4 nuts",
+    "brands": "Crownfield, Lidl",
+    "categories": "Mueslis with nuts",
+    "serving_size": "50g",
+    "nutriments": {
+      "proteins_100g": 10.3,
+      "carbohydrates_100g": 61.1,
+      "fat_100g": 16.9,
+      "energy-kcal_100g": 454.0
+    }
+  },
+  {
+    "code": "3560070792368",
+    "product_name": "Croustillant Nature",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Cereal flakes, Crunchy cereal clusters, Crunchy mueslis without fruits",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 8.9,
+      "carbohydrates_100g": 69.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 447.0
+    }
+  },
+  {
+    "code": "8480000094926",
+    "product_name": "Muesli 50% frutas y frutos secos",
+    "brands": "Hacendado",
+    "categories": "Mueslis with fruits",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 6.8,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 9.3,
+      "energy-kcal_100g": 367.0
+    }
+  },
+  {
+    "code": "3250390784807",
+    "product_name": "Muesli crisp 4 noix",
+    "brands": "Chabrior",
+    "categories": "Crunchy mueslis",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 474.8
+    }
+  },
+  {
+    "code": "3760336830289",
+    "product_name": "Le Granola Chocolat",
+    "brands": "funkie",
+    "categories": "Crunchy mueslis with chocolate",
+    "serving_size": "30",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 67.0,
+      "fat_100g": 8.4,
+      "energy-kcal_100g": 405.0
+    }
+  },
+  {
+    "code": "5070000126579",
+    "product_name": "Granola Super Nutty",
+    "brands": "Bio&Me",
+    "categories": "Mueslis",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 10.9,
+      "carbohydrates_100g": 50.2,
+      "fat_100g": 14.4,
+      "energy-kcal_100g": 402.0
+    }
+  },
+  {
+    "code": "3229820800844",
+    "product_name": "Muesli avoine chocolat",
+    "brands": "Bjorg",
+    "categories": "Mueslis with chocolate",
+    "serving_size": "100",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 61.0,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 399.0
+    }
+  },
+  {
+    "code": "5018357012497",
+    "product_name": "simply nutty muesli",
+    "brands": "dorset cereals",
+    "categories": "Nuts, Mueslis with nuts",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 9.9,
+      "carbohydrates_100g": 64.4,
+      "fat_100g": 6.8,
+      "energy-kcal_100g": 376.0
+    }
+  },
+  {
+    "code": "5010477357335",
+    "product_name": "Muesli bio noix & graines",
+    "brands": "Jordans",
+    "categories": "Mueslis with fruits, Mueslis with nuts",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 13.6,
+      "carbohydrates_100g": 50.9,
+      "fat_100g": 16.8,
+      "energy-kcal_100g": 427.0
+    }
+  },
+  {
+    "code": "3560071407681",
+    "product_name": "Croustillant fruits rouges",
+    "brands": "Carrefour BIO",
+    "categories": "Crunchy mueslis with fruits, Cereal clusters with fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 9.3,
+      "carbohydrates_100g": 66.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 426.0
+    }
+  },
+  {
+    "code": "3580281080108",
+    "product_name": "Muesli crunchy",
+    "brands": "Maison P\u00e2tissi\u00e8re",
+    "categories": "Mueslis with chocolate",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 9.1,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 457.0
+    }
+  },
+  {
+    "code": "3564706624467",
+    "product_name": "Flocons d'avoine",
+    "brands": "Marque Rep\u00e8re",
+    "categories": "Rolled oats",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "3560071190965",
+    "product_name": "Flocons d'avoine",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "3564707116169",
+    "product_name": "Flocons d'Avoine",
+    "brands": "Bio Village, Marque Rep\u00e8re",
+    "categories": "Rolled oats",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "3421557910210",
+    "product_name": "Flocons d'avoine complets",
+    "brands": "Terres & C\u00e9r\u00e9ales Bio",
+    "categories": "Rolled oats",
+    "serving_size": "50 g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 371.0
+    }
+  },
+  {
+    "code": "5000108478119",
+    "product_name": "Quaker White Oats",
+    "brands": "Quaker",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 374.0
+    }
+  },
+  {
+    "code": "5099801003339",
+    "product_name": "Organic Jumbo Oats",
+    "brands": "Flahavan's",
+    "categories": "Rolled oats, Oat",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 11.25,
+      "carbohydrates_100g": 65.0,
+      "fat_100g": 5.75,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "5000108022152",
+    "product_name": "PORRIDGE OATS",
+    "brands": "QUAKER",
+    "categories": "Porridge, Rolled oats, Oat",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "6111180015501",
+    "product_name": "Flocons d avoine",
+    "brands": "javana",
+    "categories": "Rolled oats, Oat",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.5,
+      "carbohydrates_100g": 59.4,
+      "fat_100g": 7.6,
+      "energy-kcal_100g": 378.0
+    }
+  },
+  {
+    "code": "3564706753389",
+    "product_name": "Flocons d'avoine",
+    "brands": "GRAIN\u00c9A",
+    "categories": "Extruded flakes, Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 57.0,
+      "fat_100g": 6.8,
+      "energy-kcal_100g": 365.0
+    }
+  },
+  {
+    "code": "4088600056135",
+    "product_name": "Organic Jumbo Porridge Oats",
+    "brands": "Kavanagh's",
+    "categories": "Porridge, Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 11.25,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 360.0
+    }
+  },
+  {
+    "code": "3596710443673",
+    "product_name": "Flocons d'avoine",
+    "brands": "Auchan",
+    "categories": "Rolled oats",
+    "serving_size": "40 g (40 g)",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "5900617029300",
+    "product_name": "Oatflakes",
+    "brands": "Sant\u00e9",
+    "categories": "Rolled oats",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 7.2,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "3421557701504",
+    "product_name": "Flocons d'avoine SANS GLUTEN - 500g",
+    "brands": "Grillon d'Or",
+    "categories": "Rolled oats",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 61.0,
+      "fat_100g": 7.1,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "3596710494118",
+    "product_name": "Flocons d'Avoine",
+    "brands": "Auchan, Auchan Bio",
+    "categories": "Cereal bars, Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 6.9,
+      "energy-kcal_100g": 369.0
+    }
+  },
+  {
+    "code": "4056489413455",
+    "product_name": "Rolled Oat Flakes",
+    "brands": "Crownfield",
+    "categories": "Rolled oats",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 62.0,
+      "fat_100g": 5.7,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "3421557501524",
+    "product_name": "Flocons d'avoine sans gluten",
+    "brands": "Terres Et Cereales",
+    "categories": "Rolled oats",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 6.7,
+      "energy-kcal_100g": 364.0
+    }
+  },
+  {
+    "code": "4335619092648",
+    "product_name": "Flocons d'avoine",
+    "brands": "Crownfield",
+    "categories": "Rolled oats, Oat flours",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 13.2,
+      "carbohydrates_100g": 59.5,
+      "fat_100g": 6.7,
+      "energy-kcal_100g": 371.0
+    }
+  },
+  {
+    "code": "2006050133741",
+    "product_name": "Flocons d'avoine",
+    "brands": "Aldi, Bon et Bio",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "5010029208610",
+    "product_name": "Weetabix Oatiflakes",
+    "brands": "Weetabix",
+    "categories": "Rolled oats",
+    "serving_size": "1 portion (30 g)",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 67.0,
+      "fat_100g": 8.6,
+      "energy-kcal_100g": 405.0
+    }
+  },
+  {
+    "code": "5099801003315",
+    "product_name": "Organic Porridge Oats",
+    "brands": "Flahavan's",
+    "categories": "Porridge, Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 11.25,
+      "carbohydrates_100g": 65.0,
+      "fat_100g": 5.75,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "8710100426588",
+    "product_name": "Flocons d'avoine - Source de fibres",
+    "brands": "QUAKER",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "26018690",
+    "product_name": "Flocons d'Avoines",
+    "brands": "Golden Bridge",
+    "categories": "Rolled oats",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "3580281080160",
+    "product_name": "Flocons d'avoine bio",
+    "brands": "Agidra",
+    "categories": "Frozen foods, Rolled oats",
+    "serving_size": "50g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "5055958705342",
+    "product_name": "Cherry Bakewell Oat Boosts",
+    "brands": "graze",
+    "categories": "Cereal bars, Cooked oat flakes, Oat-biscuits",
+    "serving_size": "1 bar (30 g)",
+    "nutriments": {
+      "proteins_100g": 6.33333333333333,
+      "carbohydrates_100g": 46.6666666666667,
+      "fat_100g": 22.3333333333333,
+      "energy-kcal_100g": 436.666666666667
+    }
+  },
+  {
+    "code": "3329483601205",
+    "product_name": "Flocons d'avoine petits",
+    "brands": "Markal",
+    "categories": "Cereal grains, Rolled oats",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 56.0,
+      "fat_100g": 6.9,
+      "energy-kcal_100g": 364.0
+    }
+  },
+  {
+    "code": "3560071478643",
+    "product_name": "Flocons d'avoine complete",
+    "brands": "Carrefour",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 6.6,
+      "energy-kcal_100g": 363.0
+    }
+  },
+  {
+    "code": "0675625371189",
+    "product_name": "Sprouted Rolled Oats",
+    "brands": "One Degree Organic Foods",
+    "categories": "Rolled oats",
+    "serving_size": "0.5 cup (52 g)",
+    "nutriments": {
+      "proteins_100g": 13.4615384615385,
+      "carbohydrates_100g": 65.3846153846154,
+      "fat_100g": 6.73076923076923,
+      "energy-kcal_100g": 384.615384615385
+    }
+  },
+  {
+    "code": "0030000010402",
+    "product_name": "Oats",
+    "brands": "Quaker",
+    "categories": "Cereal grains, Rolled oats",
+    "serving_size": "1 1/2 cup dry (40 g)",
+    "nutriments": {
+      "proteins_100g": 12.5,
+      "carbohydrates_100g": 67.5,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "8017596077226",
+    "product_name": "Fiocchi di avena Bio",
+    "brands": "Tre mulini - Eurospin",
+    "categories": "Rolled oats",
+    "serving_size": "25g",
+    "nutriments": {
+      "proteins_100g": 11.8,
+      "carbohydrates_100g": 57.4,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 363.0
+    }
+  },
+  {
+    "code": "5000108030904",
+    "product_name": "Jumbo Oats",
+    "brands": "Quaker",
+    "categories": "Porridge, Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 60.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "3350033310780",
+    "product_name": "Flocons d'avoine complets",
+    "brands": "Monoprix",
+    "categories": "Rolled oats",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.6,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "5000119092502",
+    "product_name": "Scottish Oats",
+    "brands": "Tesco",
+    "categories": "Rolled oats",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 11.7,
+      "carbohydrates_100g": 59.6,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "8901491103794",
+    "product_name": "Oats",
+    "brands": "Pepsico, Quaker",
+    "categories": "Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 11.8,
+      "carbohydrates_100g": 68.5,
+      "fat_100g": 9.5,
+      "energy-kcal_100g": 407.0
+    }
+  },
+  {
+    "code": "4056489462828",
+    "product_name": "Porridge Oats",
+    "brands": "Lidl",
+    "categories": "Porridge, Rolled oats",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 56.0,
+      "fat_100g": 8.5,
+      "energy-kcal_100g": 367.0
+    }
+  },
+  {
+    "code": "0030000012000",
+    "product_name": "Quick 1-Minute Oats",
+    "brands": "Quaker Oats",
+    "categories": "Rolled oats",
+    "serving_size": "40g",
+    "nutriments": {
+      "proteins_100g": 12.5,
+      "carbohydrates_100g": 67.5,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "3596710531608",
+    "product_name": "Flocons d'avoine",
+    "brands": "Auchan",
+    "categories": "Cereal bars, Rolled oats",
+    "serving_size": "40 g (40 g)",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 7.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "3256228285898",
+    "product_name": "Flocons d'avoine bio, paquet 900g",
+    "brands": "U, U Bio",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 56.0,
+      "fat_100g": 6.9,
+      "energy-kcal_100g": 364.0
+    }
+  },
+  {
+    "code": "8595229903383",
+    "product_name": "OAT BETA GLUCANS CAN HELP REDUCE CHOLESTEROL 100%",
+    "brands": "Emco",
+    "categories": "Rolled oats",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 58.0,
+      "fat_100g": 6.5,
+      "energy-kcal_100g": 366.0
+    }
+  },
+  {
+    "code": "3421557701023",
+    "product_name": "Flocons d'avoine gros",
+    "brands": "Biocoop",
+    "categories": "Rolled oats, fr:Flocons d'avoine nature",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 61.0,
+      "fat_100g": 7.1,
+      "energy-kcal_100g": 376.0
+    }
+  },
+  {
+    "code": "3327272107969",
+    "product_name": "Menguy's Peanut 100%",
+    "brands": "Menguy's",
+    "categories": "Peanut butters",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 28.0,
+      "carbohydrates_100g": 13.0,
+      "fat_100g": 48.0,
+      "energy-kcal_100g": 610.0
+    }
+  },
+  {
+    "code": "0037600106009",
+    "product_name": "Creamy Peanut Butter",
+    "brands": "Skippy",
+    "categories": "Nut butters, Creamy peanut butters, Beurres de cachuetes",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 26.9,
+      "carbohydrates_100g": 16.6,
+      "fat_100g": 43.4,
+      "energy-kcal_100g": 605.0
+    }
+  },
+  {
+    "code": "8480000168832",
+    "product_name": "Crema de cacahuetes 100%",
+    "brands": "Hacendado",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": "15 g",
+    "nutriments": {
+      "proteins_100g": 30.0,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 46.6666666666667,
+      "energy-kcal_100g": 606.666666666667
+    }
+  },
+  {
+    "code": "6111262821150",
+    "product_name": "Pindakaas",
+    "brands": "Dulcetto",
+    "categories": "Peanut butters",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 24.3,
+      "carbohydrates_100g": 24.8,
+      "fat_100g": 48.2,
+      "energy-kcal_100g": 583.0
+    }
+  },
+  {
+    "code": "5013665115571",
+    "product_name": "BEURRE DE CACAHUETES 99% CACAHUETES",
+    "brands": "WHOLE EARTH",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 29.4,
+      "carbohydrates_100g": 11.5,
+      "fat_100g": 45.7,
+      "energy-kcal_100g": 592.0
+    }
+  },
+  {
+    "code": "20474478",
+    "product_name": "Peanut Butter",
+    "brands": "Mcennedy",
+    "categories": "Peanut butters, Nut butters, alimentos-a-base-de-plantas, alimentos-e-bebidas-a-base-de-plantas, produtos-para-barrar-a-base-de-plantas",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 23.1,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 55.6,
+      "energy-kcal_100g": 653.0
+    }
+  },
+  {
+    "code": "4056489424925",
+    "product_name": "Smooth Peanut Butter",
+    "brands": "Maribel",
+    "categories": "Vegetable fats, Nut butters, Creamy peanut butters",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 29.2,
+      "carbohydrates_100g": 14.9,
+      "fat_100g": 53.0,
+      "energy-kcal_100g": 661.0
+    }
+  },
+  {
+    "code": "5600826202982",
+    "product_name": "Peanut butter",
+    "brands": "Prozis",
+    "categories": "Peanut butters",
+    "serving_size": "500 g",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 13.0,
+      "fat_100g": 51.0,
+      "energy-kcal_100g": 629.0
+    }
+  },
+  {
+    "code": "4056489340607",
+    "product_name": "pindakaas met stukjes noot",
+    "brands": "Lidl",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": "100 gram",
+    "nutriments": {
+      "proteins_100g": 27.0,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 53.0,
+      "energy-kcal_100g": 640.0
+    }
+  },
+  {
+    "code": "4056489340591",
+    "product_name": "Manteiga de amendoim cremosa",
+    "brands": "Maribel",
+    "categories": "Nut butters, Pure peanut butters",
+    "serving_size": "15 g",
+    "nutriments": {
+      "proteins_100g": 27.0,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 53.0,
+      "energy-kcal_100g": 646.67
+    }
+  },
+  {
+    "code": "0068100084276",
+    "product_name": "Smooth",
+    "brands": "Kraft",
+    "categories": "Nut butters, Creamy peanut butters",
+    "serving_size": "1 serving (15 g)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 26.6666666666667,
+      "fat_100g": 53.3333333333333,
+      "energy-kcal_100g": 600.0
+    }
+  },
+  {
+    "code": "5014213711290",
+    "product_name": "Crunchy Peanut Butter",
+    "brands": "Meridian, Meridian Foods",
+    "categories": "Nut butters, Crunchy peanut butters",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 16.0,
+      "fat_100g": 47.0,
+      "energy-kcal_100g": 606.0
+    }
+  },
+  {
+    "code": "5060367180758",
+    "product_name": "Pip and Nut Crunchy Peanut Butter",
+    "brands": "Pip & Nut",
+    "categories": "Nut butters, Crunchy peanut butters",
+    "serving_size": "1 15g (15 g)",
+    "nutriments": {
+      "proteins_100g": 27.0,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 49.0,
+      "energy-kcal_100g": 593.333333333333
+    }
+  },
+  {
+    "code": "5060367181311",
+    "product_name": "Crunchy Peanut Butter",
+    "brands": "Dip & Nut",
+    "categories": "Crunchy peanut butters",
+    "serving_size": "1 portion (15 g)",
+    "nutriments": {
+      "proteins_100g": 26.6666666666667,
+      "carbohydrates_100g": 13.3333333333333,
+      "fat_100g": 46.6666666666667,
+      "energy-kcal_100g": 593.333333333333
+    }
+  },
+  {
+    "code": "8710411045058",
+    "product_name": "Pate d'arachide",
+    "brands": "pcd",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 8.0,
+      "fat_100g": 53.0,
+      "energy-kcal_100g": 634.0
+    }
+  },
+  {
+    "code": "5014213711306",
+    "product_name": "Smooth Peanut Butter",
+    "brands": "Meridian",
+    "categories": "Nut butters, Creamy peanut butters",
+    "serving_size": "1 portion (15 g)",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 16.0,
+      "fat_100g": 47.0,
+      "energy-kcal_100g": 606.666666666667
+    }
+  },
+  {
+    "code": "4056489891529",
+    "product_name": "100% crema di arachidi",
+    "brands": "Maribel",
+    "categories": "Peanut butters, Vegan, it:Burro-d-arachidi",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.8,
+      "carbohydrates_100g": 14.0,
+      "fat_100g": 49.0,
+      "energy-kcal_100g": 617.0
+    }
+  },
+  {
+    "code": "4335619022607",
+    "product_name": "Bio Peanut butter crunchy",
+    "brands": "Lidl, Maribel",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 25.9,
+      "carbohydrates_100g": 8.6,
+      "fat_100g": 54.5,
+      "energy-kcal_100g": 644.0
+    }
+  },
+  {
+    "code": "5013665108801",
+    "product_name": "Crunchy Peanut Butter",
+    "brands": "Whole earth",
+    "categories": "Nut butters, Crunchy peanut butters",
+    "serving_size": "1 portion (17 g)",
+    "nutriments": {
+      "proteins_100g": 27.7,
+      "carbohydrates_100g": 7.4,
+      "fat_100g": 54.3,
+      "energy-kcal_100g": 643.0
+    }
+  },
+  {
+    "code": "0051500255162",
+    "product_name": "Creamy Peanut Butter",
+    "brands": "Jif",
+    "categories": "fr:P\u00e2tes \u00e0 tartiner, Nut butters, Creamy peanut butters",
+    "serving_size": "1 serving (33 g)",
+    "nutriments": {
+      "proteins_100g": 21.2121212121212,
+      "carbohydrates_100g": 24.2424242424242,
+      "fat_100g": 48.4848484848485,
+      "energy-kcal_100g": 575.757575757576
+    }
+  },
+  {
+    "code": "5600826203613",
+    "product_name": "Peanut butter",
+    "brands": "Prozis",
+    "categories": "Crunchy peanut butters",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 13.0,
+      "fat_100g": 51.0,
+      "energy-kcal_100g": 626.0
+    }
+  },
+  {
+    "code": "5060367181274",
+    "product_name": "Smooth Peanut Butter",
+    "brands": "pip & nut",
+    "categories": "Creamy peanut butters",
+    "serving_size": "15 g",
+    "nutriments": {
+      "proteins_100g": 27.0,
+      "carbohydrates_100g": 11.0,
+      "fat_100g": 49.0,
+      "energy-kcal_100g": 593.333333333333
+    }
+  },
+  {
+    "code": "8002352302001",
+    "product_name": "amandino",
+    "brands": "damiano",
+    "categories": "Whole almond purees",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 24.5,
+      "carbohydrates_100g": 8.5,
+      "fat_100g": 53.8,
+      "energy-kcal_100g": 633.0
+    }
+  },
+  {
+    "code": "5013665108344",
+    "product_name": "Smooth Organic Peanut Butter",
+    "brands": "Whole Earth",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 26.9,
+      "carbohydrates_100g": 10.5,
+      "fat_100g": 50.3,
+      "energy-kcal_100g": 618.0
+    }
+  },
+  {
+    "code": "5014213001049",
+    "product_name": "Crunchy Peanut Butter",
+    "brands": "Meridian",
+    "categories": "Peanut butters, Nut butters",
+    "serving_size": "15 g",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 16.0,
+      "fat_100g": 47.0,
+      "energy-kcal_100g": 606.0
+    }
+  },
+  {
+    "code": "7613036021265",
+    "product_name": "nuggets soja",
+    "brands": "Garden gourmet",
+    "categories": "Plant-based foods, Vegan nuggets",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 13.1,
+      "carbohydrates_100g": 15.0,
+      "fat_100g": 12.5,
+      "energy-kcal_100g": 236.0
+    }
+  },
+  {
+    "code": "7613037397956",
+    "product_name": "GARDEN GOURMET Sensational Burger Soja 226g",
+    "brands": "Garden gourmet, Herta, Sensational",
+    "categories": "Patties from soy and or wheat proteins, Soy steak, Vegan patties",
+    "serving_size": "113 g (portion)",
+    "nutriments": {
+      "proteins_100g": 12.4,
+      "carbohydrates_100g": 3.9,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 176.0
+    }
+  },
+  {
+    "code": "7613035982055",
+    "product_name": "Le Gourmand Soja, Poivre et Persil",
+    "brands": "Nestl\u00e9, Garden gourmet",
+    "categories": "Plant-based foods, Patties from soy and or wheat proteins",
+    "serving_size": "80 g (portion)",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 10.4,
+      "fat_100g": 4.8,
+      "energy-kcal_100g": 173.0
+    }
+  },
+  {
+    "code": "5034467000216",
+    "product_name": "NAKED ORGANIC TOFU",
+    "brands": "The Tofoo Co.",
+    "categories": "Meat analogues, Plain tofu",
+    "serving_size": "70 g",
+    "nutriments": {
+      "proteins_100g": 16.5,
+      "carbohydrates_100g": 1.1,
+      "fat_100g": 7.8,
+      "energy-kcal_100g": 145.714285714286
+    }
+  },
+  {
+    "code": "7613035982116",
+    "product_name": "Falafels Pois chiches",
+    "brands": "Nestl\u00e9, Garden gourmet",
+    "categories": "Meat analogues, Refrigerated falafel",
+    "serving_size": "95 g (portion)",
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 18.0,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 187.0
+    }
+  },
+  {
+    "code": "3760257091288",
+    "product_name": "Steaks de pois",
+    "brands": "HARi&CO",
+    "categories": "Plant-based foods and beverages, Meat analogues, Vegetarian patties",
+    "serving_size": "85 g",
+    "nutriments": {
+      "proteins_100g": 21.0,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 284.0
+    }
+  },
+  {
+    "code": "3760324300268",
+    "product_name": "Jambon vegetale",
+    "brands": "HappyVore",
+    "categories": "Ham substitutes",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 3.6,
+      "fat_100g": 2.2,
+      "energy-kcal_100g": 120.0
+    }
+  },
+  {
+    "code": "3259011223978",
+    "product_name": "L'Authentique Vegan",
+    "brands": "Soy",
+    "categories": "Plant-based foods, Patties from soy and or wheat proteins",
+    "serving_size": "90 g",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 11.0,
+      "fat_100g": 17.0,
+      "energy-kcal_100g": 281.0
+    }
+  },
+  {
+    "code": "3175681262270",
+    "product_name": "Coeur de burger - Texas BBQ",
+    "brands": "C\u00e9r\u00e9al Bio",
+    "categories": "Plant-based foods, Patties from soy and or wheat proteins",
+    "serving_size": "80 g",
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 224.0
+    }
+  },
+  {
+    "code": "3175681216303",
+    "product_name": "Les Galettes Boulgour - Roquefort & Figues",
+    "brands": "C\u00e9r\u00e9al Bio",
+    "categories": "Plant-based foods, Meat analogues, Vegetarian patties",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 8.0,
+      "carbohydrates_100g": 30.0,
+      "fat_100g": 7.6,
+      "energy-kcal_100g": 230.0
+    }
+  },
+  {
+    "code": "8410789140118",
+    "product_name": "Tofu firme",
+    "brands": "Hacendado",
+    "categories": "Legume seeds, Meat analogues, Plain tofu",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 11.1,
+      "carbohydrates_100g": 0.9,
+      "fat_100g": 6.9,
+      "energy-kcal_100g": 110.0
+    }
+  },
+  {
+    "code": "5034467000223",
+    "product_name": "SMOKED ORGANIC TOFU",
+    "brands": "The Tofoo Co.",
+    "categories": "Meat analogues, Smoked tofu",
+    "serving_size": "112.5 g",
+    "nutriments": {
+      "proteins_100g": 16.9,
+      "carbohydrates_100g": 1.9,
+      "fat_100g": 7.7,
+      "energy-kcal_100g": 146.666666666667
+    }
+  },
+  {
+    "code": "3259011142132",
+    "product_name": "Tempeh",
+    "brands": "Soy",
+    "categories": "Meat analogues, Tempeh",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 9.4,
+      "energy-kcal_100g": 179.0
+    }
+  },
+  {
+    "code": "4012359133007",
+    "product_name": "Tofu fumesse",
+    "brands": "Taifun",
+    "categories": "Vegan sausages, Vegetarian Vienna sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 15.0,
+      "carbohydrates_100g": 5.3,
+      "fat_100g": 19.0,
+      "energy-kcal_100g": 256.0
+    }
+  },
+  {
+    "code": "6111162000181",
+    "product_name": "Joly Thon Entier",
+    "brands": "Joly",
+    "categories": "Tunas in oil, fr:Thons-a-l-huile-vegetale",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 33.0,
+      "carbohydrates_100g": 0.97,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 175.0
+    }
+  },
+  {
+    "code": "8410111211202",
+    "product_name": "Atun",
+    "brands": "ISABEL, Isabel",
+    "categories": "Canned tunas, at\u00fan-en-aceite, sk:tuniak-v-oleji",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 27.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 198.0
+    }
+  },
+  {
+    "code": "6111162001102",
+    "product_name": "Thon Joly",
+    "brands": "Doha, Joly",
+    "categories": "Tunas in oil",
+    "serving_size": "85g",
+    "nutriments": {
+      "proteins_100g": 33.0,
+      "carbohydrates_100g": 0.96,
+      "fat_100g": 4.4,
+      "energy-kcal_100g": 175.0
+    }
+  },
+  {
+    "code": "4056489254683",
+    "product_name": "Fisch Thunfisch Filets in eigenem Saft",
+    "brands": "Nixe",
+    "categories": "Canned tunas",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 27.8,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.8,
+      "energy-kcal_100g": 120.0
+    }
+  },
+  {
+    "code": "3341430551449",
+    "product_name": "TAM THON - Huile",
+    "brands": "TAM",
+    "categories": "Canned tunas",
+    "serving_size": "52g",
+    "nutriments": {
+      "proteins_100g": 25.8,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 14.2,
+      "energy-kcal_100g": 231.0
+    }
+  },
+  {
+    "code": "3019081239626",
+    "product_name": "Thon entier au nature",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Whole tunas, Tunas in brine, fr:Thon au naturel Albacore",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "3019081239640",
+    "product_name": "Thon entier au naturel Albacore",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Whole tunas, Tunas in brine, fr:Thons albacore au naturel",
+    "serving_size": "93",
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "3341430490380",
+    "product_name": "Thon a lhuile",
+    "brands": "TAM",
+    "categories": "Tunas in oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 29.6,
+      "carbohydrates_100g": 0.2,
+      "fat_100g": 2.8,
+      "energy-kcal_100g": 145.0
+    }
+  },
+  {
+    "code": "6111162000464",
+    "product_name": "Joly",
+    "brands": "Les Conserveries Marocaines Doha",
+    "categories": "Canned tunas, canned-drained-tuna-flaked-in-oil",
+    "serving_size": "85g",
+    "nutriments": {
+      "proteins_100g": 33.0,
+      "carbohydrates_100g": 0.96,
+      "fat_100g": 4.4,
+      "energy-kcal_100g": 175.4
+    }
+  },
+  {
+    "code": "3019081239862",
+    "product_name": "Thon entier au naturel albacore",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Tunas in brine, fr:Thons albacore au naturel",
+    "serving_size": "1 bo\ufffdte",
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "3263670434910",
+    "product_name": "Thon Blanc au Naturel",
+    "brands": "Connetable",
+    "categories": "Canned tunas, fr:Thons blancs au naturel, Labeled-products",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 5.0,
+      "energy-kcal_100g": 198.666666666667
+    }
+  },
+  {
+    "code": "3019081239237",
+    "product_name": "Thon entier au naturel",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Tunas in brine, fr:Thons albacore au naturel",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "3263670801569",
+    "product_name": "Thon entier au naturel",
+    "brands": "Chancerelle, Un p\u00eacheur sachant p\u00eacher",
+    "categories": "Canned tunas, Skipjack tuna, Tunas in brine",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 27.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 118.0
+    }
+  },
+  {
+    "code": "3019081240769",
+    "product_name": "Morceaux de Thon nature",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.7,
+      "energy-kcal_100g": 106.0
+    }
+  },
+  {
+    "code": "6111162002710",
+    "product_name": "Thon a la sauce tomate",
+    "brands": "Joly",
+    "categories": "Canned tunas",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 33.0,
+      "carbohydrates_100g": 0.96,
+      "fat_100g": 4.4,
+      "energy-kcal_100g": 175.0
+    }
+  },
+  {
+    "code": "3019080063505",
+    "product_name": "Thon entier au naturel cuisson vapeur",
+    "brands": "Petit Navire",
+    "categories": "Frozen foods, Canned tunas, Whole tunas, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 26.4,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 114.0
+    }
+  },
+  {
+    "code": "3560070808731",
+    "product_name": "Thon entier Albacore Au naturel",
+    "brands": "Carrefour",
+    "categories": "Canned tunas, Tunas in brine, fr:Thons albacore au naturel",
+    "serving_size": "1 serving (140 g)",
+    "nutriments": {
+      "proteins_100g": 23.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 100.0
+    }
+  },
+  {
+    "code": "20094683",
+    "product_name": "Thon entier Albacore au naturel",
+    "brands": "Lidl",
+    "categories": "Canned tunas, Tunas in brine, es:At\u00fan claro al natural",
+    "serving_size": "56 g",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 122.0
+    }
+  },
+  {
+    "code": "3019081239633",
+    "product_name": "Thon entier au naturel albacore",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Yellowfin tunas, Tunas in brine",
+    "serving_size": "140g",
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 100.0
+    }
+  },
+  {
+    "code": "0769503575087",
+    "product_name": "Garcia - Thon Huile",
+    "brands": "Garcia",
+    "categories": "Canned tunas",
+    "serving_size": "80",
+    "nutriments": {
+      "proteins_100g": 33.1,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 4.4,
+      "energy-kcal_100g": 176.2
+    }
+  },
+  {
+    "code": "3165950222029",
+    "product_name": "Thon entier nature",
+    "brands": "Saupiquet",
+    "categories": "Canned tunas, Whole tunas, Skipjack tuna, Tunas in brine",
+    "serving_size": "112 g",
+    "nutriments": {
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 93.0
+    }
+  },
+  {
+    "code": "3019081239657",
+    "product_name": "Thon entier au naturel",
+    "brands": "Petit Navire",
+    "categories": "Canned tunas, Tunas in brine, fr:Thons albacore au naturel",
+    "serving_size": "93g",
+    "nutriments": {
+      "proteins_100g": 26.9,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.08,
+      "energy-kcal_100g": 118.731881823228
+    }
+  },
+  {
+    "code": "3019081240820",
+    "product_name": "Thon entier au naturel",
+    "brands": "Petit Navire",
+    "categories": "Frozen foods, Canned tunas, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "6111248552481",
+    "product_name": "Mario thon entier",
+    "brands": "Mario",
+    "categories": "Canned tunas",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 26.1,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 12.2,
+      "energy-kcal_100g": 205.0
+    }
+  },
+  {
+    "code": "3019080057016",
+    "product_name": "Le thon blanc au naturel germon",
+    "brands": "Petit Navire Donini Collezione",
+    "categories": "Canned tunas, Yellowfin tunas, fr:Thons blancs au naturel",
+    "serving_size": "140g",
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 2.4,
+      "energy-kcal_100g": 122.0
+    }
+  },
+  {
+    "code": "3019089042235",
+    "product_name": "Rillettes de thon aux olives vertes",
+    "brands": "Petit Navire",
+    "categories": "Frozen foods, Canned tunas, Tuna rillettes",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 1.5,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 265.0
+    }
+  },
+  {
+    "code": "3165950221961",
+    "product_name": "Thon entier Nature",
+    "brands": "Saupiquet",
+    "categories": "Fish and meat and eggs, Canned tunas, Whole tunas, Skipjack tuna, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 93.0
+    }
+  },
+  {
+    "code": "3560070955527",
+    "product_name": "Thon entier au naturel",
+    "brands": "Carrefour",
+    "categories": "Tunas in oil, Whole tunas, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 113.0
+    }
+  },
+  {
+    "code": "3564700559468",
+    "product_name": "Thon entier Albacore au naturel",
+    "brands": "Marque Rep\u00e8re",
+    "categories": "Canned tunas, Tunas in brine, fr:Thons albacore au naturel",
+    "serving_size": "62 g",
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 114.0
+    }
+  },
+  {
+    "code": "6111250477086",
+    "product_name": "Thon",
+    "brands": "Oceanos",
+    "categories": "tuna flakes in oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.9,
+      "carbohydrates_100g": 0.7,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 204.0
+    }
+  },
+  {
+    "code": "3165950108019",
+    "product_name": "Filets de thon au naturel",
+    "brands": "saupiquet",
+    "categories": "Canned tunas, Tuna fillets, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 31.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 134.0
+    }
+  },
+  {
+    "code": "3263670451016",
+    "product_name": "Skipjack Tuna | In Brine",
+    "brands": "Phare d'Eckm\u00fchl",
+    "categories": "Canned tunas, Skipjack tuna, Tunas in brine",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 21.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 89.0
+    }
+  },
+  {
+    "code": "3019081239879",
+    "product_name": "thon entier au naturel",
+    "brands": "petit navire",
+    "categories": "Canned tunas, Yellowfin tunas, Tunas in brine",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 109.0
+    }
+  },
+  {
+    "code": "3165950109016",
+    "product_name": "Filet de thon citron",
+    "brands": "Saupiquet",
+    "categories": "Canned tunas, Tuna fillets",
+    "serving_size": "115 g",
+    "nutriments": {
+      "proteins_100g": 21.0,
+      "carbohydrates_100g": 0.7,
+      "fat_100g": 7.7,
+      "energy-kcal_100g": 156.0
+    }
+  },
+  {
+    "code": "5060362071242",
+    "product_name": "Organic Soya Milk unsweetened",
+    "brands": "Plenish",
+    "categories": "Soy-based drinks, Plant based milks",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.2,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 1.6,
+      "energy-kcal_100g": 32.0
+    }
+  },
+  {
+    "code": "4260744952133",
+    "product_name": "Vegan Protein",
+    "brands": "nu3",
+    "categories": "Protein powders",
+    "serving_size": "1 portion (30 g)",
+    "nutriments": {
+      "proteins_100g": 71.0,
+      "carbohydrates_100g": 5.33333333333333,
+      "fat_100g": 8.33333333333333,
+      "energy-kcal_100g": 390.0
+    }
+  },
+  {
+    "code": "0851770007566",
+    "product_name": "Organic Protein",
+    "brands": "Orgain",
+    "categories": "Meat analogues, Protein powders",
+    "serving_size": "2 scoops (51 g)",
+    "nutriments": {
+      "proteins_100g": 41.1764705882353,
+      "carbohydrates_100g": 39.2156862745098,
+      "fat_100g": 8.82352941176471,
+      "energy-kcal_100g": 313.725490196078
+    }
+  },
+  {
+    "code": "0851770008631",
+    "product_name": "Organic Protein",
+    "brands": "Orgain",
+    "categories": "Protein powders",
+    "serving_size": "2 scoops (50 g)",
+    "nutriments": {
+      "proteins_100g": 41.1764705882353,
+      "carbohydrates_100g": 39.2156862745098,
+      "fat_100g": 8.8235294117647,
+      "energy-kcal_100g": 320.0
+    }
+  },
+  {
+    "code": "8719881036429",
+    "product_name": "Whey Protein",
+    "brands": "XXL Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "30 gram",
+    "nutriments": {
+      "proteins_100g": 77.0,
+      "carbohydrates_100g": 8.1,
+      "fat_100g": 6.7,
+      "energy-kcal_100g": 393.333333333333
+    }
+  },
+  {
+    "code": "3583787294765",
+    "product_name": "Whey protein neutre",
+    "brands": "D\u00c9CATHLON",
+    "categories": "Protein powders, fr:Produits pour sportifs",
+    "serving_size": "30 gram",
+    "nutriments": {
+      "proteins_100g": 75.0,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 5.4,
+      "energy-kcal_100g": 397.0
+    }
+  },
+  {
+    "code": "8719979204457",
+    "product_name": "Whey Protein",
+    "brands": "Accelerate",
+    "categories": "Protein powders",
+    "serving_size": "1 cup",
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 7.6,
+      "fat_100g": 5.6,
+      "energy-kcal_100g": 364.0
+    }
+  },
+  {
+    "code": "3583787458693",
+    "product_name": "Whey protein chocolat",
+    "brands": "D\u00c9CATHLON",
+    "categories": "Protein powders, fr:Integratori per bodybuilding, fr:Produits pour sportifs, fr:Proteine in polvere, fr:Supplementi dietetici",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 17.0,
+      "fat_100g": 3.1,
+      "energy-kcal_100g": 378.0
+    }
+  },
+  {
+    "code": "2145405830000",
+    "product_name": "Pure Whey 100% Isolate Chocolat",
+    "brands": "Decathlon",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 82.0,
+      "carbohydrates_100g": 7.8,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 379.0
+    }
+  },
+  {
+    "code": "8719979204471",
+    "product_name": "Whey Protein",
+    "brands": "Accelerate",
+    "categories": "Protein powders",
+    "serving_size": "1 portion (30 g)",
+    "nutriments": {
+      "proteins_100g": 74.0,
+      "carbohydrates_100g": 7.1,
+      "fat_100g": 5.4,
+      "energy-kcal_100g": 369.0
+    }
+  },
+  {
+    "code": "3760322501636",
+    "product_name": "Whey isolat",
+    "brands": "Nutripure",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 87.0,
+      "carbohydrates_100g": 3.1,
+      "fat_100g": 1.8,
+      "energy-kcal_100g": 380.019120458891
+    }
+  },
+  {
+    "code": "5060469988467",
+    "product_name": "whey gold standard",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders, nl:Proteine eiwit poeders, nl:Sport, nl:Sportvoeding",
+    "serving_size": "1 scoop (31 g)",
+    "nutriments": {
+      "proteins_100g": 76.0,
+      "carbohydrates_100g": 5.3,
+      "fat_100g": 4.6,
+      "energy-kcal_100g": 374.193548387097
+    }
+  },
+  {
+    "code": "8414192346853",
+    "product_name": "Vegan Protein Brownie Chocolate",
+    "brands": "Weider",
+    "categories": "Products without gluten, Protein powders, de:Vegan",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 71.0,
+      "carbohydrates_100g": 6.0,
+      "fat_100g": 8.7,
+      "energy-kcal_100g": 399.0
+    }
+  },
+  {
+    "code": "5600872803898",
+    "product_name": "Super vegan protein",
+    "brands": "ISWARI",
+    "categories": "Protein powders, fr:Prot\u00e9ines poudre",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 80.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 8.8,
+      "energy-kcal_100g": 376.0
+    }
+  },
+  {
+    "code": "8719881036436",
+    "product_name": "Whey Protein cookies",
+    "brands": "XXL Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 77.0,
+      "carbohydrates_100g": 8.33333333333333,
+      "fat_100g": 6.66666666666667,
+      "energy-kcal_100g": 393.333333333333
+    }
+  },
+  {
+    "code": "8718836397073",
+    "product_name": "Whey protein",
+    "brands": "Bodymass Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "30 gram",
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 12.3333333333333,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 420.0
+    }
+  },
+  {
+    "code": "3175681247161",
+    "product_name": "Whey protein",
+    "brands": "Isostar",
+    "categories": "Protein powders",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 74.0,
+      "carbohydrates_100g": 7.4000000953674,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 387.0
+    }
+  },
+  {
+    "code": "0748927059113",
+    "product_name": "Gold Standard 100% Whey Extreme Milk Chocolate",
+    "brands": "Optimum Nutrition",
+    "categories": "Dehydrated beverages, Protein powders, Protein shakes",
+    "serving_size": "32g",
+    "nutriments": {
+      "proteins_100g": 75.0,
+      "carbohydrates_100g": 9.375,
+      "fat_100g": 6.25,
+      "energy-kcal_100g": 375.0
+    }
+  },
+  {
+    "code": "4066447484809",
+    "product_name": "sportness when protein",
+    "brands": "Sportness dm",
+    "categories": "Protein powders",
+    "serving_size": "30,0 g",
+    "nutriments": {
+      "proteins_100g": 80.0,
+      "carbohydrates_100g": 5.9,
+      "fat_100g": 2.9,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "3608391673093",
+    "product_name": "Whey protein chocolat",
+    "brands": "Decathlon",
+    "categories": "Protein powders, whey, fr:Produits pour sportifs",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 17.0,
+      "fat_100g": 3.1,
+      "energy-kcal_100g": 376.666666666667
+    }
+  },
+  {
+    "code": "2145405860007",
+    "product_name": "Pure whey 100% isolate vanille",
+    "brands": "Decathlon",
+    "categories": "Protein powders, fr:Produits pour sportifs",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 82.0,
+      "carbohydrates_100g": 8.6,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "3583787458709",
+    "product_name": "Whey protein vanille",
+    "brands": "Decathlon",
+    "categories": "Low calorie milkshake meal replacement in powder reconstituted with skimmed milk, Protein powders, fr:Produits pour sportifs",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 15.0,
+      "fat_100g": 3.6,
+      "energy-kcal_100g": 366.0
+    }
+  },
+  {
+    "code": "4260390243852",
+    "product_name": "protein vegan pur",
+    "brands": "NADIRIA",
+    "categories": "Protein powders",
+    "serving_size": "30.0g",
+    "nutriments": {
+      "proteins_100g": 57.0,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 6.0,
+      "energy-kcal_100g": 357.0
+    }
+  },
+  {
+    "code": "3175681247178",
+    "product_name": "High protein 90",
+    "brands": "Isostar",
+    "categories": "Protein powders, Protein shakes, fr:high protein",
+    "serving_size": "1 4 scoops (25 g)",
+    "nutriments": {
+      "proteins_100g": 81.0,
+      "carbohydrates_100g": 5.7,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 388.0
+    }
+  },
+  {
+    "code": "3175681247154",
+    "product_name": "Whey Protein Chocolate Flavor",
+    "brands": "isostar",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 73.3333333333333,
+      "carbohydrates_100g": 7.0,
+      "fat_100g": 6.66666666666667,
+      "energy-kcal_100g": 390.0
+    }
+  },
+  {
+    "code": "0850000429116",
+    "product_name": "Barebells Cookies & Cream Protein Bar",
+    "brands": "Barebells",
+    "categories": "Protein bars, Protein powders",
+    "serving_size": "1 bar (55 g)",
+    "nutriments": {
+      "proteins_100g": 36.36,
+      "carbohydrates_100g": 36.36,
+      "fat_100g": 12.73,
+      "energy-kcal_100g": 363.0
+    }
+  },
+  {
+    "code": "0748927065404",
+    "product_name": "Protein powder",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "1 scoop (31 g)",
+    "nutriments": {
+      "proteins_100g": 77.4193548387097,
+      "carbohydrates_100g": 12.9032258064516,
+      "fat_100g": 4.83870967741935,
+      "energy-kcal_100g": 387.096774193548
+    }
+  },
+  {
+    "code": "0196633918901",
+    "product_name": "Whey Protein Creamy Chocolate",
+    "brands": "Kirkland Signature",
+    "categories": "Protein powders",
+    "serving_size": "1 portion (35 g)",
+    "nutriments": {
+      "proteins_100g": 71.4285714285714,
+      "carbohydrates_100g": 11.4285714285714,
+      "fat_100g": 5.71428571428571,
+      "energy-kcal_100g": 371.428571428571
+    }
+  },
+  {
+    "code": "0850019568240",
+    "product_name": "Collagen Peptides",
+    "brands": "Vital Proteins",
+    "categories": "Protein powders",
+    "serving_size": "1 serving (27 g)",
+    "nutriments": {
+      "proteins_100g": 66.6666666666667,
+      "carbohydrates_100g": 14.8148148148148,
+      "fat_100g": 3.7037037037037,
+      "energy-kcal_100g": 333.333333333333
+    }
+  },
+  {
+    "code": "5400706614641",
+    "product_name": "Vegan Protein",
+    "brands": "Purasana",
+    "categories": "Protein powders",
+    "serving_size": "34g",
+    "nutriments": {
+      "proteins_100g": 83.8,
+      "carbohydrates_100g": 6.9,
+      "fat_100g": 3.1,
+      "energy-kcal_100g": 398.0
+    }
+  },
+  {
+    "code": "0851770003179",
+    "product_name": "Organic Protein Protein Powder",
+    "brands": "Orgain",
+    "categories": "Beverages, Protein powders",
+    "serving_size": "2 scoops (46 g)",
+    "nutriments": {
+      "proteins_100g": 45.6521739130435,
+      "carbohydrates_100g": 32.6086956521739,
+      "fat_100g": 9.78260869565217,
+      "energy-kcal_100g": 326.086956521739
+    }
+  },
+  {
+    "code": "0851770003254",
+    "product_name": "Organic Protein Protein Powder",
+    "brands": "Orgain",
+    "categories": "Protein powders",
+    "serving_size": "46g",
+    "nutriments": {
+      "proteins_100g": 45.6521739130435,
+      "carbohydrates_100g": 32.6086956521739,
+      "fat_100g": 7.60869565217391,
+      "energy-kcal_100g": 326.086956521739
+    }
+  },
+  {
+    "code": "4260744953918",
+    "product_name": "Vegan Protein 3K Vanilla Flavour",
+    "brands": "Nu3",
+    "categories": "Protein powders",
+    "serving_size": "30.0g",
+    "nutriments": {
+      "proteins_100g": 67.0,
+      "carbohydrates_100g": 14.4,
+      "fat_100g": 7.3,
+      "energy-kcal_100g": 367.0
+    }
+  },
+  {
+    "code": "0089094026219",
+    "product_name": "Protein Powder Drink Mix",
+    "brands": "Isopure",
+    "categories": "Protein powders",
+    "serving_size": "30.5g",
+    "nutriments": {
+      "proteins_100g": 81.9672131147541,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 1.63934426229508,
+      "energy-kcal_100g": 360.655737704918
+    }
+  },
+  {
+    "code": "8718836397059",
+    "product_name": "Whey protein",
+    "brands": "Bodymass",
+    "categories": "Protein powders",
+    "serving_size": "30 gram",
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 11.1,
+      "fat_100g": 9.0,
+      "energy-kcal_100g": 410.0
+    }
+  },
+  {
+    "code": "3583785263411",
+    "product_name": "Pure whey 100% isolate cookie & cream",
+    "brands": "DECATHLON",
+    "categories": "Protein powders, fr:Produits-pour-sportifs",
+    "serving_size": "1 serving (30 g)",
+    "nutriments": {
+      "proteins_100g": 82.0,
+      "carbohydrates_100g": 8.4,
+      "fat_100g": 1.2,
+      "energy-kcal_100g": 373.0
+    }
+  },
+  {
+    "code": "0851770003919",
+    "product_name": "Organic Protein Protein Powder",
+    "brands": "Orgain",
+    "categories": "Beverages, Protein powders",
+    "serving_size": "2 Scoops (46 g)",
+    "nutriments": {
+      "proteins_100g": 45.6521739130435,
+      "carbohydrates_100g": 32.6086956521739,
+      "fat_100g": 9.78260869565217,
+      "energy-kcal_100g": 326.086956521739
+    }
+  },
+  {
+    "code": "5600380897549",
+    "product_name": "100% real whey protein",
+    "brands": "Prozis",
+    "categories": "Protein powders",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 73.0,
+      "carbohydrates_100g": 5.4,
+      "fat_100g": 6.4,
+      "energy-kcal_100g": 371.0
+    }
+  },
+  {
+    "code": "5060469988474",
+    "product_name": "Gold Standard 100% Whey Double Rich Chocolate",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "31 g",
+    "nutriments": {
+      "proteins_100g": 76.0,
+      "carbohydrates_100g": 5.3,
+      "fat_100g": 4.6,
+      "energy-kcal_100g": 387.096774193548
+    }
+  },
+  {
+    "code": "5060469988573",
+    "product_name": "Gold standard 100% Whey",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 79.0,
+      "carbohydrates_100g": 5.6,
+      "fat_100g": 4.2,
+      "energy-kcal_100g": 378.0
+    }
+  },
+  {
+    "code": "5060245600507",
+    "product_name": "Gold Standard 100% Whey Double Rich Chocolate",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders, whey",
+    "serving_size": "1 scoop (31 g)",
+    "nutriments": {
+      "proteins_100g": 77.4193548387097,
+      "carbohydrates_100g": 5.16129032258065,
+      "fat_100g": 4.51612903225806,
+      "energy-kcal_100g": 374.193548387097
+    }
+  },
+  {
+    "code": "0804642002442",
+    "product_name": "LeanFit Whey Protein",
+    "brands": "leanfit",
+    "categories": "Protein powders",
+    "serving_size": "1 scoop (33 g)",
+    "nutriments": {
+      "proteins_100g": 72.7272727272727,
+      "carbohydrates_100g": 6.06060606060606,
+      "fat_100g": 10.6060606060606,
+      "energy-kcal_100g": 424.0
+    }
+  },
+  {
+    "code": "4260426832104",
+    "product_name": "100% Whey Protein French Vanilla",
+    "brands": "IronMaxx",
+    "categories": "Protein powders, Protein shakes, whey, whey powder, de:molkenproteinpulver",
+    "serving_size": "1 portion (50 g)",
+    "nutriments": {
+      "proteins_100g": 75.0,
+      "carbohydrates_100g": 7.3,
+      "fat_100g": 6.8,
+      "energy-kcal_100g": 393.33
+    }
+  },
+  {
+    "code": "5060469988535",
+    "product_name": "Gold Standard 100% Whey",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 80.0,
+      "carbohydrates_100g": 5.67,
+      "fat_100g": 4.33,
+      "energy-kcal_100g": 376.666666666667
+    }
+  },
+  {
+    "code": "3583787357330",
+    "product_name": "Whey protein cookies & cream",
+    "brands": "D\u00e9cathlon",
+    "categories": "Protein powders, fr:Produits pour sportifs",
+    "serving_size": "1 serving (30 g)",
+    "nutriments": {
+      "proteins_100g": 70.0,
+      "carbohydrates_100g": 14.0,
+      "fat_100g": 3.7,
+      "energy-kcal_100g": 361.0
+    }
+  },
+  {
+    "code": "5060245603935",
+    "product_name": "McLaren FORMULA 1 TEAM OFFICIAL SPORTS NUTRITION P",
+    "brands": "Optimum Nutrition",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 79.0,
+      "carbohydrates_100g": 5.6,
+      "fat_100g": 4.2,
+      "energy-kcal_100g": 378.0
+    }
+  },
+  {
+    "code": "3701182300076",
+    "product_name": "Whey proteine Bio, saveur vanille",
+    "brands": "Alter Nutrition",
+    "categories": "Protein powders",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 75.0,
+      "carbohydrates_100g": 6.2,
+      "fat_100g": 4.9,
+      "energy-kcal_100g": 369.0
+    }
+  },
+  {
+    "code": "8432425094449",
+    "product_name": "Protein 98% Whey Sabor Choco Avellana",
+    "brands": "Kaiku",
+    "categories": "Dairies, Protein powders",
+    "serving_size": "330 ml",
+    "nutriments": {
+      "proteins_100g": 9.3,
+      "carbohydrates_100g": 4.5,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 64.0
+    }
+  },
+  {
+    "code": "0851770007351",
+    "product_name": "Organic Protein Protein Powder",
+    "brands": "Orgain",
+    "categories": "Beverages, Protein powders",
+    "serving_size": "2 scoops (51 g)",
+    "nutriments": {
+      "proteins_100g": 41.1764705882353,
+      "carbohydrates_100g": 39.2156862745098,
+      "fat_100g": 8.82352941176471,
+      "energy-kcal_100g": 313.725490196078
+    }
+  },
+  {
+    "code": "0815863021495",
+    "product_name": "100% Whey Native Whey Protein Blend",
+    "brands": "Ascent",
+    "categories": "Protein powders, Protein-supplement",
+    "serving_size": "1 rounded scoop (33 g)",
+    "nutriments": {
+      "proteins_100g": 75.7575757575758,
+      "carbohydrates_100g": 12.1212121212121,
+      "fat_100g": 3.03030303030303,
+      "energy-kcal_100g": 363.636363636364
+    }
+  },
+  {
+    "code": "3583787166062",
+    "product_name": "Whey bio protein",
+    "brands": "D\u00e9cathlon",
+    "categories": "Protein powders",
+    "serving_size": "35 g",
+    "nutriments": {
+      "proteins_100g": 60.0,
+      "carbohydrates_100g": 26.0,
+      "fat_100g": 5.5,
+      "energy-kcal_100g": 404.0
+    }
+  },
+  {
+    "code": "0748927028669",
+    "product_name": "GOLD STANDARD 100% WHEY PROTEIN DOUBLE RICH CHOCOLATE",
+    "brands": "OPTIMUM NUTRITION",
+    "categories": "Protein powders",
+    "serving_size": "1 scoop (31 g)",
+    "nutriments": {
+      "proteins_100g": 77.4193548387097,
+      "carbohydrates_100g": 9.67741935483871,
+      "fat_100g": 4.83870967741935,
+      "energy-kcal_100g": 387.096774193548
+    }
+  },
+  {
+    "code": "5600317476052",
+    "product_name": "PROTEINE DE CHANVRE POUDRE SANS GLUTEN",
+    "brands": "ISWARI",
+    "categories": "Frozen foods, Protein powders",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 50.0,
+      "carbohydrates_100g": 5.2,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 362.0
+    }
+  },
+  {
+    "code": "5060469985206",
+    "product_name": "Serious Mass",
+    "brands": "OPTIMUM NUTRITION",
+    "categories": "Protein powders",
+    "serving_size": "2 serving (336 g)",
+    "nutriments": {
+      "proteins_100g": 14.8809523809524,
+      "carbohydrates_100g": 73.8095238095238,
+      "fat_100g": 2.08333333333333,
+      "energy-kcal_100g": 375.595238095238
+    }
+  },
+  {
+    "code": "0631656710496",
+    "product_name": "Nitro Tech 100% WHEY GOLD",
+    "brands": "MUSCLETECH",
+    "categories": "Protein powders, Whey protein",
+    "serving_size": "1 serving (34 g)",
+    "nutriments": {
+      "proteins_100g": 70.5882352941177,
+      "carbohydrates_100g": 8.82352941176471,
+      "fat_100g": 7.35294117647059,
+      "energy-kcal_100g": 382.352941176471
+    }
+  },
+  {
+    "code": "5060238480048",
+    "product_name": "organic HEMP PROTEIN powder",
+    "brands": "naturya",
+    "categories": "Protein powders",
+    "serving_size": "20g",
+    "nutriments": {
+      "proteins_100g": 49.0,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 360.0
+    }
+  },
+  {
+    "code": "4260701927105",
+    "product_name": "whey protein",
+    "brands": "foodspring",
+    "categories": "Protein powders",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 76.67,
+      "carbohydrates_100g": 12.0,
+      "fat_100g": 3.33,
+      "energy-kcal_100g": 386.67
+    }
+  },
+  {
+    "code": "5060088700112",
+    "product_name": "Protein Bars Cocoa Hazelnut",
+    "brands": "nakd.",
+    "categories": "Nut bars, Cereal bar with chocolate fortified with vitamins and minerals, Energy bars, Protein bars, fr:Barres aux fruits, barres-de-cereales, barres-de-fruits-noix",
+    "serving_size": "45 g",
+    "nutriments": {
+      "proteins_100g": 16.1,
+      "carbohydrates_100g": 32.6,
+      "fat_100g": 21.7,
+      "energy-kcal_100g": 424.444444444444
+    }
+  },
+  {
+    "code": "8410076901026",
+    "product_name": "Protein Nut Bar Fruit & Chocolate",
+    "brands": "Nature Valley",
+    "categories": "Protein Energy Bars",
+    "serving_size": "40 g",
+    "nutriments": {
+      "proteins_100g": 25.6,
+      "carbohydrates_100g": 22.9,
+      "fat_100g": 30.1,
+      "energy-kcal_100g": 428.571428571429
+    }
+  },
+  {
+    "code": "5060088700105",
+    "product_name": "NAKD PROTEIN - Cacao noisette - 45g (16x1p)",
+    "brands": "n\u0101kd",
+    "categories": "Bars, Protein bars",
+    "serving_size": "45 gram",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 33.0,
+      "fat_100g": 22.0,
+      "energy-kcal_100g": 424.0
+    }
+  },
+  {
+    "code": "8410076901033",
+    "product_name": "Barrette Proteiche al Caramello Salato",
+    "brands": "Nature Valley",
+    "categories": "Protein Energy Bars, Barres, Barres-proteinees, Complements-alimentaires, Snacks-sucres",
+    "serving_size": "1.0 bar (40.0 g)",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 26.1,
+      "fat_100g": 29.5,
+      "energy-kcal_100g": 495.0
+    }
+  },
+  {
+    "code": "5053827189927",
+    "product_name": "Special K High Protein",
+    "brands": "Kellogg's",
+    "categories": "Cereal bars, Protein bars",
+    "serving_size": "28 g",
+    "nutriments": {
+      "proteins_100g": 22.8571428571429,
+      "carbohydrates_100g": 42.8571428571429,
+      "fat_100g": 16.0714285714286,
+      "energy-kcal_100g": 421.428571428571
+    }
+  },
+  {
+    "code": "3609200011174",
+    "product_name": "Chocolat au Lait & Cookie Dough",
+    "brands": "Joyfuel",
+    "categories": "Confectioneries, Protein Energy Bars",
+    "serving_size": "55 g",
+    "nutriments": {
+      "proteins_100g": 36.0,
+      "carbohydrates_100g": 32.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 372.0
+    }
+  },
+  {
+    "code": "4056489997665",
+    "product_name": "Crunchy Protein Bar",
+    "brands": "Sponser",
+    "categories": "Bars, Protein bars",
+    "serving_size": "1 piece (50 g)",
+    "nutriments": {
+      "proteins_100g": 32.0,
+      "carbohydrates_100g": 24.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 389.0
+    }
+  },
+  {
+    "code": "5060088700082",
+    "product_name": "Peanut Butter Protein Bars",
+    "brands": "n\u0101kd, Nakd",
+    "categories": "Bass, Energy bars, Peanut bars, Protein bars",
+    "serving_size": "1 serving (45 g)",
+    "nutriments": {
+      "proteins_100g": 17.4,
+      "carbohydrates_100g": 39.3,
+      "fat_100g": 21.9,
+      "energy-kcal_100g": 443.0
+    }
+  },
+  {
+    "code": "5391532121710",
+    "product_name": "Protrein Bar Salted Caramel",
+    "brands": "Fulfil",
+    "categories": "Caramel chocolate cookie bars, Energy bars, Protein bars",
+    "serving_size": "1 bar (40 g)",
+    "nutriments": {
+      "proteins_100g": 37.0,
+      "carbohydrates_100g": 29.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 371.545280723101
+    }
+  },
+  {
+    "code": "5900617013064",
+    "product_name": "Sante Baton Proteinowy Go On Kakaowy",
+    "brands": "GO ON",
+    "categories": "Bars, Protein bars",
+    "serving_size": "1 portion (50 g)",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 44.0,
+      "fat_100g": 17.0,
+      "energy-kcal_100g": 416.0
+    }
+  },
+  {
+    "code": "5391532124162",
+    "product_name": "Chocolate and Hazelnut",
+    "brands": "Fullfill",
+    "categories": "Energy bars, Protein bars, Barres prot\u00e9in\u00e9es, Compl\u00e9ments alimentaires, Compl\u00e9ments pour le Bodybuilding, Surgel\u00e9s",
+    "serving_size": "55.0g",
+    "nutriments": {
+      "proteins_100g": 34.5454545454545,
+      "carbohydrates_100g": 29.0909090909091,
+      "fat_100g": 16.3636363636364,
+      "energy-kcal_100g": 516.363636363636
+    }
+  },
+  {
+    "code": "5900617034809",
+    "product_name": "Vitamin coconut bar",
+    "brands": "Sante",
+    "categories": "Vitamin supplements, Protein Energy Bars",
+    "serving_size": "1 bar (50 g)",
+    "nutriments": {
+      "proteins_100g": 3.5,
+      "carbohydrates_100g": 55.0,
+      "fat_100g": 27.0,
+      "energy-kcal_100g": 481.0
+    }
+  },
+  {
+    "code": "5055958701054",
+    "product_name": "Cocoa Vanilla Oat Boosts",
+    "brands": "graze",
+    "categories": "Cereal bars, Protein bars",
+    "serving_size": "1 serving (30 g)",
+    "nutriments": {
+      "proteins_100g": 6.3,
+      "carbohydrates_100g": 33.0,
+      "fat_100g": 22.0,
+      "energy-kcal_100g": 384.002549394518
+    }
+  },
+  {
+    "code": "4056489997658",
+    "product_name": "CRUNCHY PROTEIN BAR Caramel Crisp flavour",
+    "brands": "SPORTYFEEL",
+    "categories": "Bars, Protein bars",
+    "serving_size": "50 g",
+    "nutriments": {
+      "proteins_100g": 32.0,
+      "carbohydrates_100g": 36.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "5391532124179",
+    "product_name": "Chocolate and Peanut Butter Flavour Vitamin & Protein Bar",
+    "brands": "Fulfil",
+    "categories": "Bars, Protein bars",
+    "serving_size": "1 serving (55 g)",
+    "nutriments": {
+      "proteins_100g": 36.3636363636364,
+      "carbohydrates_100g": 29.0909090909091,
+      "fat_100g": 15.8181818181818,
+      "energy-kcal_100g": 372.727272727273
+    }
+  },
+  {
+    "code": "5060088700822",
+    "product_name": "TREK PROTEIN AVOINE - Biscoff (3x1p)",
+    "brands": "TREK, Trek",
+    "categories": "Breakfast cereals, Cereal bars, Protein bars",
+    "serving_size": "50 g",
+    "nutriments": {
+      "proteins_100g": 18.0,
+      "carbohydrates_100g": 43.0,
+      "fat_100g": 24.0,
+      "energy-kcal_100g": 468.0
+    }
+  },
+  {
+    "code": "3175681186583",
+    "product_name": "Barre HP chocolat",
+    "brands": "Gerlinea",
+    "categories": "Protein bars",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 29.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 345.0
+    }
+  },
+  {
+    "code": "5900617013101",
+    "product_name": "Baton protein waniliowy",
+    "brands": "GO ON",
+    "categories": "Protein bars",
+    "serving_size": "1 portion (50 g)",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 44.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 406.0
+    }
+  },
+  {
+    "code": "3560071269739",
+    "product_name": "Barre protein graines & fruits rouges",
+    "brands": "Carrefour, CarrefourCarrefour Sensation",
+    "categories": "Cereal bars, Protein bars",
+    "serving_size": "32.0g",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 33.0,
+      "fat_100g": 33.0,
+      "energy-kcal_100g": 508.0
+    }
+  },
+  {
+    "code": "4056489038627",
+    "product_name": "Protein Bar sabor a Brownie",
+    "brands": "SPORTYFEEL",
+    "categories": "Protein Energy Bars",
+    "serving_size": "45g",
+    "nutriments": {
+      "proteins_100g": 50.0,
+      "carbohydrates_100g": 25.4,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 368.888888888889
+    }
+  },
+  {
+    "code": "5060088704097",
+    "product_name": "Protein Flapjacks Cocoa Oat",
+    "brands": "TREK",
+    "categories": "Cereals and their products, Protein Energy Bars",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 18.0,
+      "carbohydrates_100g": 44.0,
+      "fat_100g": 22.0,
+      "energy-kcal_100g": 454.0
+    }
+  },
+  {
+    "code": "8410076900302",
+    "product_name": "Protein Peanut & Chocolate",
+    "brands": "Nature Valley",
+    "categories": "Cereal bars, Peanut bars, Protein bars",
+    "serving_size": "1 bar (40 g)",
+    "nutriments": {
+      "proteins_100g": 25.6,
+      "carbohydrates_100g": 27.4,
+      "fat_100g": 28.3,
+      "energy-kcal_100g": 488.0
+    }
+  },
+  {
+    "code": "8410076901125",
+    "product_name": "Protein Peanut, Chocolate & Berries",
+    "brands": "Nature Valley",
+    "categories": "Cereal bars with hazelnuts, Protein bars, Cereal-bar-with-almonds-or-hazelnuts",
+    "serving_size": "1 portion (40 g)",
+    "nutriments": {
+      "proteins_100g": 26.0,
+      "carbohydrates_100g": 28.0,
+      "fat_100g": 25.5,
+      "energy-kcal_100g": 471.0
+    }
+  },
+  {
+    "code": "5600961112566",
+    "product_name": "Protein Granola Chocolate & Hazelnuts",
+    "brands": "Prozis",
+    "categories": "Breakfast cereals, Cereal grains, Protein bars",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 39.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 445.0
+    }
+  },
+  {
+    "code": "8594014861556",
+    "product_name": "Protein Bar",
+    "brands": "Nutrend",
+    "categories": "Products without gluten, Bars, Protein bars",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 22.8,
+      "carbohydrates_100g": 42.0,
+      "fat_100g": 17.5,
+      "energy-kcal_100g": 426.0
+    }
+  },
+  {
+    "code": "0722252387530",
+    "product_name": "Crunchy Peanut Butter",
+    "brands": "Clif Bar",
+    "categories": "Cereal bars, Peanut bars, Protein Energy Bars, de:vegan",
+    "serving_size": "68 g",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 53.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 388.0
+    }
+  },
+  {
+    "code": "5000159528511",
+    "product_name": "Dark chocolate nuts & sea salt",
+    "brands": "KIND",
+    "categories": "Protein Energy Bars",
+    "serving_size": "1 bar (40 g)",
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 27.0,
+      "fat_100g": 38.0,
+      "energy-kcal_100g": 543.0
+    }
+  },
+  {
+    "code": "7612100004128",
+    "product_name": "High protein 25*",
+    "brands": "Isostar",
+    "categories": "Protein bars",
+    "serving_size": "1 portion (35 g)",
+    "nutriments": {
+      "proteins_100g": 25.0,
+      "carbohydrates_100g": 50.0,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 389.0
+    }
+  },
+  {
+    "code": "5000159527118",
+    "product_name": "Dark Chocolate Nut",
+    "brands": "Be Kind Protein",
+    "categories": "Chocolate candies, Nut bars, Protein bars",
+    "serving_size": "1 serving (50 g)",
+    "nutriments": {
+      "proteins_100g": 23.0,
+      "carbohydrates_100g": 31.0,
+      "fat_100g": 34.0,
+      "energy-kcal_100g": 536.0
+    }
+  },
+  {
+    "code": "8000500416983",
+    "product_name": "Eat Natural Protein Peanut & Dark Chocolate",
+    "brands": "Eat Natural",
+    "categories": "Confectioneries, Protein Energy Bars",
+    "serving_size": "1 serving (40 g)",
+    "nutriments": {
+      "proteins_100g": 19.5,
+      "carbohydrates_100g": 33.7,
+      "fat_100g": 36.3,
+      "energy-kcal_100g": 550.0
+    }
+  },
+  {
+    "code": "3560071525521",
+    "product_name": "Crunchy Chocolate Protein Bar",
+    "brands": "Carrefour",
+    "categories": "Chocolate covered bars with milk and cereals, Protein bars",
+    "serving_size": "32g",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 22.0,
+      "fat_100g": 44.0,
+      "energy-kcal_100g": 577.0
+    }
+  },
+  {
+    "code": "5060088702307",
+    "product_name": "Flapjack protein",
+    "brands": "Trek",
+    "categories": "Cereal bars, Candy chocolate bars, Protein Energy Bars",
+    "serving_size": "1 bar (50 g)",
+    "nutriments": {
+      "proteins_100g": 18.0,
+      "carbohydrates_100g": 44.0,
+      "fat_100g": 22.0,
+      "energy-kcal_100g": 454.0
+    }
+  },
+  {
+    "code": "5060811383254",
+    "product_name": "Grenade High Protein, Low Sugar",
+    "brands": "Grenade",
+    "categories": "Protein bars",
+    "serving_size": "1 bar (60 g)",
+    "nutriments": {
+      "proteins_100g": 35.0,
+      "carbohydrates_100g": 33.3333333333333,
+      "fat_100g": 16.7,
+      "energy-kcal_100g": 389.0
+    }
+  },
+  {
+    "code": "5900617013149",
+    "product_name": "PROTEIN RIEGEL MIT CRANBERRY- UND GOUJIBEEREN",
+    "brands": "NZ PROTEIN",
+    "categories": "Bars, Protein bars",
+    "serving_size": "1 portion (50 g)",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 45.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 410.0
+    }
+  },
+  {
+    "code": "8718836394621",
+    "product_name": "Protein Bar Muscle Mass",
+    "brands": "Bodymass",
+    "categories": "Snacks, Protein bars",
+    "serving_size": "60 gram",
+    "nutriments": {
+      "proteins_100g": 30.0,
+      "carbohydrates_100g": 38.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 401.0
+    }
+  },
+  {
+    "code": "5060221206860",
+    "product_name": "High Protein, Low Sugar Chocolate Chip Salted Caramel",
+    "brands": "Grenade",
+    "categories": "Snacks, Protein bars, Barritas, Barritas de prote\u00ednas, Suplementos diet\u00e9ticos",
+    "serving_size": "1 portion (60 g)",
+    "nutriments": {
+      "proteins_100g": 34.0,
+      "carbohydrates_100g": 30.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 370.0
+    }
+  },
+  {
+    "code": "0722252101204",
+    "product_name": "ClifBar Crunchy Peanut Butter",
+    "brands": "Clif",
+    "categories": "Cereal bars, Energy bars, Peanut bars, Protein bars",
+    "serving_size": "1 bar (68 g)",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 40.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 260.0
+    }
+  },
+  {
+    "code": "5900617041685",
+    "product_name": "Peanut & Caramel",
+    "brands": "Go on",
+    "categories": "Confectioneries, Bars, Protein bars",
+    "serving_size": "50 g",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 47.0,
+      "fat_100g": 22.0,
+      "energy-kcal_100g": 463.0
+    }
+  },
+  {
+    "code": "5390691017919",
+    "product_name": "VITAMIN & PROTEIN BAR",
+    "brands": "FULFIL",
+    "categories": "Bars, Protein bars",
+    "serving_size": "1 serving (55 g)",
+    "nutriments": {
+      "proteins_100g": 35.2,
+      "carbohydrates_100g": 29.0,
+      "fat_100g": 15.9,
+      "energy-kcal_100g": 369.090909090909
+    }
+  },
+  {
+    "code": "20035525",
+    "product_name": "Protein Bar",
+    "brands": "Lidl",
+    "categories": "Brownies, Protein bars",
+    "serving_size": "1 bar (45 g)",
+    "nutriments": {
+      "proteins_100g": 50.0,
+      "carbohydrates_100g": 25.3333333333333,
+      "fat_100g": 10.8888888888889,
+      "energy-kcal_100g": 368.888888888889
+    }
+  },
+  {
+    "code": "5060088700129",
+    "product_name": "protein bar caramel",
+    "brands": "Nakd",
+    "categories": "Bars, Protein bars",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 34.0,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 422.222222222222
+    }
+  },
+  {
+    "code": "0857111004232",
+    "product_name": "Chocolate Sea Salt",
+    "brands": "RXBAR",
+    "categories": "Protein bars",
+    "serving_size": "1 bar (52 g)",
+    "nutriments": {
+      "proteins_100g": 23.0769230769231,
+      "carbohydrates_100g": 44.2307692307692,
+      "fat_100g": 15.3846153846154,
+      "energy-kcal_100g": 384.615384615385
+    }
+  },
+  {
+    "code": "3229820762692",
+    "product_name": "TOFU NATURE",
+    "brands": "BJORG",
+    "categories": "Plain tofu",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 1.3,
+      "fat_100g": 8.5,
+      "energy-kcal_100g": 151.0
+    }
+  },
+  {
+    "code": "4012359114303",
+    "product_name": "Tofu rosso olives et tomates",
+    "brands": "Taifun",
+    "categories": "tofu, Tofu patties",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 3.9,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 223.0
+    }
+  },
+  {
+    "code": "3229820800042",
+    "product_name": "Tofu Nature",
+    "brands": "Bjorg",
+    "categories": "Plain tofu",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 2.0,
+      "fat_100g": 9.3,
+      "energy-kcal_100g": 157.0
+    }
+  },
+  {
+    "code": "5034467000650",
+    "product_name": "NAKED XL",
+    "brands": "The Tofoo Co.",
+    "categories": "tofu",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 16.5,
+      "carbohydrates_100g": 3.0,
+      "fat_100g": 7.8,
+      "energy-kcal_100g": 145.333333333333
+    }
+  },
+  {
+    "code": "5013683305466",
+    "product_name": "Garlic & Ginger Marinated Tofu",
+    "brands": "Cauldron Express",
+    "categories": "Meat analogues, tofu",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 1.4,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 175.0
+    }
+  },
+  {
+    "code": "3259011083312",
+    "product_name": "Tofu Soyeux",
+    "brands": "Soy",
+    "categories": "Silken tofu",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 5.2,
+      "carbohydrates_100g": 1.0,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 54.0
+    }
+  },
+  {
+    "code": "3259011033973",
+    "product_name": "Tofu aux herbes",
+    "brands": "C\u00e9r\u00e9al Bio",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "125g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.1,
+      "fat_100g": 7.9,
+      "energy-kcal_100g": 134.0
+    }
+  },
+  {
+    "code": "4056489067740",
+    "product_name": "Tofu smoked",
+    "brands": "DONAU SOJA",
+    "categories": "Meat analogues, Smoked tofu",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 2.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 138.0
+    }
+  },
+  {
+    "code": "4061463578013",
+    "product_name": "Organic Super Firm Tofu",
+    "brands": "Plant Menu",
+    "categories": "tofu",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 14.1,
+      "carbohydrates_100g": 0.7,
+      "fat_100g": 7.7,
+      "energy-kcal_100g": 133.0
+    }
+  },
+  {
+    "code": "5021554987710",
+    "product_name": "Organic Tofu Silken & Smooth",
+    "brands": "Clearspring",
+    "categories": "tofu, Mad-fra-hele-verden-\u2192-asiatisk-mad-\u2192-tofu",
+    "serving_size": "300 g",
+    "nutriments": {
+      "proteins_100g": 6.5,
+      "carbohydrates_100g": 2.8,
+      "fat_100g": 2.7,
+      "energy-kcal_100g": 67.0
+    }
+  },
+  {
+    "code": "4012359010070",
+    "product_name": "Black Forest TOFU",
+    "brands": "Taifun",
+    "categories": "tofu",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 3.8,
+      "fat_100g": 8.4,
+      "energy-kcal_100g": 170.0
+    }
+  },
+  {
+    "code": "3259010101512",
+    "product_name": "Tofou aux Herbes",
+    "brands": "Soy",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.1,
+      "fat_100g": 7.9,
+      "energy-kcal_100g": 134.0
+    }
+  },
+  {
+    "code": "4012359114204",
+    "product_name": "Tofu Basilico",
+    "brands": "Taifun",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "200 g",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 1.8,
+      "fat_100g": 9.5,
+      "energy-kcal_100g": 170.0
+    }
+  },
+  {
+    "code": "4056489068204",
+    "product_name": "Tofu Basil",
+    "brands": "Vemondo",
+    "categories": "tofu, fr:tofu au basilic",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.8,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 129.0
+    }
+  },
+  {
+    "code": "3259011105977",
+    "product_name": "Tofu soyeux",
+    "brands": "Soy",
+    "categories": "Silken tofu",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 5.2,
+      "carbohydrates_100g": 1.4,
+      "fat_100g": 2.9,
+      "energy-kcal_100g": 54.0
+    }
+  },
+  {
+    "code": "4061464857711",
+    "product_name": "Organic Smoked tofu",
+    "brands": "Plant menu",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 16.1,
+      "carbohydrates_100g": 1.0,
+      "fat_100g": 8.7,
+      "energy-kcal_100g": 150.0
+    }
+  },
+  {
+    "code": "00412896",
+    "product_name": "Super Firm Tofu",
+    "brands": "Sainsbury's, So Organic",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 11.9,
+      "carbohydrates_100g": 1.8,
+      "fat_100g": 6.8,
+      "energy-kcal_100g": 118.0
+    }
+  },
+  {
+    "code": "4012359110107",
+    "product_name": "Tofu natur",
+    "brands": "Taifun",
+    "categories": "Meat analogues, Plain tofu",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 1.3,
+      "fat_100g": 6.7,
+      "energy-kcal_100g": 123.0
+    }
+  },
+  {
+    "code": "3576566800011",
+    "product_name": "Tofu Ail Des Ours",
+    "brands": "Sojami",
+    "categories": "Meat analogues, tofu, fr:Bloc de tofu ail des ours \u00e0 base de soja lactoferment\u00e9",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 18.0,
+      "carbohydrates_100g": 1.3,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 205.0
+    }
+  },
+  {
+    "code": "4056489067788",
+    "product_name": "Tofu basil",
+    "brands": "Vemondo",
+    "categories": "tofu",
+    "serving_size": "0.5 pack (90 g)",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.8,
+      "fat_100g": 7.5,
+      "energy-kcal_100g": 129.0
+    }
+  },
+  {
+    "code": "3175681282155",
+    "product_name": "Tofu gourmet teriyaki",
+    "brands": "Soy",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "140.0g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 5.0,
+      "fat_100g": 7.7,
+      "energy-kcal_100g": 150.0
+    }
+  },
+  {
+    "code": "3175681091795",
+    "product_name": "Tofu soyeux",
+    "brands": "C\u00e9r\u00e9al Bio",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 5.2,
+      "carbohydrates_100g": 1.4,
+      "fat_100g": 2.9,
+      "energy-kcal_100g": 54.0
+    }
+  },
+  {
+    "code": "4012359144201",
+    "product_name": "Pizza-Pizza Bratfilets",
+    "brands": "Taifun",
+    "categories": "tofu",
+    "serving_size": "80 g",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 2.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 191.0
+    }
+  },
+  {
+    "code": "4335619136908",
+    "product_name": "Smoked tofu",
+    "brands": "Vemondo",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "100",
+    "nutriments": {
+      "proteins_100g": 14.2,
+      "carbohydrates_100g": 0.4,
+      "fat_100g": 6.4,
+      "energy-kcal_100g": 125.0
+    }
+  },
+  {
+    "code": "4012359144409",
+    "product_name": "Tofu aux petits pois",
+    "brands": "Taifun",
+    "categories": "tofu, Tofu patties",
+    "serving_size": "80.0g",
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 2.1,
+      "fat_100g": 19.0,
+      "energy-kcal_100g": 254.0
+    }
+  },
+  {
+    "code": "5034467001275",
+    "product_name": "Sriracha Chilli Tofu",
+    "brands": "The Tofoo Co.",
+    "categories": "Meat analogues, tofu, Tofu-in-sriracha",
+    "serving_size": "140 g",
+    "nutriments": {
+      "proteins_100g": 13.3,
+      "carbohydrates_100g": 4.8,
+      "fat_100g": 6.3,
+      "energy-kcal_100g": 128.0
+    }
+  },
+  {
+    "code": "3547230200017",
+    "product_name": "Tofu traditionnel",
+    "brands": "Lakovo",
+    "categories": "Meat analogues, Plain tofu",
+    "serving_size": "150 g",
+    "nutriments": {
+      "proteins_100g": 11.36,
+      "carbohydrates_100g": 2.9,
+      "fat_100g": 6.8,
+      "energy-kcal_100g": 114.0
+    }
+  },
+  {
+    "code": "8017596128225",
+    "product_name": "Tofu al naturale",
+    "brands": "amo essere veg",
+    "categories": "Plain tofu",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 15.0,
+      "carbohydrates_100g": 2.2,
+      "fat_100g": 9.2,
+      "energy-kcal_100g": 155.0
+    }
+  },
+  {
+    "code": "4335619148468",
+    "product_name": "Organic tofu",
+    "brands": "Vemondo",
+    "categories": "Meat analogues, tofu",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 13.1,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 5.9,
+      "energy-kcal_100g": 113.0
+    }
+  },
+  {
+    "code": "4056489855057",
+    "product_name": "Tofu",
+    "brands": "Vemondo",
+    "categories": "Meat analogues, tofu, H\u00fclsenfr\u00fcchte und H\u00fclsenfruchtprodukte, Pflanzliche Lebensmittel, Pflanzliche Lebensmittel und Getr\u00e4nke",
+    "serving_size": "1 block (180 g)",
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 1.9,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 138.0
+    }
+  },
+  {
+    "code": "3175681304055",
+    "product_name": "Brouillade De Tofu",
+    "brands": "Soy",
+    "categories": "Meat analogues, tofu, fr:Alternative-aux-oeufs",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 1.3,
+      "fat_100g": 7.1,
+      "energy-kcal_100g": 122.0
+    }
+  },
+  {
+    "code": "6111246721261",
+    "product_name": "Fromage Blanc Nature",
+    "brands": "Milky Food Professional",
+    "categories": "Cheeses, fr:Fromages blancs natures",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 5.0,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 159.0
+    }
+  },
+  {
+    "code": "6111242106949",
+    "product_name": "Jben",
+    "brands": "Jaouda",
+    "categories": "Cheese spreads, Fromage frais nature \u00e0 21%de mati\u00e8re grasse",
+    "serving_size": "160g",
+    "nutriments": {
+      "proteins_100g": 8.0,
+      "carbohydrates_100g": 3.5,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 235.0
+    }
+  },
+  {
+    "code": "6111246721278",
+    "product_name": "Cream cheese",
+    "brands": "Original",
+    "categories": "Cream cheeses",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 3.1,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 257.0
+    }
+  },
+  {
+    "code": "6111203006653",
+    "product_name": "Cheddar",
+    "brands": "la Hollandaise",
+    "categories": "Cheddar slices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 6.0,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 270.0
+    }
+  },
+  {
+    "code": "6111246722107",
+    "product_name": "Frommage fondu",
+    "brands": "REWE Beste Wahl",
+    "categories": "Cheeses, Processed cheeses, fr:121314, fr:Aliments-laitiers",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 7.0,
+      "carbohydrates_100g": 9.0,
+      "fat_100g": 26.0,
+      "energy-kcal_100g": 298.0
+    }
+  },
+  {
+    "code": "6111206000733",
+    "product_name": "Jebli",
+    "brands": "Danone, Centrale, Jebli",
+    "categories": "Cheese spreads, Cream cheeses",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 6.5,
+      "carbohydrates_100g": 6.9,
+      "fat_100g": 19.0,
+      "energy-kcal_100g": 225.0
+    }
+  },
+  {
+    "code": "6111246721940",
+    "product_name": "le blanc nature 900g araai",
+    "brands": "le berger",
+    "categories": "Cheeses, fr:Fromages blancs",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 4.9,
+      "carbohydrates_100g": 4.9,
+      "fat_100g": 23.5,
+      "energy-kcal_100g": 234.7
+    }
+  },
+  {
+    "code": "6111246722039",
+    "product_name": "fromage herbes milky food",
+    "brands": "milky foof",
+    "categories": "Cheeses, fr:Fromages blancs",
+    "serving_size": "1kg",
+    "nutriments": {
+      "proteins_100g": 4.8,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 228.0
+    }
+  },
+  {
+    "code": "6111246721964",
+    "product_name": "Cream Cheese",
+    "brands": "Le Berger",
+    "categories": "Creams, Cream cheeses",
+    "serving_size": "900 g",
+    "nutriments": {
+      "proteins_100g": 6.0,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 225.0
+    }
+  },
+  {
+    "code": "6111266960336",
+    "product_name": "Perly fromage",
+    "brands": "jaouda, perly",
+    "categories": "Cheeses",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 6.0,
+      "fat_100g": 22.0,
+      "energy-kcal_100g": 262.0
+    }
+  },
+  {
+    "code": "6111028001024",
+    "product_name": "Kiri",
+    "brands": "Kiri",
+    "categories": "Cheeses, Processed cheeses",
+    "serving_size": "16 g",
+    "nutriments": {
+      "proteins_100g": 8.75,
+      "carbohydrates_100g": 3.75,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 225.0
+    }
+  },
+  {
+    "code": "7622210103314",
+    "product_name": "Queso cremoso",
+    "brands": "Philadelphia",
+    "categories": "Fresh cheeses, Pasteurized cheeses, Cheese spreads",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 3.7,
+      "carbohydrates_100g": 2.8,
+      "fat_100g": 25.0,
+      "energy-kcal_100g": 249.0
+    }
+  },
+  {
+    "code": "3272770095334",
+    "product_name": "St Moret ligne et plaisir",
+    "brands": "St M\u00d4ret",
+    "categories": "Pasteurized cheeses, Cheese spreads, fr:Fromages-alleges",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 5.0,
+      "fat_100g": 8.0,
+      "energy-kcal_100g": 130.0
+    }
+  },
+  {
+    "code": "3272770094412",
+    "product_name": "L'original tartare ail & fines herbes",
+    "brands": "Fromarsac, Savencia, Tartare",
+    "categories": "Cow cheeses, Pasteurized cheeses, Flavoured uncured soft cheese spreadable with around 30-40% fat, Industrial cheese, Uncured-soft-cheese-spreadable-around-30-40-fat-flavoured",
+    "serving_size": "20g",
+    "nutriments": {
+      "proteins_100g": 7.0,
+      "carbohydrates_100g": 2.3,
+      "fat_100g": 34.5,
+      "energy-kcal_100g": 348.0
+    }
+  },
+  {
+    "code": "3161711001971",
+    "product_name": "Fromage de France",
+    "brands": "Caprice des Dieux",
+    "categories": "Cow cheeses, Soft cheeses with bloomy rind, French cheeses, Pasteurized cheeses, Soft cheese with a natural rind",
+    "serving_size": "1 portion (25 g)",
+    "nutriments": {
+      "proteins_100g": 15.0,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 30.0,
+      "energy-kcal_100g": 339.388145315487
+    }
+  },
+  {
+    "code": "7622300441937",
+    "product_name": "Philadelphia Original",
+    "brands": "Mondelez International",
+    "categories": "Cheese spreads, Cream cheeses",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 5.4,
+      "carbohydrates_100g": 4.3,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 226.0
+    }
+  },
+  {
+    "code": "3023260030928",
+    "product_name": "Salakis 100% Brebis",
+    "brands": "Salakis",
+    "categories": "Fresh cheeses, Pasteurized cheeses, sheep's-milk cheeses, Feta-type cheese",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 15.7,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 22.8,
+      "energy-kcal_100g": 272.0
+    }
+  },
+  {
+    "code": "7622300685782",
+    "product_name": "Philadelphia nature 300g",
+    "brands": "Philadelphia",
+    "categories": "Fresh foods, Cow cheeses, Pasteurized cheeses, Cheese spreads, Cream cheeses",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 4.5,
+      "carbohydrates_100g": 3.3,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 220.0
+    }
+  },
+  {
+    "code": "6111250472708",
+    "product_name": "Jben AKNAZ",
+    "brands": "Aknaz",
+    "categories": "Fresh cheeses",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 6.0,
+      "carbohydrates_100g": 7.0,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 241.0
+    }
+  },
+  {
+    "code": "6111246722084",
+    "product_name": "cream-cheese",
+    "brands": "Cream cheese",
+    "categories": "Cheeses",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 6.66666666666667,
+      "carbohydrates_100g": 3.33333333333333,
+      "fat_100g": 33.3333333333333,
+      "energy-kcal_100g": 333.333333333333
+    }
+  },
+  {
+    "code": "6111126005221",
+    "product_name": "JBEN CHERGUI",
+    "brands": "Chergui",
+    "categories": "Cheeses",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.4,
+      "carbohydrates_100g": 2.8,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 188.8
+    }
+  },
+  {
+    "code": "3273220012123",
+    "product_name": "petit billy",
+    "brands": "petit billy",
+    "categories": "Fresh goat cheese",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 2.5,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 193.0
+    }
+  },
+  {
+    "code": "3228021170039",
+    "product_name": "PRESIDENT CAMEMBERT 250g",
+    "brands": "PR\u00c9SIDENT",
+    "categories": "French cheeses, Camemberts from pasteurized cow milk",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 21.0,
+      "energy-kcal_100g": 269.0
+    }
+  },
+  {
+    "code": "3073781192186",
+    "product_name": "La vache qui rit",
+    "brands": "La vache qui rit",
+    "categories": "Processed cheeses, Cheese spreads, Cheeses (perishable), fr:Produits laitiers  Produits ferment\u00e9s  Produits laitiers ferment\u00e9s  Fromages",
+    "serving_size": "16 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 6.5,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 232.0
+    }
+  },
+  {
+    "code": "3272770004725",
+    "product_name": "9 Minis St Moret (17,8% MG)",
+    "brands": "Savencia, St Moret",
+    "categories": "French cheeses, Pasteurized cheeses, Cheese spreads, Industrial cheese",
+    "serving_size": "20 g",
+    "nutriments": {
+      "proteins_100g": 8.3,
+      "carbohydrates_100g": 3.0,
+      "fat_100g": 17.8,
+      "energy-kcal_100g": 205.0
+    }
+  },
+  {
+    "code": "3664346305860",
+    "product_name": "Noir Extra",
+    "brands": "Poulain",
+    "categories": "Cheeses, Dark chocolate bar, Extra fine dark chocolates, fr:Chocolat-noir-extra, fr:Chocolats-noir-a-croquer",
+    "serving_size": "20 g",
+    "nutriments": {
+      "proteins_100g": 4.9,
+      "carbohydrates_100g": 55.0,
+      "fat_100g": 28.0,
+      "energy-kcal_100g": 508.0
+    }
+  },
+  {
+    "code": "3033491454080",
+    "product_name": "SKYR",
+    "brands": "Danone",
+    "categories": "Skyrs, Cream cheeses",
+    "serving_size": "120g",
+    "nutriments": {
+      "proteins_100g": 10.0,
+      "carbohydrates_100g": 3.9,
+      "fat_100g": 0.2,
+      "energy-kcal_100g": 57.5
+    }
+  },
+  {
+    "code": "6111028001017",
+    "product_name": "kiri 36p",
+    "brands": "Kiri",
+    "categories": "Dairy desserts, Cheeses for kids",
+    "serving_size": "16 g",
+    "nutriments": {
+      "proteins_100g": 9.0,
+      "carbohydrates_100g": 3.5,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 230.0
+    }
+  }
+]

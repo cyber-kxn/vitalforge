@@ -30,6 +30,9 @@ class FoodItem:
     source_id: str               # native id within the source
     category: str | None = None
     typical_serving_g: float = 100.0
+    # Curated staples are auto-recommendable; bulk-imported crowd-sourced products
+    # are searchable/loggable but too noisy to auto-pick into generated meals.
+    recommendable: bool = True
 
     def __post_init__(self) -> None:
         if min(self.protein, self.carb, self.fat) < 0:

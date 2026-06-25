@@ -13,10 +13,13 @@ import numpy as np
 from bbapp.foods import Pantry
 from bbapp.foods.schema import FoodItem
 from bbapp.foods.sources import OffAdapter, UsdaAdapter
+from bbapp.foods.sources.off import SAMPLE_DATA as OFF_SAMPLE
 from bbapp.macros import FEASIBLE_TOL, MacroTargets, targets_from_calories
 from bbapp.planner import (
     LogBook,
     build_your_own,
+    family,
+    flavor,
     meals_for,
     portions_macros,
     recommend_day,
@@ -150,18 +153,20 @@ def test_off_adapter_loads_and_normalises():
 
 
 def test_off_parses_serving_size():
-    whey = next(it for it in OffAdapter().load() if "whey" in it.name.lower())
+    whey = next(it for it in OffAdapter(OFF_SAMPLE).load() if "whey" in it.name.lower())
     assert whey.typical_serving_g == 31.0  # from "31 g"
     assert whey.protein > 50               # protein powder
 
 
-def test_pantry_merges_sources_with_namespaced_ids():
+def test_pantry_merges_sources_and_marks_recommendable():
     merged = Pantry.from_default()
-    sources = {it.source for it in merged.all()}
-    assert sources == {"usda", "off"}
-    assert len(merged) == len(UsdaAdapter().load()) + len(OffAdapter().load())
-    # a branded item is searchable alongside whole foods
-    assert any(it.source == "off" for it in merged.search("protein bar"))
+    assert {it.source for it in merged.all()} == {"usda", "off"}
+    # curated recommendable staples are a (non-empty) subset of the full catalog
+    rec = merged.recommendable()
+    assert 0 < len(rec) <= len(merged)
+    assert all(it.recommendable for it in rec)
+    # a branded item is searchable in the full catalog
+    assert any(it.source == "off" for it in merged.search("protein"))
 
 
 # -- recommender (step 3: app picks the foods, same solver) -----------------
@@ -234,6 +239,36 @@ def test_breakfast_foods_suit_breakfast():
     breakfast = recommend_day(PANTRY, TARGETS, meals=3).meals[0]
     for pf in breakfast.plan.used():
         assert "breakfast" in meals_for(pf.item), f"{pf.item.name} isn't a breakfast food"
+
+
+# -- synergy: flavor / family / pairing -------------------------------------
+def test_flavor_and_family_classification():
+    assert flavor(PANTRY.find("banana")) == "sweet"
+    assert flavor(PANTRY.find("chicken breast")) == "savory"
+    assert flavor(PANTRY.find("oats")) == "neutral"
+    assert family(PANTRY.find("salmon")) == "fish"
+    assert family(PANTRY.find("rice white cooked")) == "grain"
+    assert family(PANTRY.find("broccoli")) == "vegetable"
+    assert family(PANTRY.find("peanut butter")) == "nut"
+
+
+def test_recommender_uses_recommendable_and_one_main_per_meal():
+    cat = Pantry.from_default()                       # full catalog (USDA + OFF)
+    rec_ids = {it.id for it in cat.recommendable()}
+    mains = {"poultry", "fish", "red_meat", "egg"}
+    rec = recommend_day(cat, TARGETS, meals=4)
+    for meal in rec.meals:
+        used = meal.plan.used()
+        assert all(pf.item.id in rec_ids for pf in used), "non-recommendable food picked"
+        # no two competing mains on one plate (e.g. chicken + salmon)
+        assert sum(family(pf.item) in mains for pf in used) <= 1, meal.plan.report()
+    assert rec.feasible, rec.report()
+
+
+def test_savory_dinner_has_no_sweet_food():
+    dinner = recommend_day(Pantry.from_default(), TARGETS, meals=3).meals[-1]
+    assert dinner.label == "Dinner"
+    assert not any(flavor(pf.item) == "sweet" for pf in dinner.plan.used()), dinner.plan.report()
 
 
 def test_per_meal_weights_shift_meal_size():

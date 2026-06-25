@@ -9,7 +9,15 @@ LogBook        : what you planned vs what you actually ate, and how close both
 from .buildyourown import MealPlan, PlannedFood, build_your_own
 from .log import DayLog, LogBook, Portion
 from .practical import portions_macros, round_portions
-from .recommender import DayRecommendation, Meal, meals_for, recommend_day, role_of
+from .recommender import (
+    DayRecommendation,
+    Meal,
+    family,
+    flavor,
+    meals_for,
+    recommend_day,
+    role_of,
+)
 
 __all__ = [
     "MealPlan",
@@ -23,6 +31,8 @@ __all__ = [
     "recommend_day",
     "role_of",
     "meals_for",
+    "flavor",
+    "family",
     "round_portions",
     "portions_macros",
 ]

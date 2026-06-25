@@ -20,7 +20,11 @@ from pathlib import Path
 from ..schema import FoodItem
 from .base import FoodSource
 
-DEFAULT_DATA = Path(__file__).parent / "data" / "off_sample.json"
+_DATA_DIR = Path(__file__).parent / "data"
+SAMPLE_DATA = _DATA_DIR / "off_sample.json"   # curated ~8, always present
+FULL_DATA = _DATA_DIR / "off_full.json"       # large import (run import_off.py)
+# Prefer the full import once it's been pulled; fall back to the curated sample.
+DEFAULT_DATA = FULL_DATA if FULL_DATA.exists() else SAMPLE_DATA
 
 _SERVING_RE = re.compile(r"([\d.]+)")
 
@@ -44,8 +48,9 @@ def _parse_serving(serving_size: str | None) -> float:
 class OffAdapter(FoodSource):
     name = "off"
 
-    def __init__(self, path: str | Path | None = None) -> None:
+    def __init__(self, path: str | Path | None = None, recommendable: bool = True) -> None:
         self.path = Path(path) if path else DEFAULT_DATA
+        self.recommendable = recommendable
 
     def load(self) -> list[FoodItem]:
         products = json.loads(self.path.read_text(encoding="utf-8"))
@@ -85,4 +90,5 @@ class OffAdapter(FoodSource):
             source_id=str(product["code"]),
             category=category,
             typical_serving_g=_parse_serving(product.get("serving_size")),
+            recommendable=self.recommendable,
         )

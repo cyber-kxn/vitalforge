@@ -16,8 +16,8 @@ from typing import Iterable
 
 from .schema import FoodItem
 from .sources.base import FoodSource
-from .sources.off import OffAdapter
-from .sources.usda import UsdaAdapter
+from .sources.off import FULL_DATA as OFF_FULL, OffAdapter, SAMPLE_DATA as OFF_SAMPLE
+from .sources.usda import FULL_DATA as USDA_FULL, SAMPLE_DATA as USDA_SAMPLE, UsdaAdapter
 
 
 def _tokens(text: str) -> list[str]:
@@ -55,9 +55,26 @@ class Pantry:
 
     @classmethod
     def from_default(cls) -> "Pantry":
-        """A pantry merging every bundled source — USDA whole foods + OFF branded.
-        Ids are namespaced per source, so the same food from two sources coexists."""
-        return cls([UsdaAdapter(), OffAdapter()])
+        """The full searchable catalog: USDA whole foods + Open Food Facts branded.
+
+        The big crowd-sourced imports (when present) load as the *catalog* — great
+        for search/build-your-own/logging but not auto-recommended — while the
+        curated sample staples load as *recommendable*. They're loaded last so a
+        clean staple wins any id collision with the noisy import.
+        """
+        sources: list[FoodSource] = []
+        if USDA_FULL.exists():
+            sources.append(UsdaAdapter(USDA_FULL, recommendable=False))
+        if OFF_FULL.exists():
+            sources.append(OffAdapter(OFF_FULL, recommendable=False))
+        sources.append(UsdaAdapter(USDA_SAMPLE, recommendable=True))
+        sources.append(OffAdapter(OFF_SAMPLE, recommendable=True))
+        return cls(sources)
+
+    def recommendable(self) -> list[FoodItem]:
+        """Enabled foods clean enough to auto-generate meals from (curated staples)."""
+        return [self._items[i] for i in self._items
+                if i in self._enabled and self._items[i].recommendable]
 
     # -- access -------------------------------------------------------------
     def __len__(self) -> int:

@@ -58,7 +58,10 @@ def index() -> FileResponse:
 @app.get("/api/foods")
 def foods(q: str = "", limit: int = 200) -> list[dict]:
     pantry = Pantry.from_default()
-    items = pantry.search(q, limit=limit) if q.strip() else pantry.all()
+    # Empty query -> the recommendable staples (the toggle list that steers the
+    # recommender). A query -> the full catalog (so build-your-own / logging can
+    # reach any branded product).
+    items = pantry.search(q, limit=limit) if q.strip() else pantry.recommendable()
     return [_food_json(it) for it in items[:limit]]
 
 

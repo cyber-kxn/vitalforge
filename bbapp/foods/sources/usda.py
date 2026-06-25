@@ -49,8 +49,9 @@ def _guess_serving(name: str, category: str | None) -> float:
 class UsdaAdapter(FoodSource):
     name = "usda"
 
-    def __init__(self, path: str | Path | None = None) -> None:
+    def __init__(self, path: str | Path | None = None, recommendable: bool = True) -> None:
         self.path = Path(path) if path else DEFAULT_DATA
+        self.recommendable = recommendable
 
     def load(self) -> list[FoodItem]:
         records = json.loads(self.path.read_text(encoding="utf-8"))
@@ -83,4 +84,5 @@ class UsdaAdapter(FoodSource):
             source_id=str(record["fdcId"]),
             category=category,
             typical_serving_g=_guess_serving(name, category),
+            recommendable=self.recommendable,
         )
