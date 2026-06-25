@@ -20,7 +20,11 @@ from .base import FoodSource
 # FDC nutrient ids are stable. These four are all the macro engine needs.
 PROTEIN, FAT, CARB, ENERGY_KCAL = 1003, 1004, 1005, 1008
 
-DEFAULT_DATA = Path(__file__).parent / "data" / "usda_sample.json"
+_DATA_DIR = Path(__file__).parent / "data"
+SAMPLE_DATA = _DATA_DIR / "usda_sample.json"   # curated ~18, always present
+FULL_DATA = _DATA_DIR / "usda_full.json"       # large import (run import_usda.py)
+# Prefer the full import once it's been pulled; fall back to the curated sample.
+DEFAULT_DATA = FULL_DATA if FULL_DATA.exists() else SAMPLE_DATA
 
 # Serving-size heuristic (grams). Only affects the solver's realism ridge, not
 # correctness — a sensible "one normal portion" so plans don't read as 9 g of

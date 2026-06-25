@@ -124,30 +124,49 @@ offline:
 - **Per-meal weighting** — `recommend_day(..., weights=[1, 1, 2])` for a bigger
   dinner, etc.
 
+## Persistence
+
+Logs and workouts are stored in **SQLite** (`bbapp/web/store.py` → `web/data/bbapp.db`,
+gitignored). Zero infra — SQLite ships with Python — and every row carries a `user_id`,
+so the schema is already multi-user; the app uses a single `local` user until accounts
+land. Swap in Postgres later by reimplementing the `Store` methods.
+
 ## Deploy
 
-A `Dockerfile`, `requirements.txt`, and `.dockerignore` live at the project root.
+`Dockerfile`, `requirements.txt`, `.dockerignore`, and a Render `render.yaml` live at
+the project root. The image runs `uvicorn bbapp.web.app:app` and honours `$PORT`.
 
 ```sh
-docker build -t bbapp .
-docker run -p 8000:8000 bbapp        # -> http://localhost:8000
+docker build -t bbapp . && docker run -p 8000:8000 bbapp   # local container
 ```
 
-The image runs `uvicorn bbapp.web.app:app` and honours `$PORT`, so it drops onto
-Render / Railway / Fly.io as-is (point the platform at the Dockerfile). One caveat:
-the log/workout JSON under `bbapp/web/data/` is container-ephemeral — attach a
-volume or swap `web/store.py` for a database before relying on persistence in prod.
+To a host (Render shown; Railway/Fly are similar — they read the Dockerfile):
 
-## Status / next
+1. `git push` this repo to GitHub (already a git repo with a clean first commit).
+2. Render → New → Blueprint → pick the repo (it reads `render.yaml`).
+3. Deploys on every push. **Attach a Render Disk** at `bbapp/web/data` so the SQLite
+   db survives restarts (the free filesystem is ephemeral).
 
-Done: all 7 build-order steps, realism pass, a web UI with **both** nutrition modes
-(recommend + build-your-own), nutrition + workout logging persisted through the UI,
-the **full ~870-exercise** free-exercise-db, and deploy artifacts. **43 tests pass.**
+## Scaling the USDA food data
 
-Next:
-- **Scale the food data:** full USDA / Open Food Facts imports (large; needs an
-  FDC API key + a real datastore) behind the existing adapters.
-- **Per-user accounts + a database** to replace the single-user JSON store.
-- The macro engine is duplicated in `../prototypes/macro_solver` (the frozen
-  step-1 proof) and `macros/` (canonical, living) — retire the prototype copy
-  when it stops earning its keep.
+The bundled `usda_sample.json` is ~18 staples. To pull a large set, get a free
+[FDC API key](https://fdc.nal.usda.gov/api-key-signup.html) and run:
+
+```sh
+FDC_API_KEY=your-key python -m bbapp.foods.sources.import_usda
+```
+
+That writes `usda_full.json`, which the adapter prefers automatically (same pattern as
+the full free-exercise-db). Open Food Facts can be expanded the same way via its keyless
+API when it's reachable.
+
+## Status
+
+Done: all 7 build-order steps, realism pass, web UI with **both** nutrition modes,
+nutrition + workout logging on **SQLite**, the **full ~870-exercise** free-exercise-db,
+a ready USDA importer, and deploy artifacts (Docker + Render). **47 tests pass.**
+
+Still owner-gated: a hosting account (to deploy), an FDC key (to run the food import),
+and per-user accounts/auth. The macro engine is also duplicated in
+`../prototypes/macro_solver` (frozen proof) vs `macros/` (canonical) — retire the
+prototype copy eventually.
