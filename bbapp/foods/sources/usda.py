@@ -21,8 +21,9 @@ from .base import FoodSource
 PROTEIN, FAT, CARB, ENERGY_KCAL = 1003, 1004, 1005, 1008
 
 _DATA_DIR = Path(__file__).parent / "data"
-SAMPLE_DATA = _DATA_DIR / "usda_sample.json"   # curated ~18, always present
-FULL_DATA = _DATA_DIR / "usda_full.json"       # large import (run import_usda.py)
+SAMPLE_DATA = _DATA_DIR / "usda_sample.json"        # curated ~18, always present
+FULL_DATA = _DATA_DIR / "usda_full.json"            # large import (run import_usda.py)
+BRANDED_STAPLES = _DATA_DIR / "branded_staples.json"  # FDC-verified real brands
 # Prefer the full import once it's been pulled; fall back to the curated sample.
 DEFAULT_DATA = FULL_DATA if FULL_DATA.exists() else SAMPLE_DATA
 
@@ -31,6 +32,8 @@ DEFAULT_DATA = FULL_DATA if FULL_DATA.exists() else SAMPLE_DATA
 # olive oil or 600 g of almonds. Checked in order; first hit wins.
 _SERVING_RULES: tuple[tuple[tuple[str, ...], float], ...] = (
     (("oil", "lard", "shortening"), 14.0),       # ~1 tbsp of pure fat
+    (("whey", "casein", "isolate", "protein powder", "mass gainer"), 30.0),  # one scoop
+    (("protein bar",), 60.0),
     (("peanut butter", "almond butter", "nut butter"), 32.0),
     (("almond", "peanut", "cashew", "walnut", "pistachio", "nuts", "seeds"), 30.0),
     (("bread", "tortilla", "bagel"), 45.0),

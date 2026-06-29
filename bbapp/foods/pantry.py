@@ -17,7 +17,12 @@ from typing import Iterable
 from .schema import FoodItem
 from .sources.base import FoodSource
 from .sources.off import FULL_DATA as OFF_FULL, OffAdapter, SAMPLE_DATA as OFF_SAMPLE
-from .sources.usda import FULL_DATA as USDA_FULL, SAMPLE_DATA as USDA_SAMPLE, UsdaAdapter
+from .sources.usda import (
+    BRANDED_STAPLES,
+    FULL_DATA as USDA_FULL,
+    SAMPLE_DATA as USDA_SAMPLE,
+    UsdaAdapter,
+)
 
 
 def _tokens(text: str) -> list[str]:
@@ -57,18 +62,22 @@ class Pantry:
     def from_default(cls) -> "Pantry":
         """The full searchable catalog: USDA whole foods + Open Food Facts branded.
 
-        The big crowd-sourced imports (when present) load as the *catalog* — great
-        for search/build-your-own/logging but not auto-recommended — while the
-        curated sample staples load as *recommendable*. They're loaded last so a
-        clean staple wins any id collision with the noisy import.
+        Only *accurate* sources are auto-recommended: USDA whole foods and the
+        FDC-verified branded staples (every value traceable to an fdcId). The
+        crowd-sourced OFF imports and the hand-approximated OFF sample load as the
+        *catalog* — searchable / build-your-own / loggable, but never auto-picked
+        into a generated meal. Recommendable sources are loaded last so they win
+        any id collision.
         """
         sources: list[FoodSource] = []
         if USDA_FULL.exists():
             sources.append(UsdaAdapter(USDA_FULL, recommendable=False))
         if OFF_FULL.exists():
             sources.append(OffAdapter(OFF_FULL, recommendable=False))
-        sources.append(UsdaAdapter(USDA_SAMPLE, recommendable=True))
-        sources.append(OffAdapter(OFF_SAMPLE, recommendable=True))
+        sources.append(OffAdapter(OFF_SAMPLE, recommendable=False))   # approximate brands -> catalog
+        sources.append(UsdaAdapter(USDA_SAMPLE, recommendable=True))  # USDA whole foods
+        if BRANDED_STAPLES.exists():
+            sources.append(UsdaAdapter(BRANDED_STAPLES, recommendable=True))  # FDC-verified brands
         return cls(sources)
 
     def recommendable(self) -> list[FoodItem]:

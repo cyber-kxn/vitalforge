@@ -1,0 +1,28 @@
+[
+  {
+    "fdcId": 2475031,
+    "description": "Gold Standard 100% Whey Protein Powder (Optimum Nutrition)",
+    "dataType": "Branded",
+    "foodCategory": "Protein powders",
+    "_source": "USDA FoodData Central Branded, fdcId 2475031 (manufacturer label data)",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 79.0},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 9.9},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 3.3},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 395}
+    ]
+  },
+  {
+    "fdcId": 2452284,
+    "description": "ISO100 Hydrolyzed 100% Whey Protein Isolate (Dymatize)",
+    "dataType": "Branded",
+    "foodCategory": "Protein powders",
+    "_source": "USDA FoodData Central Branded, fdcId 2452284 (manufacturer label data)",
+    "foodNutrients": [
+      {"nutrientId": 1003, "nutrientName": "Protein", "unitName": "G", "value": 78.1},
+      {"nutrientId": 1005, "nutrientName": "Carbohydrate, by difference", "unitName": "G", "value": 6.2},
+      {"nutrientId": 1004, "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 1.6},
+      {"nutrientId": 1008, "nutrientName": "Energy", "unitName": "KCAL", "value": 375}
+    ]
+  }
+]
