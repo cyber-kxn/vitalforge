@@ -147,24 +147,37 @@ To a host (Render shown; Railway/Fly are similar — they read the Dockerfile):
 3. Deploys on every push. **Attach a Render Disk** at `bbapp/web/data` so the SQLite
    db survives restarts (the free filesystem is ephemeral).
 
-## Scaling the USDA food data
+## The food database — two tiers
 
-The bundled `usda_sample.json` is ~18 staples. To pull a large set, get a free
-[FDC API key](https://fdc.nal.usda.gov/api-key-signup.html) and run:
+**Recommendable (~20, curated + accurate):** USDA whole-food staples + FDC-verified
+branded products (`branded_staples.json`, every value traceable to an fdcId). Only
+these are auto-picked into generated meals.
+
+**Catalog (~14k, searchable / build-your-own / loggable):** the full USDA whole-food
+database + Open Food Facts branded. Crowd-sourced OFF is fine here — it's "log this
+packaged thing," never an auto-recommendation.
+
+Importers, in order of accuracy-vs-effort (each writes a `*_full.json` the adapter
+prefers automatically):
 
 ```sh
-FDC_API_KEY=your-key python -m bbapp.foods.sources.import_usda
-```
+# accurate USDA whole foods — bulk downloads, NO api key, NO rate limit (~13.7k):
+python -m bbapp.foods.sources.import_usda_bulk      # SR Legacy + Foundation + FNDDS
 
-That writes `usda_full.json`, which the adapter prefers automatically (same pattern as
-the full free-exercise-db). Open Food Facts can be expanded the same way via its keyless
-API when it's reachable.
+# branded catalog from Open Food Facts — keyless, accumulates across runs:
+python -m bbapp.foods.sources.import_off
+
+# FDC-verified branded staples (recommendable) — needs a free FDC key:
+FDC_API_KEY=your-key python -m bbapp.foods.sources.import_branded_staples
+```
 
 ## Status
 
-Done: all 7 build-order steps, realism pass, web UI with **both** nutrition modes,
-nutrition + workout logging on **SQLite**, the **full ~870-exercise** free-exercise-db,
-a ready USDA importer, and deploy artifacts (Docker + Render). **47 tests pass.**
+Done: all 7 build-order steps, realism pass, meal-aware + synergy recommender, web
+UI with **both** nutrition modes, nutrition + workout logging on **SQLite**, the
+**full ~870-exercise** free-exercise-db, a **~15k-food catalog** (USDA SR Legacy +
+Foundation + FNDDS + Open Food Facts) with FDC-verified branded staples, and deploy
+artifacts (Docker + Render). **53 tests pass.**
 
 Still owner-gated: a hosting account (to deploy), an FDC key (to run the food import),
 and per-user accounts/auth. The macro engine is also duplicated in

@@ -22,7 +22,8 @@ from pathlib import Path
 
 API = "https://world.openfoodfacts.org/api/v2/search"
 UA = "bbapp/0.1 (bodybuilding app; contact saplingfs@gmail.com)"
-PER_CATEGORY = 60
+PER_CATEGORY = 100
+PAGES = 2          # pages of PER_CATEGORY pulled per category (by popularity)
 
 # Protein-relevant supplements + the common branded/packaged foods a lifter
 # actually logs (catalog only — searchable/loggable, never auto-recommended).
@@ -62,15 +63,25 @@ def _macros_ok(p: float, c: float, f: float, kcal: float | None) -> bool:
     return abs(atwater - kcal) <= max(40.0, 0.30 * kcal)   # reported energy is sane
 
 
-def fetch_category(cat: str) -> list[dict]:
+def _fetch_page(cat: str, page: int) -> list[dict]:
     params = urllib.parse.urlencode({
         "categories_tags": cat,
         "fields": "code,product_name,brands,categories,serving_size,nutriments",
-        "page_size": PER_CATEGORY, "page": 1, "sort_by": "popularity_key",
+        "page_size": PER_CATEGORY, "page": page, "sort_by": "popularity_key",
     })
     req = urllib.request.Request(f"{API}?{params}", headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        products = json.load(resp).get("products") or []
+        return json.load(resp).get("products") or []
+
+
+def fetch_category(cat: str) -> list[dict]:
+    products: list[dict] = []
+    for page in range(1, PAGES + 1):
+        batch = _fetch_page(cat, page)
+        products.extend(batch)
+        if len(batch) < PER_CATEGORY:
+            break
+        time.sleep(0.5)
 
     out = []
     for prod in products:

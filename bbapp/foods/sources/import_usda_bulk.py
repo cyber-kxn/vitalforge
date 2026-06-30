@@ -23,6 +23,9 @@ from pathlib import Path
 SOURCES = [
     ("SR Legacy", "FoodData_Central_sr_legacy_food_json_2018-04.zip", "SRLegacyFoods"),
     ("Foundation", "FoodData_Central_foundation_food_json_2025-04-24.zip", "FoundationFoods"),
+    # FNDDS survey foods: composite / restaurant dishes people actually log
+    # (cheese pizza, cheeseburger, stir-fries). Small and accurate.
+    ("FNDDS", "FoodData_Central_survey_food_json_2022-10-28.zip", "SurveyFoods"),
 ]
 BASE = "https://fdc.nal.usda.gov/fdc-datasets/"
 
