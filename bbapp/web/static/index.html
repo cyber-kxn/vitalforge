@@ -2,556 +2,632 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>bbapp — nutrition · training · theory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>VitalForge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0c0f16; --surface: #151a23; --surface-2: #1b212c; --surface-3: #222a37;
-    --border: #283041; --text: #e7edf5; --dim: #9aa7b8; --faint: #66728a;
-    --accent: #a3e635; --accent-press: #84cc16; --accent-ink: #18230a;
-    --protein: #f87171; --carb: #fbbf24; --fat: #818cf8;
-    --good: #34d399; --bad: #fb7185;
-    --r: 12px; --r-sm: 8px;
-    --sp: 8px;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+    --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F8FAFC; --surface-3: #F1F5F9;
+    --ink: #0F172A; --ink-2: #334155; --slate: #64748B; --slate-2: #94A3B8; --slate-3: #CBD5E1;
+    --line: #EEF2F6; --line-2: #E2E8F0;
+    --teal: #06B6D4; --teal-deep: #0E7490; --teal-bright: #22D3EE; --teal-soft: #E0F2FE;
+    --protein: #06B6D4; --carb: #F59E0B; --fat: #8B5CF6; --water: #38BDF8; --good: #10B981;
+    --r: 18px; --r-sm: 13px; --r-pill: 999px;
+    --sh-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.05);
+    --sh: 0 6px 20px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.04);
+    --sh-lg: 0 16px 40px rgba(15,23,42,.10);
+    --glow: 0 0 0 1px rgba(34,211,238,.35), 0 6px 20px rgba(6,182,212,.18);
     --font: 'Inter', -apple-system, 'Segoe UI', Roboto, system-ui, sans-serif;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: var(--font); font-size: 16px; line-height: 1.5;
+    margin: 0; font-family: var(--font); color: var(--ink); font-size: 15px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #F0FBFF 0%, rgba(240,251,255,0) 60%),
+      linear-gradient(180deg, #FBFDFF 0%, #F4F7FB 100%);
+    background-attachment: fixed;
+    display: flex; justify-content: center;
   }
   .num { font-variant-numeric: tabular-nums; }
-  h1,h2,h3 { margin: 0; font-weight: 700; letter-spacing: -.01em; }
-  a { color: var(--accent); }
-  button { font-family: inherit; }
+  h1,h2,h3,h4 { margin: 0; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
 
+  /* phone frame */
+  .app {
+    width: 100%; max-width: 440px; min-height: 100dvh; position: relative;
+    background:
+      linear-gradient(0deg, rgba(255,255,255,.6), rgba(255,255,255,.6)),
+      repeating-linear-gradient(0deg, rgba(100,116,139,.05) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(100,116,139,.05) 0 1px, transparent 1px 26px),
+      var(--bg);
+    box-shadow: 0 0 60px rgba(15,23,42,.06);
+    padding-bottom: 96px; overflow: hidden;
+  }
+  @media (min-width: 460px) { .app { margin: 18px 0; border-radius: 30px; min-height: calc(100dvh - 36px); border: 1px solid var(--line-2); } }
+
+  /* header */
   header {
-    position: sticky; top: 0; z-index: 20; background: rgba(12,15,22,.85);
-    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 30; padding: 16px 20px 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.74));
+    backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px;
   }
-  .bar { max-width: 1120px; margin: 0 auto; padding: 14px 20px;
-         display: flex; align-items: center; gap: 18px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-  .logo .mark { width: 26px; height: 26px; color: var(--accent); }
-  .logo small { color: var(--dim); font-weight: 500; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
-  nav { margin-left: auto; display: flex; gap: 4px; }
-  .tab {
-    appearance: none; border: 0; background: transparent; color: var(--dim);
-    padding: 9px 14px; border-radius: var(--r-sm); font-weight: 600; font-size: 14px;
-    cursor: pointer; min-height: 40px;
-  }
-  .tab:hover { color: var(--text); background: var(--surface); }
-  .tab[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); }
-  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand .mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--teal), var(--teal-deep)); box-shadow: var(--glow); color: #fff; }
+  .brand .name { font-weight: 800; font-size: 18px; letter-spacing: .01em; }
+  .brand .name b { color: var(--teal-deep); }
+  .hgrow { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .streak { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--slate);
+    background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 6px 11px; }
+  .streak svg { color: var(--carb); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg,#CBD5E1,#94A3B8);
+    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(34,211,238,.45); }
 
-  @media (max-width: 480px) {
-    .logo small { display: none; }
-    .bar { padding: 12px 14px; gap: 8px; }
-    .logo { font-size: 16px; }
-    .tab { padding: 9px 11px; font-size: 13px; }
-  }
+  main { padding: 18px 20px 8px; }
+  .screen { display: none; animation: fade .35s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce){ .screen.active{ animation: none; } }
 
-  main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
-  .panel { display: none; }
-  .panel.active { display: block; animation: rise .25s ease-out; }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .panel.active { animation: none; } }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--slate-2); }
+  .h-title { font-size: 22px; margin: 2px 0 16px; }
+  .muted { color: var(--slate); }
+  .row { display: flex; gap: 12px; }
 
-  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  /* cards */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sh); padding: 18px; }
+  .card + .card { margin-top: 14px; }
+  .glass { background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(248,250,252,.7));
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.7); box-shadow: var(--sh); }
 
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--r); padding: 18px; box-shadow: var(--shadow);
-  }
-  .card + .card { margin-top: 20px; }
-  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-bottom: 14px; }
-  .lead { font-size: 13px; color: var(--dim); margin: -6px 0 14px; }
+  /* calorie ring */
+  .hero { display: flex; align-items: center; gap: 18px; }
+  .ring-wrap { position: relative; width: 150px; height: 150px; flex: 0 0 auto; }
+  .ring-wrap .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .ring-kcal { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  .ring-kcal small { display: block; font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: .02em; margin-top: 1px; }
+  .ring-sub { margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--teal-deep); }
+  .hero-side { flex: 1; }
+  .hero-side .lead { font-size: 13px; color: var(--slate); }
+  .hero-side .big { font-size: 19px; font-weight: 800; margin-top: 2px; }
+  .pill-stat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    background: var(--teal-soft); color: var(--teal-deep); border-radius: var(--r-pill); padding: 6px 11px; margin-top: 12px; }
 
-  label { display: block; font-size: 13px; font-weight: 600; color: var(--dim); margin-bottom: 6px; }
-  input, select {
-    width: 100%; background: var(--surface-2); color: var(--text);
-    border: 1px solid var(--border); border-radius: var(--r-sm);
-    padding: 10px 12px; font-size: 15px; font-family: inherit; min-height: 44px;
-  }
-  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-  .row { display: flex; gap: 10px; }
-  .row > div { flex: 1; }
-  .field { margin-bottom: 14px; }
-  .hint { font-size: 12px; color: var(--faint); margin-top: 5px; }
-  .hint.err { color: var(--bad); }
+  /* macro grid */
+  .macros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+  .mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 13px 14px; box-shadow: var(--sh-sm); }
+  .mcard .top { display: flex; align-items: center; gap: 8px; }
+  .mdot { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: #fff; }
+  .mcard .lbl { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .mcard .val { margin-left: auto; font-size: 13px; font-weight: 800; }
+  .mcard .val span { color: var(--slate-2); font-weight: 600; font-size: 11px; }
+  .track { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 10px; }
+  .fill { height: 100%; border-radius: 999px; transition: width .7s cubic-bezier(.2,.8,.2,1); }
 
-  .split { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
-  .split .mac { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; margin-bottom: 6px; display:flex; align-items:center; gap:5px;}
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .dot.protein { background: var(--protein);} .dot.carb { background: var(--carb);} .dot.fat { background: var(--fat);}
+  /* section heads */
+  .sect-head { display: flex; align-items: center; margin: 22px 2px 12px; }
+  .sect-head h3 { font-size: 16px; }
+  .sect-head .link { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--teal-deep); }
 
-  .btn {
-    width: 100%; min-height: 48px; border: 0; border-radius: var(--r-sm);
-    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 15px;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-    transition: background .15s ease, transform .05s ease;
-  }
-  .btn:hover { background: var(--accent-press); }
-  .btn:active { transform: scale(.99); }
-  .btn:disabled { opacity: .5; cursor: default; }
-  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-  .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 40px; font-size: 14px; }
-  .btn.ghost:hover { background: var(--surface-3); }
-  .btn.sm { min-height: 38px; font-size: 13px; width: auto; padding: 0 16px; }
+  /* meal cards horizontal */
+  .hscroll { display: flex; gap: 13px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; }
+  .meal { flex: 0 0 168px; scroll-snap-align: start; border-radius: var(--r); overflow: hidden; background: var(--surface);
+    border: 1px solid var(--line); box-shadow: var(--sh); }
+  .meal .photo { height: 96px; position: relative; display: flex; align-items: flex-end; padding: 10px;
+    background: linear-gradient(145deg, var(--ph1, #67E8F9), var(--ph2, #64748B)); }
+  .meal .photo::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(15,23,42,0), rgba(15,23,42,.34)); }
+  .meal .photo span { position: relative; color: #fff; font-weight: 700; font-size: 13px; text-shadow: 0 1px 6px rgba(0,0,0,.3); }
+  .meal .body { padding: 11px 12px 13px; }
+  .meal .kc { font-weight: 800; font-size: 15px; }
+  .meal .mm { display: flex; gap: 8px; margin-top: 8px; }
+  .meal .mm i { flex: 1; height: 4px; border-radius: 999px; }
+  .meal .foods { font-size: 11.5px; color: var(--slate); margin-top: 9px; line-height: 1.45; }
 
-  .seg { display: flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 3px; margin-bottom: 16px; gap: 3px; }
-  .seg-btn { flex: 1; border: 0; background: transparent; color: var(--dim); padding: 8px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; min-height: 38px; }
-  .seg-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-  .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* activity feed */
+  .feed-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .feed-item:first-child { border-top: 0; }
+  .feed-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--teal-soft); color: var(--teal-deep); flex: 0 0 auto; }
+  .feed-item .t { font-weight: 700; font-size: 14px; }
+  .feed-item .s { font-size: 12px; color: var(--slate); }
+  .feed-item .meta { margin-left: auto; font-weight: 800; font-size: 13px; color: var(--ink-2); text-align: right; }
+  .feed-item .meta small { display:block; font-weight:600; font-size:10.5px; color:var(--slate-2); }
 
-  .logcard { margin-top: 20px; }
-  .logcard .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
-  .logcard .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; }
-  .logcard .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); font-weight: 700; }
-  .logcard .stat .v { font-size: 20px; font-weight: 800; margin-top: 4px; }
-  .setrow { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; }
-  .setrow .field { margin: 0; }
-  .setrow input { width: 80px; }
-  .sets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .setpill { background: var(--surface-3); border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+  /* inputs / buttons */
+  label.lab { display:block; font-size: 12px; font-weight: 700; color: var(--slate); margin: 0 0 7px 2px; }
+  input, select { width: 100%; font-family: inherit; font-size: 15px; color: var(--ink); min-height: 48px;
+    background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 12px 14px; }
+  input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(34,211,238,.15); background:#fff; }
+  .split3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .field { margin-bottom: 13px; }
+  .btn { width: 100%; min-height: 52px; border-radius: 14px; font-weight: 800; font-size: 15px; letter-spacing:.01em;
+    background: linear-gradient(145deg, var(--teal-bright), var(--teal)); color: #06323b;
+    box-shadow: 0 8px 22px rgba(6,182,212,.30); display:flex; align-items:center; justify-content:center; gap:9px;
+    transition: transform .08s ease, box-shadow .2s ease; }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .55; box-shadow:none; }
+  .btn.ghost { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-2); box-shadow: var(--sh-sm); min-height: 46px; font-size: 14px; }
+  .btn.ghost:hover { border-color: var(--slate-3); }
+  .hint { font-size: 12px; color: var(--slate); margin-top: 8px; text-align:center; }
+  .hint.err { color: #e11d48; }
 
-  details.profile { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px; }
-  details.profile summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--dim); list-style: none; display: flex; align-items: center; gap: 6px; }
-  details.profile summary::-webkit-details-marker { display: none; }
-  details.profile[open] summary { color: var(--text); margin-bottom: 12px; }
-  .chev { width: 14px; height: 14px; transition: transform .2s; }
-  details[open] .chev { transform: rotate(90deg); }
+  /* search */
+  .searchbar { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line-2);
+    border-radius: 14px; padding: 4px 6px 4px 14px; box-shadow: var(--sh-sm); }
+  .searchbar svg { color: var(--slate-2); flex: 0 0 auto; }
+  .searchbar input { border: 0; background: none; box-shadow: none !important; min-height: 44px; padding: 8px 0; }
+  .iconbtn { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: var(--teal-deep);
+    background: var(--teal-soft); flex: 0 0 auto; }
 
-  /* food chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; max-height: 280px; overflow: auto; }
-  .chip {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
-  }
-  .chip:hover { border-color: var(--faint); }
-  .chip .src { font-size: 10px; color: var(--faint); font-weight: 700; text-transform: uppercase; }
-  .chip[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
-  .chip .tick { width: 13px; height: 13px; color: var(--accent); }
-  .chip[aria-pressed="false"] .tick { visibility: hidden; }
+  .pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+  .pill { display:inline-flex; align-items:center; gap:7px; font-size: 13px; font-weight: 700; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 9px 14px; box-shadow: var(--sh-sm); }
+  .pill:active { transform: scale(.97); }
+  .pill .p { width: 7px; height: 7px; border-radius: 50%; background: var(--protein); }
 
-  /* results */
-  .badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; }
-  .badge.good { background: rgba(52,211,153,.14); color: var(--good); }
-  .badge.off  { background: rgba(251,191,36,.14); color: var(--carb); }
-  .totals { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
-  .kcal-big { font-size: 30px; font-weight: 800; }
-  .kcal-big small { font-size: 14px; color: var(--dim); font-weight: 600; }
+  .food-row { display:flex; align-items:center; gap:12px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .food-row:first-child{ border-top:0; }
+  .food-row .thumb { width: 42px; height: 42px; border-radius: 11px; flex:0 0 auto;
+    background: linear-gradient(145deg, var(--teal-soft), #EDE9FE); display:grid; place-items:center; color:var(--teal-deep); }
+  .food-row .n { font-weight: 700; font-size: 14px; line-height:1.25; }
+  .food-row .sub { font-size: 11.5px; color: var(--slate); margin-top:2px; }
+  .food-row .macbars { display:flex; gap:5px; margin-top:6px; }
+  .food-row .macbars i { height:4px; border-radius:999px; }
+  .food-row .add { margin-left:auto; width:34px; height:34px; border-radius: 10px; display:grid; place-items:center;
+    background: var(--teal-soft); color: var(--teal-deep); flex:0 0 auto; }
 
-  .macrobars { display: grid; gap: 12px; margin-top: 16px; }
-  .mb { }
-  .mb-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
-  .mb-name { font-weight: 700; display: flex; align-items: center; gap: 7px; }
-  .mb-val { color: var(--dim); }
-  .track { height: 9px; background: var(--surface-3); border-radius: 999px; overflow: hidden; position: relative; }
-  .fill { height: 100%; border-radius: 999px; transition: width .5s cubic-bezier(.2,.7,.2,1); }
-  .fill.protein { background: var(--protein);} .fill.carb { background: var(--carb);} .fill.fat { background: var(--fat);}
+  /* fab */
+  .fab { position: fixed; right: max(18px, calc(50% - 220px + 18px)); bottom: 108px; z-index: 35;
+    width: 60px; height: 60px; border-radius: 20px; display:grid; place-items:center; color:#06323b;
+    background: linear-gradient(145deg, var(--teal-bright), var(--teal)); box-shadow: 0 12px 30px rgba(6,182,212,.4); }
+  .fab::before { content:''; position:absolute; inset:-6px; border-radius:26px; border:2px solid rgba(34,211,238,.5); animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0%{ transform:scale(.9); opacity:.7;} 100%{ transform:scale(1.25); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .fab::before{ animation:none; } }
 
-  .meals { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; margin-top: 20px; }
-  .meal { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
-  .meal h3 { font-size: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }
-  .meal h3 span { font-size: 12px; color: var(--dim); font-weight: 600; }
-  .food { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; }
-  .food:first-of-type { border-top: 0; }
-  .food .g { color: var(--dim); font-weight: 600; }
-  .role { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 8px; }
-  .role.protein { background: var(--protein);} .role.carb { background: var(--carb);} .role.fat { background: var(--fat);} .role.veg { background: var(--good);}
+  /* exercise grid */
+  .exgrid { display:grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 14px; }
+  .extile { background: var(--surface); border:1px solid var(--line); border-radius: var(--r-sm); padding: 14px; box-shadow: var(--sh-sm); }
+  .extile .ic { width: 38px; height:38px; border-radius:11px; display:grid; place-items:center; background:var(--surface-3); color:var(--ink-2); margin-bottom:10px; }
+  .extile .n { font-weight:700; font-size:13.5px; line-height:1.25; }
+  .extile .m { font-size:11px; color:var(--slate); margin-top:4px; }
+  .tag { display:inline-block; font-size:10.5px; font-weight:700; color:var(--teal-deep); background:var(--teal-soft); border-radius:6px; padding:2px 7px; }
 
-  .empty { color: var(--faint); text-align: center; padding: 60px 20px; }
-  .empty svg { width: 40px; height: 40px; opacity: .5; margin-bottom: 12px; }
-  .spinner { width: 18px; height: 18px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  ol.steps { margin: 12px 0 0; padding-left: 20px; }
+  ol.steps li { margin: 8px 0; font-size: 13.5px; color: var(--ink-2); }
+  .setrow { display:flex; gap:10px; align-items:flex-end; margin-top:14px; }
+  .setrow .field{ margin:0; } .setrow input{ width:78px; text-align:center; }
+  .sets { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  .setpill { background: var(--surface-3); border-radius: 8px; padding: 6px 11px; font-size:13px; font-weight:700; }
 
-  /* training + theory */
-  .search-row { display: flex; gap: 10px; margin-bottom: 16px; }
-  .list { display: grid; gap: 10px; }
-  .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; cursor: pointer; }
-  .item:hover { border-color: var(--faint); }
-  .item h3 { font-size: 15px; margin-bottom: 4px; }
-  .item .meta { font-size: 12px; color: var(--dim); display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag { background: var(--surface-3); color: var(--dim); border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
-  ol.steps { margin: 10px 0 0; padding-left: 20px; color: var(--text); }
-  ol.steps li { margin: 7px 0; font-size: 14px; }
-  .principle .body { color: var(--dim); font-size: 14px; margin-top: 8px; }
-  details.principle summary { list-style: none; cursor: pointer; }
-  details.principle summary::-webkit-details-marker { display: none; }
+  /* charts */
+  .chart { width: 100%; height: 150px; }
+  .legend { display:flex; gap:16px; margin-top:10px; flex-wrap:wrap; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--slate); }
+  .legend i { width:10px; height:10px; border-radius:3px; }
+  .badges { display:grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 14px; }
+  .badge { border-radius: var(--r-sm); padding: 15px; border:1px solid var(--line);
+    background: linear-gradient(150deg, #FFFFFF, #F4F8FB); box-shadow: var(--sh-sm); }
+  .badge .bi { width: 40px; height:40px; border-radius: 12px; display:grid; place-items:center; margin-bottom:10px;
+    background: linear-gradient(145deg, var(--teal-bright), var(--teal-deep)); color:#fff; box-shadow: 0 6px 16px rgba(6,182,212,.25); }
+  .badge .bn { font-weight:800; font-size:18px; } .badge .bl { font-size:11.5px; color:var(--slate); font-weight:600; }
+  .badge.locked { filter: grayscale(.7); opacity:.6; } .badge.locked .bi{ background:var(--slate-3); }
+
+  .empty { text-align:center; color:var(--slate-2); padding: 40px 16px; }
+  .empty svg { opacity:.5; margin-bottom:10px; }
+  .spinner { width:18px; height:18px; border:2px solid currentColor; border-top-color: transparent; border-radius:50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg);} }
+
+  /* bottom nav */
+  nav.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 40;
+    width: min(404px, calc(100% - 32px)); display: flex; justify-content: space-around; align-items: center;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(248,250,252,.78)); backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,.8); border-radius: 22px; padding: 9px 8px; box-shadow: 0 14px 36px rgba(15,23,42,.14); }
+  .tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding: 7px 0; border-radius: 14px;
+    color: var(--slate-2); font-size: 10px; font-weight: 700; min-height: 48px; }
+  .tab svg { width: 22px; height: 22px; }
+  .tab[aria-selected="true"] { color: var(--teal-deep); }
+  .tab[aria-selected="true"] .tic { background: var(--teal-soft); box-shadow: 0 0 0 1px rgba(34,211,238,.4), 0 4px 12px rgba(6,182,212,.2); }
+  .tic { width: 40px; height: 30px; border-radius: 11px; display:grid; place-items:center; transition: background .2s; }
+  .toast { position: fixed; left:50%; transform: translateX(-50%); bottom: 92px; z-index: 50;
+    background: var(--ink); color:#fff; font-weight:600; font-size:13px; padding: 11px 18px; border-radius: 12px; box-shadow: var(--sh-lg);
+    opacity:0; transition: opacity .25s, transform .25s; pointer-events:none; }
+  .toast.show { opacity:1; transform: translateX(-50%) translateY(-4px); }
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <div class="logo">
-      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11M3.5 9v6M20.5 9v6"/>
-      </svg>
-      <div>bbapp <small>all-in-one</small></div>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 9.5-12.5H13l0-7.5z"/></svg></span>
+      <span class="name">Vital<b>Forge</b></span>
     </div>
-    <nav role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" aria-selected="true" data-tab="nutrition">Nutrition</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="training">Training</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="theory">Theory</button>
-    </nav>
-  </div>
-</header>
+    <div class="hgrow">
+      <span class="streak" id="streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4 5 9a5 5 0 0 1-10 0c0-1.5.7-2.8 1.5-3.8C8.6 8 9 9 9 9s-.3-3 3-7z"/></svg> <span id="streakN">—</span></span>
+      <div class="avatar">K</div>
+    </div>
+  </header>
 
-<main>
-  <!-- NUTRITION -->
-  <section class="panel active" id="nutrition" role="tabpanel">
-    <div class="grid">
-      <div>
-        <div class="card">
-          <h2>Your targets</h2>
-          <div class="seg" role="group" aria-label="Planning mode">
-            <button class="seg-btn" data-mode="recommend" aria-pressed="true">Recommend</button>
-            <button class="seg-btn" data-mode="build" aria-pressed="false">Build your own</button>
-          </div>
-          <div class="field">
-            <label for="kcal">Daily calories</label>
-            <input id="kcal" class="num" type="number" inputmode="numeric" value="2400" min="800" step="50" />
-          </div>
-          <label>Macro split (% of calories)</label>
-          <div class="split">
-            <div>
-              <div class="mac"><span class="dot protein"></span>Protein</div>
-              <input id="pP" class="num" type="number" value="35" min="0" max="100" />
-            </div>
-            <div>
-              <div class="mac"><span class="dot carb"></span>Carb</div>
-              <input id="pC" class="num" type="number" value="40" min="0" max="100" />
-            </div>
-            <div>
-              <div class="mac"><span class="dot fat"></span>Fat</div>
-              <input id="pF" class="num" type="number" value="25" min="0" max="100" />
-            </div>
-          </div>
-          <div class="hint" id="splitHint"></div>
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="home">
+      <div class="eyebrow" id="dateLine">Today</div>
+      <h1 class="h-title">Daily Overview</h1>
+      <div id="homeBody"></div>
+    </section>
 
-          <div class="row" style="margin-top:14px" id="mealsField">
-            <div class="field" style="margin:0">
-              <label for="meals">Meals / day</label>
-              <select id="meals">
-                <option>1</option><option>2</option><option selected>3</option>
-                <option>4</option><option>5</option>
-              </select>
-            </div>
-          </div>
-
-          <button class="btn" id="genBtn" style="margin-top:16px">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span id="genLabel">Build my day</span>
-          </button>
-
-          <details class="profile">
-            <summary>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-              Set targets from a training profile
-            </summary>
-            <div class="row">
-              <div class="field"><label for="bw">Bodyweight (kg)</label><input id="bw" class="num" type="number" value="82" min="35" /></div>
-              <div class="field"><label for="goal">Goal</label>
-                <select id="goal"><option value="cut">Cut</option><option value="maintain" selected>Maintain</option><option value="bulk">Bulk</option></select>
-              </div>
-            </div>
-            <div class="field"><label for="activity">Activity</label>
-              <select id="activity"><option>sedentary</option><option selected>moderate</option><option>active</option></select>
-            </div>
-            <button class="btn ghost" id="profileBtn">Use these targets</button>
-            <div class="hint" id="profileWhy"></div>
-          </details>
-        </div>
-
-        <div class="card">
-          <h2 id="foodsTitle">Foods on the plate</h2>
-          <p class="lead" id="foodsLead">Toggle off anything you won't eat — the recommender only picks from what's on.</p>
-          <input id="foodSearch" type="search" placeholder="Search foods…" style="margin-bottom:12px" />
-          <div class="chips" id="foodChips"></div>
-        </div>
+    <!-- LOG -->
+    <section class="screen" id="log">
+      <div class="eyebrow">Nutrition</div>
+      <h1 class="h-title">Log Food</h1>
+      <div class="searchbar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="foodSearch" type="search" placeholder="Search 14,900+ foods…" />
+        <button class="iconbtn" title="Voice (demo)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       </div>
+      <div class="pills" id="quickAdd"></div>
+      <div class="sect-head"><h3>Recent</h3></div>
+      <div class="card" id="recentCard"><div class="empty">No entries yet today.</div></div>
+    </section>
 
-      <div>
-        <div class="card" id="resultCard">
-          <div class="empty" id="resultEmpty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-            <div>Set your targets and hit <strong>Build my day</strong>.</div>
-          </div>
-          <div id="resultBody" hidden></div>
-        </div>
-        <div id="logArea"></div>
+    <!-- WORKOUT -->
+    <section class="screen" id="workout">
+      <div class="eyebrow">Training</div>
+      <h1 class="h-title">Workout</h1>
+      <div id="workoutTop"></div>
+      <div class="searchbar" style="margin-top:14px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="exSearch" type="search" placeholder="Search a movement…" />
       </div>
-    </div>
-  </section>
+      <div class="exgrid" id="exGrid"></div>
+    </section>
 
-  <!-- TRAINING -->
-  <section class="panel" id="training" role="tabpanel">
-    <div id="workoutToday"></div>
-    <div class="search-row">
-      <input id="exSearch" type="search" placeholder="Search a movement — e.g. squat, bench, deadlift…" />
-    </div>
-    <div class="list" id="exList"></div>
-  </section>
+    <!-- PROGRESS -->
+    <section class="screen" id="progress">
+      <div class="eyebrow">Analytics</div>
+      <h1 class="h-title">Progress</h1>
+      <div id="progressBody"><div class="empty"><div class="spinner" style="margin:0 auto"></div></div></div>
+    </section>
 
-  <!-- THEORY -->
-  <section class="panel" id="theory" role="tabpanel">
-    <div class="search-row">
-      <input id="thSearch" type="search" placeholder="Search the principles — protein, volume, recovery…" />
-    </div>
-    <div class="list" id="thList"></div>
-  </section>
-</main>
+    <!-- PROFILE -->
+    <section class="screen" id="profile">
+      <div class="eyebrow">You</div>
+      <h1 class="h-title">Profile</h1>
+      <div id="profileBody"></div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" title="Scan a meal (demo)" aria-label="Scan a meal">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+  </button>
+
+  <nav class="tabbar" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="home"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>Home</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="log"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Log</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="workout"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11M3.5 9v6M20.5 9v6"/></svg></span>Train</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="progress"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>Progress</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="profile"><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const $ = (s, r=document) => r.querySelector(s);
-const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const api = async (path, opts) => { const r = await fetch(path, opts); if (!r.ok) throw new Error((await r.json().catch(()=>({}))).detail || r.statusText); return r.json(); };
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+const api = async (p, o) => { const r = await fetch(p, o); if(!r.ok) throw new Error((await r.json().catch(()=>({}))).detail || r.statusText); return r.json(); };
+const today = new Date().toISOString().slice(0,10);
+const MAC = { protein:'var(--protein)', carb:'var(--carb)', fat:'var(--fat)' };
+let TARGET = null, EATEN = null, MEALS = [], FOODS = [];
+let toastT;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+function gramsFrom(kcal,p,c,f){ return { protein:kcal*p/100/4, carb:kcal*c/100/4, fat:kcal*f/100/9 }; }
+const fmtDate = d => new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
 
-const disabled = new Set();   // recommend mode: foods turned OFF
-const picked = new Set();      // build mode: foods chosen IN
-let mode = 'recommend';
-let lastPlan = null;
-const today = new Date().toISOString().slice(0, 10);
-
-/* ---- mode toggle ---- */
-document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
-  mode = b.dataset.mode;
-  document.querySelectorAll('.seg-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const build = mode === 'build';
-  $('#mealsField').style.display = build ? 'none' : '';
-  $('#foodsTitle').textContent = build ? 'Pick your foods' : 'Foods on the plate';
-  $('#foodsLead').textContent = build
-    ? "Choose the foods to include — the solver finds the grams to hit your macros."
-    : "Toggle off anything you won't eat — the recommender only picks from what's on.";
-  $('#genLabel').textContent = build ? 'Build it' : 'Build my day';
-  loadFoods($('#foodSearch').value);
+/* tabs */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===t.dataset.tab));
+  const tab=t.dataset.tab;
+  if(tab==='log') loadLog();
+  if(tab==='workout') loadWorkout();
+  if(tab==='progress') loadProgress();
+  if(tab==='profile') loadProfile();
+  $('#fab').style.display = (tab==='home'||tab==='log') ? 'grid' : 'none';
 }));
+$('#fab').addEventListener('click', ()=>{ document.querySelector('.tab[data-tab="log"]').click(); toast('Meal scan & AI recognition — coming soon'); });
 
-/* ---- tabs ---- */
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === t.dataset.tab));
-  if (t.dataset.tab === 'training') { if (!$('#exList').dataset.loaded) loadExercises(''); loadWorkoutToday(); }
-  if (t.dataset.tab === 'theory' && !$('#thList').dataset.loaded) loadTheory('');
-}));
-
-/* ---- nutrition: split validation ---- */
-function split() { return ['pP','pC','pF'].map(id => parseFloat($('#'+id).value) || 0); }
-function validateSplit() {
-  const [p,c,f] = split(); const sum = p+c+f; const kcal = parseFloat($('#kcal').value)||0;
-  const g = [kcal*p/100/4, kcal*c/100/4, kcal*f/100/9].map(x => Math.round(x));
-  const ok = Math.abs(sum - 100) <= 1;
-  $('#splitHint').className = 'hint' + (ok ? '' : ' err');
-  $('#splitHint').textContent = ok
-    ? `≈ ${g[0]} g protein · ${g[1]} g carb · ${g[2]} g fat`
-    : `Split adds to ${sum}% — should be ~100%.`;
-  $('#genBtn').disabled = !ok || kcal <= 0;
-  return ok;
+/* ring */
+function ring(eaten, target){
+  const pct = target>0 ? Math.min(1, eaten/target) : 0;
+  const r=66, c=2*Math.PI*r, off=c*(1-pct);
+  return `<div class="ring-wrap"><svg width="150" height="150" viewBox="0 0 150 150">
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#0E7490"/></linearGradient></defs>
+    <circle cx="75" cy="75" r="${r}" fill="none" stroke="#EEF2F6" stroke-width="13"/>
+    <circle cx="75" cy="75" r="${r}" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/>
+  </svg><div class="center"><div><div class="ring-kcal num">${Math.round(eaten)}<small>of ${Math.round(target)} kcal</small></div>
+    <div class="ring-sub num">${Math.round(pct*100)}% of goal</div></div></div></div>`;
 }
-['kcal','pP','pC','pF'].forEach(id => $('#'+id).addEventListener('input', validateSplit));
-
-/* ---- profile -> targets ---- */
-$('#profileBtn').addEventListener('click', async () => {
-  try {
-    const d = await api(`/api/profile?bodyweight=${$('#bw').value}&goal=${$('#goal').value}&activity=${$('#activity').value}`);
-    $('#kcal').value = d.macros.kcal;
-    $('#pP').value = d.split.protein_pct; $('#pC').value = d.split.carb_pct; $('#pF').value = d.split.fat_pct;
-    validateSplit();
-    $('#profileWhy').innerHTML = 'Why: ' + d.rationale.map(r => r.title).join(' · ');
-  } catch (e) { $('#profileWhy').className = 'hint err'; $('#profileWhy').textContent = e.message; }
-});
-
-/* ---- foods ---- */
-async function loadFoods(q='') {
-  const foods = await api('/api/foods' + (q ? `?q=${encodeURIComponent(q)}` : ''));
-  const box = $('#foodChips'); box.innerHTML = '';
-  foods.forEach(f => {
-    const on = mode === 'build' ? picked.has(f.id) : !disabled.has(f.id);
-    const c = el('button', 'chip');
-    c.setAttribute('aria-pressed', on);
-    c.title = `${f.name} — ${f.protein}P ${f.carb}C ${f.fat}F / ${f.kcal} kcal per 100g`;
-    c.innerHTML = `<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg>${f.short}<span class="src">${f.source}</span>`;
-    c.addEventListener('click', () => {
-      const set = mode === 'build' ? picked : disabled;
-      const pressed = c.getAttribute('aria-pressed') === 'true';
-      // build: pressed = "picked in"; recommend: pressed = "not disabled"
-      if (mode === 'build') { pressed ? set.delete(f.id) : set.add(f.id); }
-      else { pressed ? set.add(f.id) : set.delete(f.id); }
-      c.setAttribute('aria-pressed', !pressed);
-    });
-    box.appendChild(c);
-  });
+function macroCard(name,key,e,t,icon){
+  const pct = t>0 ? Math.min(100, Math.round(e/t*100)) : 0;
+  return `<div class="mcard"><div class="top"><span class="mdot" style="background:${MAC[key]||'var(--water)'}">${icon}</span>
+    <span class="lbl">${name}</span><span class="val num">${Math.round(e)}<span>/${Math.round(t)}g</span></span></div>
+    <div class="track"><div class="fill" style="width:${pct}%;background:${MAC[key]||'var(--water)'}"></div></div></div>`;
 }
-let foodTimer; $('#foodSearch').addEventListener('input', e => { clearTimeout(foodTimer); foodTimer = setTimeout(() => loadFoods(e.target.value), 200); });
+const ICON = {
+  p:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M5 8c0 4 14 4 14 0M5 16c0-4 14-4 14 0"/></svg>',
+  c:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 16 0M4 12l16 0M8 12c0 5 8 5 8 0"/></svg>',
+  f:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M9 13c1 1.5 5 1.5 6 0"/></svg>',
+  w:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+};
 
-/* ---- generate ---- */
-$('#genBtn').addEventListener('click', async () => {
-  if (!validateSplit()) return;
-  const [p,c,f] = split(); const kcal = parseFloat($('#kcal').value);
-  const macros = { protein: kcal*p/100/4, carb: kcal*c/100/4, fat: kcal*f/100/9 };
-  if (mode === 'build' && picked.size === 0) {
-    $('#splitHint').className = 'hint err'; $('#splitHint').textContent = 'Pick at least one food to build with.';
-    return;
-  }
-  const btn = $('#genBtn'); const label = $('#genLabel').textContent;
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Solving…';
-  try {
-    const opts = { method:'POST', headers:{'Content-Type':'application/json'} };
-    const d = mode === 'build'
-      ? await api('/api/build', { ...opts, body: JSON.stringify({ food_ids:[...picked], ...macros, round_to:5 }) })
-      : await api('/api/recommend', { ...opts, body: JSON.stringify({ ...macros, meals: parseInt($('#meals').value), disabled_ids:[...disabled], round_to:5 }) });
-    lastPlan = { data: d, macros };
-    renderResult(d);
-    renderLogArea();
-  } catch (e) {
-    $('#resultEmpty').hidden = true; $('#resultBody').hidden = false;
-    $('#resultBody').innerHTML = `<div class="empty">Couldn't build a plan: ${e.message}</div>`;
-    $('#logArea').innerHTML = '';
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> <span id="genLabel">${label}</span>`;
-    validateSplit();
-  }
-});
-
-/* ---- nutrition logging ---- */
-function planFoods() { return lastPlan.data.meals.flatMap(m => m.foods).map(f => ({ food_id: f.id, grams: f.grams })); }
-function renderLogArea() {
-  $('#logArea').innerHTML = `<div class="card logcard"><h2>Log this day</h2>
-    <p class="lead">Save this plan as today's intention, then track what you actually eat.</p>
-    <button class="btn ghost" id="logPlanBtn">Log as today's plan · ${today}</button>
-    <div id="todayCard"></div></div>`;
-  $('#logPlanBtn').addEventListener('click', logPlan);
+/* ---------------- HOME ---------------- */
+async function loadHome(){
+  const d = await api('/api/today');
+  if(d.has_plan){ TARGET=d.target; EATEN=d.eaten; renderHome(); refreshMeals(); }
+  else renderSetup();
+  loadStreak();
 }
-async function logPlan() {
-  const m = lastPlan.macros;
-  const d = await api('/api/log/plan', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ date: today, foods: planFoods(), protein:m.protein, carb:m.carb, fat:m.fat }) });
-  $('#logPlanBtn').textContent = 'Plan logged ✓';
-  renderToday(d);
-}
-function renderToday(d) {
-  $('#todayCard').innerHTML = `<div class="twocol">
-      <div class="stat"><div class="k">Planned</div><div class="v num">${d.planned.kcal}</div></div>
-      <div class="stat"><div class="k">Eaten</div><div class="v num">${d.eaten.kcal}</div></div></div>
-    <div class="hint">Planned ${d.planned.protein}P · ${d.planned.carb}C · ${d.planned.fat}F &nbsp;|&nbsp; Eaten ${d.eaten.protein}P · ${d.eaten.carb}C · ${d.eaten.fat}F</div>
-    <button class="btn sm" id="ateBtn" style="margin-top:12px">Mark eaten as planned</button>`;
-  $('#ateBtn').addEventListener('click', async () => {
-    const r = await api('/api/log/eat-as-planned', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ date: today }) });
-    renderToday(r);
-  });
-}
-
-function macroBar(name, key, ach, tgt) {
-  const pct = tgt > 0 ? Math.min(100, Math.round(ach/tgt*100)) : 0;
-  return `<div class="mb"><div class="mb-top">
-      <span class="mb-name"><span class="dot ${key}"></span>${name}</span>
-      <span class="mb-val num">${ach} / ${tgt} g</span></div>
-    <div class="track"><div class="fill ${key}" style="width:${pct}%"></div></div></div>`;
-}
-
-function renderResult(d) {
-  $('#resultEmpty').hidden = true; const body = $('#resultBody'); body.hidden = false;
-  const a = d.achieved, t = d.target;
-  const badge = d.hit
-    ? `<span class="badge good"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg>On target</span>`
-    : `<span class="badge off">${d.worst_pct}% off</span>`;
-  let html = `<div class="totals">
-      <div class="kcal-big num">${a.kcal} <small>/ ${t.kcal} kcal</small></div>${badge}
+function renderSetup(){
+  $('#homeBody').innerHTML = `<div class="card">
+    <div class="eyebrow" style="color:var(--teal-deep)">Set up your day</div>
+    <h3 style="margin:6px 0 14px">What are you aiming for?</h3>
+    <div class="field"><label class="lab">Daily calories</label><input id="kcal" class="num" type="number" value="2400" min="800" step="50"/></div>
+    <label class="lab">Macro split &nbsp;·&nbsp; <span id="splitG" class="muted num"></span></label>
+    <div class="split3">
+      <div><input id="pP" class="num" type="number" value="35"/><div class="hint" style="margin-top:4px">Protein %</div></div>
+      <div><input id="pC" class="num" type="number" value="40"/><div class="hint" style="margin-top:4px">Carb %</div></div>
+      <div><input id="pF" class="num" type="number" value="25"/><div class="hint" style="margin-top:4px">Fat %</div></div>
     </div>
-    <div class="macrobars">
-      ${macroBar('Protein','protein',a.protein,t.protein)}
-      ${macroBar('Carb','carb',a.carb,t.carb)}
-      ${macroBar('Fat','fat',a.fat,t.fat)}
-    </div>
-    <div class="meals">`;
-  d.meals.forEach(m => {
-    html += `<div class="meal"><h3>${m.label}<span class="num">${m.macros.kcal} kcal</span></h3>`;
-    m.foods.forEach(fd => {
-      html += `<div class="food"><span><span class="role ${fd.role}"></span>${fd.short}</span><span class="g num">${fd.grams} g</span></div>`;
-    });
-    html += `</div>`;
-  });
-  html += `</div>`;
-  body.innerHTML = html;
+    <div class="field" style="margin-top:12px"><label class="lab">Meals / day</label>
+      <select id="meals"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+    <button class="btn" id="buildBtn" style="margin-top:6px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M13 2L4.5 13H11l-1 9 9.5-12.5H13z"/></svg> Build my day</button>
+    <div class="hint" id="setupHint"></div></div>`;
+  const upd=()=>{ const k=+$('#kcal').value||0, g=gramsFrom(k,+$('#pP').value||0,+$('#pC').value||0,+$('#pF').value||0);
+    $('#splitG').textContent=`${Math.round(g.protein)}P · ${Math.round(g.carb)}C · ${Math.round(g.fat)}F`; };
+  ['kcal','pP','pC','pF'].forEach(id=>$('#'+id).addEventListener('input',upd)); upd();
+  $('#buildBtn').addEventListener('click', buildDay);
+}
+async function buildDay(){
+  const k=+$('#kcal').value, P=+$('#pP').value, C=+$('#pC').value, F=+$('#pF').value;
+  if(Math.abs(P+C+F-100)>1){ $('#setupHint').className='hint err'; $('#setupHint').textContent=`Split is ${P+C+F}% — should total 100%.`; return; }
+  const g=gramsFrom(k,P,C,F), btn=$('#buildBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Building…';
+  try{
+    const rec = await api('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...g,meals:+$('#meals').value,disabled_ids:[],round_to:5})});
+    const foods = rec.meals.flatMap(m=>m.foods).map(f=>({food_id:f.id,grams:f.grams}));
+    const day = await api('/api/log/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,foods,protein:g.protein,carb:g.carb,fat:g.fat})});
+    TARGET=day.target; EATEN=day.eaten; MEALS=rec.meals; renderHome(); renderMeals();
+    toast('Day planned — start logging meals');
+  }catch(e){ $('#setupHint').className='hint err'; $('#setupHint').textContent=e.message; btn.disabled=false; btn.innerHTML='Build my day'; }
+}
+function renderHome(){
+  $('#homeBody').innerHTML = `<div class="card glass">
+    <div class="hero">${ring(EATEN.kcal,TARGET.kcal)}
+      <div class="hero-side"><div class="lead">Calories remaining</div>
+        <div class="big num">${Math.max(0,Math.round(TARGET.kcal-EATEN.kcal))} <span class="muted" style="font-size:13px">kcal</span></div>
+        <button class="pill-stat" id="ateBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg> Mark plan as eaten</button>
+      </div></div>
+    <div class="macros">
+      ${macroCard('Protein','protein',EATEN.protein,TARGET.protein,ICON.p)}
+      ${macroCard('Carbs','carb',EATEN.carb,TARGET.carb,ICON.c)}
+      ${macroCard('Fats','fat',EATEN.fat,TARGET.fat,ICON.f)}
+      ${waterCard()}
+    </div></div>
+    <div class="sect-head"><h3>Today's Plan</h3><button class="link" id="regenLink">Regenerate</button></div>
+    <div class="hscroll" id="mealScroll"></div>
+    <div class="sect-head"><h3>Recent Activity</h3></div>
+    <div class="card" id="activityCard"><div class="empty">No workouts logged yet.</div></div>`;
+  $('#ateBtn').addEventListener('click', async()=>{ const d=await api('/api/log/eat-as-planned',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today})}); EATEN=d.eaten; renderHome(); renderMeals(); toast('Logged your plan as eaten'); });
+  $('#regenLink').addEventListener('click', refreshMeals);
+  $$water(); renderMeals(); loadActivity();
+}
+async function refreshMeals(){
+  if(!TARGET) return;
+  try{ const rec=await api('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({protein:TARGET.protein,carb:TARGET.carb,fat:TARGET.fat,meals:3,disabled_ids:[],round_to:5})}); MEALS=rec.meals; renderMeals(); }catch(e){}
+}
+const PH=[['#A5F3FC','#22D3EE'],['#FDE68A','#F59E0B'],['#DDD6FE','#8B5CF6'],['#BAE6FD','#38BDF8'],['#C7F9E9','#10B981']];
+function renderMeals(){
+  const box=$('#mealScroll'); if(!box) return;
+  box.innerHTML = MEALS.map((m,i)=>{ const ph=PH[i%PH.length];
+    const mm = ['protein','carb','fat'].map(k=>`<i style="background:${MAC[k]}"></i>`).join('');
+    return `<div class="meal"><div class="photo" style="--ph1:${ph[0]};--ph2:${ph[1]}"><span>${m.label}</span></div>
+      <div class="body"><div class="kc num">${m.macros.kcal} kcal</div><div class="mm">${mm}</div>
+      <div class="foods">${m.foods.map(f=>f.short).join(' · ')}</div></div></div>`; }).join('') || '<div class="empty" style="flex:1">No plan yet.</div>';
+}
+async function loadActivity(){
+  try{ const w=await api('/api/workout-history?days=5'); const box=$('#activityCard'); if(!box) return;
+    if(!w.length){ box.innerHTML='<div class="empty">No workouts logged yet.</div>'; return; }
+    box.innerHTML = w.slice().reverse().map(d=>`<div class="feed-item"><span class="feed-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M6.5 12h11"/></svg></span>
+      <div><div class="t">${d.exercises.length} exercise${d.exercises.length!==1?'s':''}</div><div class="s">${fmtDate(d.date)}</div></div>
+      <div class="meta num">${Math.round(d.volume).toLocaleString()}<small>volume · ${d.sets} sets</small></div></div>`).join('');
+  }catch(e){}
+}
+/* water (client-side) */
+function waterKey(){ return 'vf_water_'+today; }
+function waterCard(){ const n=+(localStorage.getItem(waterKey())||0); const goal=8;
+  return `<div class="mcard"><div class="top"><span class="mdot" style="background:var(--water)">${ICON.w}</span>
+    <span class="lbl">Water</span><span class="val num">${n}<span>/${goal} cups</span></span></div>
+    <div class="track"><div class="fill" style="width:${Math.min(100,n/goal*100)}%;background:var(--water)"></div></div></div>`; }
+function $$water(){ const c=document.querySelectorAll('.mcard')[3]; if(c) c.addEventListener('click',()=>{ let n=+(localStorage.getItem(waterKey())||0); n=(n>=12?0:n+1); localStorage.setItem(waterKey(),n); const cards=document.querySelectorAll('.macros .mcard'); if(cards[3]) cards[3].outerHTML=waterCard(); $$water(); }); }
+
+/* ---------------- LOG ---------------- */
+let logTimer;
+async function loadLog(){
+  if(!FOODS.length){ FOODS = await api('/api/foods'); renderQuickAdd(); }
+  loadRecent();
+}
+function renderQuickAdd(){
+  $('#quickAdd').innerHTML = FOODS.slice(0,10).map(f=>`<button class="pill" data-id="${f.id}" data-g="${f.id.includes('whey')||f.protein>60?30:100}"><span class="p" style="background:${f.protein>=f.carb&&f.protein>=f.fat?'var(--protein)':f.carb>=f.fat?'var(--carb)':'var(--fat)'}"></span>${f.short}</button>`).join('');
+  $('#quickAdd').querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>eatFood(p.dataset.id,+p.dataset.g,p.textContent.trim())));
+}
+$('#foodSearch').addEventListener('input',e=>{ clearTimeout(logTimer); logTimer=setTimeout(()=>searchFoods(e.target.value),220); });
+async function searchFoods(q){
+  if(!q.trim()){ loadRecent(); return; }
+  const res = await api('/api/foods?q='+encodeURIComponent(q)+'&limit=25');
+  const box=$('#recentCard');
+  $('.sect-head h3', document.querySelector('#log')).textContent = 'Results';
+  box.innerHTML = res.length ? res.map(f=>foodRow(f)).join('') : '<div class="empty">No matches.</div>';
+  box.querySelectorAll('.food-row').forEach(r=>r.addEventListener('click',()=>{ const g=r.dataset.serv>0?+r.dataset.serv:100; eatFood(r.dataset.id,g,r.dataset.name); }));
+}
+function foodRow(f){
+  const max=Math.max(f.protein,f.carb,f.fat,1);
+  const bars=[['protein',f.protein],['carb',f.carb],['fat',f.fat]].map(([k,v])=>`<i style="width:${Math.max(8,v/max*46)}px;background:${MAC[k]}"></i>`).join('');
+  return `<div class="food-row" data-id="${f.id}" data-name="${f.short}" data-serv="100">
+    <div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11h14l-1 9H6z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <div style="min-width:0"><div class="n">${f.short}</div><div class="sub num">${f.kcal} kcal · ${f.protein}P ${f.carb}C ${f.fat}F /100g</div><div class="macbars">${bars}</div></div>
+    <div class="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div>`;
+}
+async function eatFood(id,grams,name){
+  if(!TARGET){ toast('Set up your day on Home first'); document.querySelector('.tab[data-tab="home"]').click(); return; }
+  try{ const d=await api('/api/log/eat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,food_id:id,grams})});
+    EATEN=d.eaten; toast(`Logged ${name||'food'} (${grams} g)`); loadRecent();
+  }catch(e){ toast(e.message); }
+}
+async function loadRecent(){
+  $('.sect-head h3', document.querySelector('#log')).textContent='Recent';
+  try{ const d=await api('/api/today'); const box=$('#recentCard');
+    if(!d.has_plan || !d.eaten_foods || !d.eaten_foods.length){ box.innerHTML='<div class="empty">Nothing logged yet today.</div>'; return; }
+    box.innerHTML = d.eaten_foods.slice().reverse().map(f=>`<div class="food-row"><div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11h14l-1 9H6z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div><div class="n">${f.short}</div><div class="sub num">${f.grams} g</div></div>
+      <div class="meta num" style="margin-left:auto;font-weight:800;color:var(--teal-deep)">✓</div></div>`).join('');
+  }catch(e){}
 }
 
-/* ---- training ---- */
-async function loadExercises(q) {
-  const list = $('#exList'); list.dataset.loaded = '1';
-  const exs = await api('/api/exercises' + (q ? `?q=${encodeURIComponent(q)}` : ''));
-  list.innerHTML = exs.length ? '' : '<div class="empty">No movements match.</div>';
-  exs.forEach(ex => {
-    const item = el('div', 'item');
-    item.innerHTML = `<h3>${ex.name}</h3><div class="meta">
-      ${(ex.mechanic?`<span class="tag">${ex.mechanic}</span>`:'')}
-      ${(ex.equipment?`<span class="tag">${ex.equipment}</span>`:'')}
-      <span>${ex.primary.join(', ')}</span></div>`;
-    item.addEventListener('click', () => openExercise(ex.id, item));
-    list.appendChild(item);
+/* ---------------- WORKOUT ---------------- */
+async function loadWorkout(){ loadWorkoutToday(); if(!$('#exGrid').dataset.loaded){ loadExercises(''); } }
+let exTimer; $('#exSearch').addEventListener('input',e=>{ clearTimeout(exTimer); exTimer=setTimeout(()=>loadExercises(e.target.value),220); });
+async function loadWorkoutToday(){
+  try{ const w=await api('/api/workout/'+today); const box=$('#workoutTop');
+    if(!w.exists||!w.exercises.length){ box.innerHTML=''; return; }
+    box.innerHTML=`<div class="card glass"><div class="eyebrow" style="color:var(--teal-deep)">Today's session</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px">
+        <div style="font-size:30px;font-weight:800" class="num">${Math.round(w.total_volume).toLocaleString()}</div>
+        <div><div style="font-weight:700">Total volume</div><div class="s muted" style="font-size:12px">${w.exercises.length} exercises · ${w.exercises.reduce((a,e)=>a+e.sets.length,0)} sets</div></div></div>
+      <div style="margin-top:12px">${w.exercises.map(e=>`<div class="feed-item"><span class="feed-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7v10M17.5 7v10M6.5 12h11"/></svg></span><div class="t">${e.name}</div><div class="meta num">${e.sets.map(s=>s.reps+'×'+s.weight).join(', ')}</div></div>`).join('')}</div></div>`;
+  }catch(e){}
+}
+async function loadExercises(q){
+  $('#exGrid').dataset.loaded='1';
+  const ex=await api('/api/exercises'+(q?'?q='+encodeURIComponent(q):''));
+  $('#exGrid').innerHTML = ex.slice(0,12).map(e=>`<div class="extile" data-id="${e.id}">
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 7v10M17.5 7v10M6.5 12h11M3.5 9v6M20.5 9v6"/></svg></div>
+    <div class="n">${e.name}</div><div class="m">${(e.primary||[]).join(', ')}</div>
+    <div style="margin-top:8px">${e.mechanic?`<span class="tag">${e.mechanic}</span>`:''}</div></div>`).join('') || '<div class="empty" style="grid-column:1/-1">No movements.</div>';
+  $('#exGrid').querySelectorAll('.extile').forEach(t=>t.addEventListener('click',()=>openExercise(t.dataset.id)));
+}
+async function openExercise(id){
+  const ex=await api('/api/exercise?id='+encodeURIComponent(id));
+  const html=`<div class="card"><div class="eyebrow" style="color:var(--teal-deep)">${[ex.mechanic,ex.equipment,ex.level].filter(Boolean).join(' · ')}</div>
+    <h3 style="margin:6px 0 4px">${ex.name}</h3><div class="muted" style="font-size:12.5px">Primary: ${ex.primary.join(', ')}</div>
+    <ol class="steps">${ex.instructions.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="setrow"><div class="field"><label class="lab">Reps</label><input class="num" id="reps" type="number" value="5"/></div>
+      <div class="field"><label class="lab">Weight</label><input class="num" id="wt" type="number" value="60" step="2.5"/></div>
+      <button class="btn" id="logSet" style="flex:1;min-height:48px">Log set</button></div>
+    <div class="sets" id="setsBox"></div>
+    <button class="btn ghost" id="backEx" style="margin-top:14px">← Back to exercises</button></div>`;
+  $('#exGrid').style.display='none'; $('.searchbar', document.querySelector('#workout')).style.display='none';
+  let det=$('#exDetail'); if(!det){ det=el('div'); det.id='exDetail'; $('#workout').appendChild(det); } det.innerHTML=html;
+  $('#backEx').addEventListener('click',()=>{ det.innerHTML=''; $('#exGrid').style.display='grid'; $('.searchbar', document.querySelector('#workout')).style.display='flex'; });
+  $('#logSet').addEventListener('click', async()=>{
+    const w=await api('/api/workout/set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,exercise_id:id,reps:+$('#reps').value||0,weight:+$('#wt').value||0})});
+    const me=w.exercises.find(x=>x.id===id); $('#setsBox').innerHTML=(me?me.sets:[]).map(s=>`<span class="setpill num">${s.reps}×${s.weight}</span>`).join(''); toast('Set logged'); loadWorkoutToday();
   });
 }
-async function openExercise(id, item) {
-  if (item.dataset.open) { item.querySelector('.detail')?.remove(); delete item.dataset.open; return; }
-  const ex = await api('/api/exercise?id=' + encodeURIComponent(id));
-  const d = el('div', 'detail');
-  d.innerHTML = `<div class="meta" style="margin-top:8px">secondary: ${ex.secondary.join(', ')||'—'}</div>
-    <ol class="steps">${ex.instructions.map(s => `<li>${s}</li>`).join('')}</ol>
-    <div class="setrow" onclick="event.stopPropagation()">
-      <div class="field"><label>Reps</label><input class="num repsIn" type="number" value="5" min="1"></div>
-      <div class="field"><label>Weight</label><input class="num wtIn" type="number" value="60" min="0" step="2.5"></div>
-      <button class="btn sm logSetBtn">Log set</button>
-    </div>
-    <div class="sets"></div>`;
-  item.appendChild(d); item.dataset.open = '1';
-  d.querySelector('.logSetBtn').addEventListener('click', async (e) => {
-    e.stopPropagation();
-    const reps = parseInt(d.querySelector('.repsIn').value) || 0;
-    const weight = parseFloat(d.querySelector('.wtIn').value) || 0;
-    const w = await api('/api/workout/set', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ date: today, exercise_id: id, reps, weight }) });
-    const me = w.exercises.find(x => x.id === id);
-    d.querySelector('.sets').innerHTML = (me ? me.sets : []).map(s => `<span class="setpill num">${s.reps}×${s.weight}</span>`).join('');
-    loadWorkoutToday();
-  });
-}
-async function loadWorkoutToday() {
-  const d = await api('/api/workout/' + today);
-  const box = $('#workoutToday');
-  if (!d.exists || !d.exercises.length) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="card" style="margin-bottom:16px"><h2>Today's workout · ${today}</h2>
-    ${d.exercises.map(e => `<div class="food"><span>${e.name}</span><span class="g num">${e.sets.map(s=>s.reps+'×'+s.weight).join(', ')}</span></div>`).join('')}
-    <div class="hint" style="margin-top:8px">total volume ${d.total_volume}</div></div>`;
-}
-let exTimer; $('#exSearch').addEventListener('input', e => { clearTimeout(exTimer); exTimer = setTimeout(() => loadExercises(e.target.value), 200); });
 
-/* ---- theory ---- */
-async function loadTheory(q) {
-  const list = $('#thList'); list.dataset.loaded = '1';
-  const topics = await api('/api/theory' + (q ? `?q=${encodeURIComponent(q)}` : ''));
-  list.innerHTML = topics.length ? '' : '<div class="empty">No principles match.</div>';
-  topics.forEach(tp => {
-    const d = el('details', 'item principle');
-    d.innerHTML = `<summary><h3>${tp.title}</h3><div class="meta">${tp.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <div class="body">${tp.summary}</div></summary>
-      <div class="body">${tp.body}</div>`;
-    list.appendChild(d);
-  });
+/* ---------------- PROGRESS ---------------- */
+async function loadProgress(){
+ try {
+  const [hist, wk] = await Promise.all([api('/api/history?days=14'), api('/api/workout-history?days=14')]);
+  const daysLogged = hist.length, volTotal = wk.reduce((a,d)=>a+d.volume,0);
+  let streak=0; const set=new Set(hist.filter(h=>h.eaten.kcal>0).map(h=>h.date));
+  for(let i=0;;i++){ const dt=new Date(); dt.setDate(dt.getDate()-i); if(set.has(dt.toISOString().slice(0,10))) streak++; else break; }
+  $('#progressBody').innerHTML = `
+    <div class="card"><div class="sect-head" style="margin:0 0 4px"><h3>Calories — last 14 days</h3></div>
+      ${barChart(hist)}<div class="legend"><span><i style="background:var(--teal)"></i>Eaten</span><span><i style="background:var(--line-2)"></i>Target</span></div></div>
+    <div class="card"><div class="sect-head" style="margin:0 0 8px"><h3>Training volume</h3></div>
+      ${wk.length? lineChart(wk.map(d=>d.volume)) : '<div class="empty">Log a workout to see your trend.</div>'}</div>
+    <div class="sect-head"><h3>Achievements</h3></div>
+    <div class="badges">
+      ${badge(true,'','flame',streak,'Day streak')}
+      ${badge(daysLogged>0,'','cal',daysLogged,'Days tracked')}
+      ${badge(volTotal>0,'','vol',Math.round(volTotal).toLocaleString(),'Volume lifted')}
+      ${badge(true,'','plan',hist.filter(h=>h.eaten.kcal>0).length,'Days on target')}
+    </div>`;
+ } catch(e){ $('#progressBody').innerHTML = '<div class="empty">Couldn\'t load progress yet — log a day first.</div>'; }
 }
-let thTimer; $('#thSearch').addEventListener('input', e => { clearTimeout(thTimer); thTimer = setTimeout(() => loadTheory(e.target.value), 200); });
+function badge(unlocked,_e,kind,n,label){
+  const ic={flame:'<path d="M12 2s5 4 5 9a5 5 0 0 1-10 0c0-1.5.7-2.8 1.5-3.8C8.6 8 9 9 9 9s-.3-3 3-7z" fill="currentColor" stroke="none"/>',
+    cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/>',
+    vol:'<path d="M6.5 7v10M17.5 7v10M6.5 12h11M3.5 9v6M20.5 9v6"/>',
+    plan:'<path d="M5 12l5 5L20 6"/>'}[kind];
+  return `<div class="badge ${unlocked?'':'locked'}"><div class="bi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>
+    <div class="bn num">${n}</div><div class="bl">${label}</div></div>`;
+}
+function barChart(hist){
+  const w=360,h=150,pad=18, n=Math.max(hist.length,1);
+  const maxV=Math.max(...hist.map(d=>Math.max(d.eaten.kcal,d.target.kcal)),1);
+  const bw=(w-2*pad)/n*0.55, gap=(w-2*pad)/n;
+  let bars='';
+  hist.forEach((d,i)=>{ const x=pad+i*gap+gap*0.22;
+    const te=(h-pad-14)*(d.eaten.kcal/maxV), tt=(h-pad-14)*(d.target.kcal/maxV);
+    bars+=`<rect x="${x}" y="${h-14-tt}" width="${bw}" height="${tt}" rx="2" fill="#E2E8F0"/>`;
+    bars+=`<rect x="${x}" y="${h-14-te}" width="${bw}" height="${te}" rx="2" fill="url(#bg2)"/>`; });
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>${bars}</svg>`;
+}
+function lineChart(vals){
+  const w=360,h=150,pad=18, n=vals.length, max=Math.max(...vals,1), min=Math.min(...vals,0);
+  const X=i=>pad+(w-2*pad)*(n>1?i/(n-1):.5), Y=v=>h-pad-(h-2*pad)*((v-min)/((max-min)||1));
+  const pts=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+  const area=`${pad},${h-pad} ${pts} ${w-pad},${h-pad}`;
+  const dots=vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#06B6D4"/>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,211,238,.25)"/><stop offset="1" stop-color="rgba(34,211,238,0)"/></linearGradient></defs>
+    <polygon points="${area}" fill="url(#ar)"/><polyline points="${pts}" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+}
 
-/* ---- init ---- */
-validateSplit();
-loadFoods();
+/* ---------------- PROFILE ---------------- */
+async function loadProfile(){
+  $('#profileBody').innerHTML = `
+    <div class="card glass" style="display:flex;align-items:center;gap:14px">
+      <div class="avatar" style="width:54px;height:54px;font-size:20px">K</div>
+      <div><div style="font-weight:800;font-size:17px">Athlete</div><div class="muted" style="font-size:13px">VitalForge member</div></div></div>
+    <div class="card"><div class="eyebrow" style="color:var(--teal-deep)">Targets from your profile</div>
+      <h3 style="margin:6px 0 14px">Dial in your numbers</h3>
+      <div class="row"><div class="field" style="flex:1"><label class="lab">Bodyweight (kg)</label><input id="bw" class="num" type="number" value="82"/></div>
+        <div class="field" style="flex:1"><label class="lab">Goal</label><select id="goal"><option value="cut">Cut</option><option value="maintain" selected>Maintain</option><option value="bulk">Bulk</option></select></div></div>
+      <div class="field"><label class="lab">Activity</label><select id="activity"><option>sedentary</option><option selected>moderate</option><option>active</option></select></div>
+      <button class="btn ghost" id="profBtn">Calculate targets</button><div id="profOut"></div></div>
+    <div class="sect-head"><h3>The Why</h3></div>
+    <div class="card" id="theoryCard"><div class="empty"><div class="spinner" style="margin:0 auto"></div></div></div>`;
+  $('#profBtn').addEventListener('click', async()=>{
+    const d=await api(`/api/profile?bodyweight=${$('#bw').value}&goal=${$('#goal').value}&activity=${$('#activity').value}`);
+    $('#profOut').innerHTML=`<div class="card" style="margin-top:14px;background:var(--teal-soft);border-color:rgba(34,211,238,.4)">
+      <div style="display:flex;gap:16px;text-align:center"><div style="flex:1"><div class="num" style="font-size:22px;font-weight:800">${d.macros.kcal}</div><div class="bl">kcal</div></div>
+      <div style="flex:1"><div class="num" style="font-size:22px;font-weight:800;color:var(--protein)">${d.macros.protein}</div><div class="bl">protein</div></div>
+      <div style="flex:1"><div class="num" style="font-size:22px;font-weight:800;color:var(--carb)">${d.macros.carb}</div><div class="bl">carb</div></div>
+      <div style="flex:1"><div class="num" style="font-size:22px;font-weight:800;color:var(--fat)">${d.macros.fat}</div><div class="bl">fat</div></div></div>
+      <div class="muted" style="font-size:12px;margin-top:12px">Why: ${d.rationale.map(r=>r.title).join(' · ')}</div></div>`;
+  });
+  try{ const tp=await api('/api/theory'); $('#theoryCard').innerHTML=tp.map(t=>`<details class="food-row" style="display:block;cursor:pointer"><summary style="list-style:none;font-weight:700;font-size:14px">${t.title}<div class="sub muted" style="font-weight:500">${t.summary}</div></summary><div class="muted" style="font-size:13px;margin-top:8px">${t.body}</div></details>`).join(''); }catch(e){}
+}
+
+/* streak in header */
+async function loadStreak(){
+  try{ const hist=await api('/api/history?days=30'); const set=new Set(hist.filter(h=>h.eaten.kcal>0).map(h=>h.date));
+    let s=0; for(let i=0;;i++){ const dt=new Date(); dt.setDate(dt.getDate()-i); if(set.has(dt.toISOString().slice(0,10))) s++; else break; }
+    $('#streakN').textContent = s+' day'+(s===1?'':'s'); }catch(e){ $('#streakN').textContent='0 days'; }
+}
+
+/* init */
+$('#dateLine').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+loadHome();
 </script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 from pathlib import Path
 
 import numpy as np
@@ -320,6 +321,42 @@ def get_workout(date: str) -> dict:
     workouts = STORE.load_workouts(LIB)
     wl = workouts.get(date)
     return _workout_json(wl) if wl else {"exists": False, "exercises": []}
+
+
+# ----- dashboard / progress (read across days) -----------------------------
+@app.get("/api/today")
+def today() -> dict:
+    date = datetime.date.today().isoformat()
+    book = STORE.load_logbook()
+    if date not in book.days:
+        return {"date": date, "has_plan": False}
+    return {"date": date, "has_plan": True, **_day_json(book.days[date])}
+
+
+@app.get("/api/history")
+def history(days: int = 14) -> list[dict]:
+    book = STORE.load_logbook()
+    return [
+        {"date": d,
+         "target": _macros_json(book.days[d].targets.grams),
+         "planned": _macros_json(book.days[d].planned_macros()),
+         "eaten": _macros_json(book.days[d].eaten_macros())}
+        for d in sorted(book.days)[-days:]
+    ]
+
+
+@app.get("/api/workout-history")  # NB: hyphen, not /workout/history (clashes with /workout/{date})
+def workout_history(days: int = 30) -> list[dict]:
+    workouts = STORE.load_workouts(LIB)
+    out = []
+    for d in sorted(workouts)[-days:]:
+        wl = workouts[d]
+        out.append({
+            "date": d, "volume": wl.total_volume,
+            "sets": sum(len(le.sets) for le in wl.exercises),
+            "exercises": [le.exercise.name for le in wl.exercises],
+        })
+    return out
 
 
 def main() -> None:
