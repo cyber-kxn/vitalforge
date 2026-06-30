@@ -38,11 +38,13 @@ def _num(value, default: float = 0.0) -> float:
 
 
 def _parse_serving(serving_size: str | None) -> float:
-    """'31 g' / '240 ml' -> 31.0 / 240.0; anything unparseable -> 100 g."""
+    """'31 g' / '240 ml' -> 31.0 / 240.0; anything unparseable or non-positive
+    (some OFF entries say '0 g') -> 100 g."""
     if not serving_size:
         return 100.0
     m = _SERVING_RE.search(serving_size)
-    return float(m.group(1)) if m else 100.0
+    val = float(m.group(1)) if m else 100.0
+    return val if val > 0 else 100.0
 
 
 class OffAdapter(FoodSource):
@@ -63,9 +65,9 @@ class OffAdapter(FoodSource):
 
     def _to_item(self, product: dict) -> FoodItem | None:
         n = product.get("nutriments") or {}
-        protein = _num(n.get("proteins_100g"))
-        carb = _num(n.get("carbohydrates_100g"))
-        fat = _num(n.get("fat_100g"))
+        protein = max(0.0, _num(n.get("proteins_100g")))
+        carb = max(0.0, _num(n.get("carbohydrates_100g")))
+        fat = max(0.0, _num(n.get("fat_100g")))
         # A product with no macros at all is useless to the solver — skip it
         # (OFF is full of partial entries; better to drop than to inject zeros).
         if protein == 0 and carb == 0 and fat == 0:

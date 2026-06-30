@@ -24,14 +24,26 @@ API = "https://world.openfoodfacts.org/api/v2/search"
 UA = "bbapp/0.1 (bodybuilding app; contact saplingfs@gmail.com)"
 PER_CATEGORY = 60
 
-# Protein-relevant + common branded staples a lifter actually logs.
+# Protein-relevant supplements + the common branded/packaged foods a lifter
+# actually logs (catalog only — searchable/loggable, never auto-recommended).
 CATEGORIES = [
+    # supplements & high-protein
     "en:protein-powders", "en:whey-proteins", "en:protein-bars",
     "en:high-protein-yogurts", "en:greek-yogurts", "en:yogurts",
-    "en:breakfast-cereals", "en:mueslis", "en:oat-flakes",
-    "en:peanut-butters", "en:nut-butters",
-    "en:meat-analogues", "en:tofu", "en:canned-tuna",
-    "en:protein-milks", "en:plant-based-milks", "en:cheeses",
+    "en:protein-milks", "en:meat-analogues", "en:tofu",
+    # breakfast & grains
+    "en:breakfast-cereals", "en:mueslis", "en:oat-flakes", "en:granolas",
+    "en:breads", "en:pastas", "en:rices", "en:crackers",
+    # fats & spreads
+    "en:peanut-butters", "en:nut-butters", "en:vegetable-oils", "en:nuts",
+    # dairy & drinks
+    "en:cheeses", "en:plant-based-milks", "en:milks", "en:fruit-juices",
+    # proteins (packaged)
+    "en:canned-tuna", "en:canned-fishes", "en:hams", "en:sausages",
+    "en:chicken-breasts", "en:legumes", "en:canned-beans",
+    # snacks & fruit
+    "en:energy-bars", "en:chocolates", "en:biscuits", "en:fresh-fruits",
+    "en:dried-fruits", "en:chips-and-fries",
 ]
 
 

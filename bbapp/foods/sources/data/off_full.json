@@ -5341,5 +5341,2553 @@
       "fat_100g": 20.0,
       "energy-kcal_100g": 230.0
     }
+  },
+  {
+    "code": "3487400006721",
+    "product_name": "Riz Basmati",
+    "brands": "Ben's Original",
+    "categories": "Basmati rices, Precooked rices",
+    "serving_size": "1 sachet (220 g)",
+    "nutriments": {
+      "proteins_100g": 3.1,
+      "carbohydrates_100g": 29.0,
+      "fat_100g": 1.6,
+      "energy-kcal_100g": 141.818181818182
+    }
+  },
+  {
+    "code": "3564700444207",
+    "product_name": "Riz complet",
+    "brands": "Marque Rep\u00e8re, Comptoir du Grain",
+    "categories": "Long grain rices, Brown rices, Parboiled rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 7.7,
+      "carbohydrates_100g": 75.0,
+      "fat_100g": 2.6,
+      "energy-kcal_100g": 360.0
+    }
+  },
+  {
+    "code": "3560070510771",
+    "product_name": "Riz Complet",
+    "brands": "Carrefour",
+    "categories": "Long grain rices, Brown rices, fr:Riz long grain complet",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 7.9,
+      "carbohydrates_100g": 72.0,
+      "fat_100g": 2.8,
+      "energy-kcal_100g": 351.0
+    }
+  },
+  {
+    "code": "4056489095736",
+    "product_name": "Bio Basmati Reis",
+    "brands": "Golden Sun",
+    "categories": "White Basmati rices",
+    "serving_size": "65 g",
+    "nutriments": {
+      "proteins_100g": 6.7,
+      "carbohydrates_100g": 80.4,
+      "fat_100g": 0.4,
+      "energy-kcal_100g": 354.0
+    }
+  },
+  {
+    "code": "8410184040747",
+    "product_name": "Sabroz arroz integral",
+    "brands": "Sabroz",
+    "categories": "Brown rices, Short grain rices, Precooked rices",
+    "serving_size": "1 vaso (125 g)",
+    "nutriments": {
+      "proteins_100g": 3.8,
+      "carbohydrates_100g": 31.0,
+      "fat_100g": 2.2,
+      "energy-kcal_100g": 131.2
+    }
+  },
+  {
+    "code": "5018095004341",
+    "product_name": "Spanish Style Grains",
+    "brands": "Merchant Gourmet",
+    "categories": "Rice dishes, Rices",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 4.8,
+      "carbohydrates_100g": 31.0,
+      "fat_100g": 1.9,
+      "energy-kcal_100g": 167.0
+    }
+  },
+  {
+    "code": "3487400006967",
+    "product_name": "Riz aux Champignons de Paris",
+    "brands": "Ben's Original",
+    "categories": "Frozen foods, Rice dishes, Rices",
+    "serving_size": "1 portion (220 g)",
+    "nutriments": {
+      "proteins_100g": 3.4,
+      "carbohydrates_100g": 30.0,
+      "fat_100g": 2.1,
+      "energy-kcal_100g": 157.0
+    }
+  },
+  {
+    "code": "3560070837984",
+    "product_name": "Basmati",
+    "brands": "Carrefour",
+    "categories": "White Basmati rices",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 8.3,
+      "carbohydrates_100g": 76.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 349.0
+    }
+  },
+  {
+    "code": "3560070393619",
+    "product_name": "Riz Basmati",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "White Basmati rices",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.6,
+      "energy-kcal_100g": 351.0
+    }
+  },
+  {
+    "code": "3760341070601",
+    "product_name": "Taureau aile doypack basmati nature 220g",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "White Basmati rices",
+    "serving_size": "220 g",
+    "nutriments": {
+      "proteins_100g": 2.9,
+      "carbohydrates_100g": 29.0,
+      "fat_100g": 1.7,
+      "energy-kcal_100g": 146.988527724665
+    }
+  },
+  {
+    "code": "5410673008053",
+    "product_name": "Riz long grain",
+    "brands": "Ben's",
+    "categories": "Long grain rices",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 3.3,
+      "carbohydrates_100g": 34.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 155.0
+    }
+  },
+  {
+    "code": "3250391950805",
+    "product_name": "Riz basmati bio 500g",
+    "brands": "Saint Eloi",
+    "categories": "White Basmati rices, fr:Autres produits",
+    "serving_size": "62.5g",
+    "nutriments": {
+      "proteins_100g": 8.4,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.6,
+      "energy-kcal_100g": 350.0
+    }
+  },
+  {
+    "code": "3245411573669",
+    "product_name": "Riz",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Frozen foods, Rices, Plain rice-based drinks",
+    "serving_size": "125 ml",
+    "nutriments": {
+      "proteins_100g": 0.5,
+      "carbohydrates_100g": 11.0,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 54.0
+    }
+  },
+  {
+    "code": "5011157888101",
+    "product_name": "PURE BASMATI RICE",
+    "brands": "Tilda",
+    "categories": "Rice dishes, Basmati rices",
+    "serving_size": "0.5 pack (125 g)",
+    "nutriments": {
+      "proteins_100g": 2.9,
+      "carbohydrates_100g": 28.2,
+      "fat_100g": 1.9,
+      "energy-kcal_100g": 143.2
+    }
+  },
+  {
+    "code": "3760341070397",
+    "product_name": "Taureau aile riz complet 500g",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "Brown Basmati rices",
+    "serving_size": "60",
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 74.3,
+      "fat_100g": 2.5,
+      "energy-kcal_100g": 357.0
+    }
+  },
+  {
+    "code": "3760341070465",
+    "product_name": "Riz basmati du Penjab",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "White Basmati rices",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 8.1,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.8,
+      "energy-kcal_100g": 353.0
+    }
+  },
+  {
+    "code": "6111250470469",
+    "product_name": "Riz long jaune",
+    "brands": "Efsane",
+    "categories": "Long grain rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 7.0,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 345.0
+    }
+  },
+  {
+    "code": "3487400007025",
+    "product_name": "Riz complet",
+    "brands": "Ben's",
+    "categories": "Aromatic rices, Indica rices, Long grain rices, Brown rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 3.7,
+      "carbohydrates_100g": 31.0,
+      "fat_100g": 2.5,
+      "energy-kcal_100g": 163.0
+    }
+  },
+  {
+    "code": "3760341070328",
+    "product_name": "Riz basmati",
+    "brands": "Lustucru",
+    "categories": "White Basmati rices",
+    "serving_size": "90 g",
+    "nutriments": {
+      "proteins_100g": 8.1,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.8,
+      "energy-kcal_100g": 358.747609942639
+    }
+  },
+  {
+    "code": "3564707084802",
+    "product_name": "Riz Basmati Bio",
+    "brands": "Bio Village, Marque Rep\u00e8re",
+    "categories": "Basmati rices, fr:Riz-basmati-bio",
+    "serving_size": "60 g",
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.6,
+      "energy-kcal_100g": 351.0
+    }
+  },
+  {
+    "code": "3560071254179",
+    "product_name": "Riz basmati complet",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Brown Basmati rices",
+    "serving_size": "100.0g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 73.0,
+      "fat_100g": 2.6,
+      "energy-kcal_100g": 366.0
+    }
+  },
+  {
+    "code": "3760341070670",
+    "product_name": "Taureau aile doypack basmasti epices du monde 220g",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "Basmati rices",
+    "serving_size": "220 g",
+    "nutriments": {
+      "proteins_100g": 2.6,
+      "carbohydrates_100g": 25.0,
+      "fat_100g": 2.3,
+      "energy-kcal_100g": 132.0
+    }
+  },
+  {
+    "code": "3038359007217",
+    "product_name": "Rice Basmati",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "Basmati rices, fr:F\u00e9culents",
+    "serving_size": "0 g",
+    "nutriments": {
+      "proteins_100g": 8.7,
+      "carbohydrates_100g": 77.0,
+      "fat_100g": 0.8,
+      "energy-kcal_100g": 351.0
+    }
+  },
+  {
+    "code": "3175681225060",
+    "product_name": "Trio de riz",
+    "brands": "C\u00e9r\u00e9al Bio",
+    "categories": "Rices, Prepared rices",
+    "serving_size": "220g",
+    "nutriments": {
+      "proteins_100g": 3.6,
+      "carbohydrates_100g": 35.0,
+      "fat_100g": 1.6,
+      "energy-kcal_100g": 174.0
+    }
+  },
+  {
+    "code": "5011157888132",
+    "product_name": "Wholegrain Basmati Rice",
+    "brands": "Tilda",
+    "categories": "Brown Basmati rices",
+    "serving_size": "125g",
+    "nutriments": {
+      "proteins_100g": 2.6,
+      "carbohydrates_100g": 24.0,
+      "fat_100g": 1.9,
+      "energy-kcal_100g": 128.0
+    }
+  },
+  {
+    "code": "4056489729426",
+    "product_name": "Riz complet",
+    "brands": "Golden Sun",
+    "categories": "Frozen foods, Brown rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 7.4,
+      "carbohydrates_100g": 75.0,
+      "fat_100g": 2.4,
+      "energy-kcal_100g": 355.0
+    }
+  },
+  {
+    "code": "8480000051844",
+    "product_name": "Arroz integral largo",
+    "brands": "Hacendado",
+    "categories": "Brown rices",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 7.6,
+      "carbohydrates_100g": 72.0,
+      "fat_100g": 2.8,
+      "energy-kcal_100g": 350.0
+    }
+  },
+  {
+    "code": "3038359007224",
+    "product_name": "Riz basmati du Penjab",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "White Basmati rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.0,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.8,
+      "energy-kcal_100g": 353.0
+    }
+  },
+  {
+    "code": "3256221212457",
+    "product_name": "Riz long Basmati 1kg",
+    "brands": "U",
+    "categories": "Basmati rices",
+    "serving_size": "70 g",
+    "nutriments": {
+      "proteins_100g": 8.7,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 358.0
+    }
+  },
+  {
+    "code": "3760341070052",
+    "product_name": "Long grain incollable",
+    "brands": "Lustucru",
+    "categories": "Long grain rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 79.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 356.0
+    }
+  },
+  {
+    "code": "3560071272555",
+    "product_name": "Riz bazmati bio",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "White Basmati rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.6,
+      "carbohydrates_100g": 76.0,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 352.0
+    }
+  },
+  {
+    "code": "3560070878611",
+    "product_name": "IGP Riz de Camargue Semi complet",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Long grain rices, Semi-milled Camargue rices",
+    "serving_size": "62,5g",
+    "nutriments": {
+      "proteins_100g": 8.0,
+      "carbohydrates_100g": 73.0,
+      "fat_100g": 2.0,
+      "energy-kcal_100g": 347.0
+    }
+  },
+  {
+    "code": "5410673008091",
+    "product_name": "Riz long grain",
+    "brands": "Ben's",
+    "categories": "Long grain rices",
+    "serving_size": "125 G",
+    "nutriments": {
+      "proteins_100g": 3.3,
+      "carbohydrates_100g": 34.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 157.0
+    }
+  },
+  {
+    "code": "3760341070694",
+    "product_name": "Taureau aile doypack basmati curry vert 220g",
+    "brands": "taureau ail\u00e9",
+    "categories": "Rice dishes, Aromatic rices",
+    "serving_size": "220 g",
+    "nutriments": {
+      "proteins_100g": 2.8,
+      "carbohydrates_100g": 28.0,
+      "fat_100g": 2.4,
+      "energy-kcal_100g": 147.0
+    }
+  },
+  {
+    "code": "3760341070830",
+    "product_name": "Riz pour risotto",
+    "brands": "Taureau Ail\u00e9",
+    "categories": "Rices for risotto",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 7.4,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 352.0
+    }
+  },
+  {
+    "code": "8480000050441",
+    "product_name": "Arroz Redondo",
+    "brands": "Hacendado",
+    "categories": "Short grain rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 8.2,
+      "carbohydrates_100g": 75.0,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 344.0
+    }
+  },
+  {
+    "code": "5011157992662",
+    "product_name": "Basmati & Wild Rice",
+    "brands": "Tilda",
+    "categories": "Brown rices, Basmati rices",
+    "serving_size": "1 serving (125 g)",
+    "nutriments": {
+      "proteins_100g": 3.12,
+      "carbohydrates_100g": 23.28,
+      "fat_100g": 2.64,
+      "energy-kcal_100g": 107.074569789675
+    }
+  },
+  {
+    "code": "4088600206721",
+    "product_name": "SPANISH STYLE GRAINS",
+    "brands": "WORLDWIDE FOODS",
+    "categories": "Rices",
+    "serving_size": "0.5 Pack (125g)",
+    "nutriments": {
+      "proteins_100g": 4.2,
+      "carbohydrates_100g": 26.6,
+      "fat_100g": 5.9,
+      "energy-kcal_100g": 185.6
+    }
+  },
+  {
+    "code": "3250390555865",
+    "product_name": "Riz de camargue",
+    "brands": "Itineraire de nos regions, Itineraire des saveurs",
+    "categories": "Long grain rices, Camargue rices",
+    "serving_size": "60 g",
+    "nutriments": {
+      "proteins_100g": 7.4,
+      "carbohydrates_100g": 76.6,
+      "fat_100g": 1.2,
+      "energy-kcal_100g": 350.0
+    }
+  },
+  {
+    "code": "3760341070045",
+    "product_name": "LU RIZ 10' 5x90G V3 C14",
+    "brands": "Lustucru",
+    "categories": "Long grain rices, Parboiled white rices",
+    "serving_size": "90 g",
+    "nutriments": {
+      "proteins_100g": 7.47,
+      "carbohydrates_100g": 78.6,
+      "fat_100g": 0.98,
+      "energy-kcal_100g": 356.0
+    }
+  },
+  {
+    "code": "5410673008114",
+    "product_name": "Riz Long Grain",
+    "brands": "Ben's",
+    "categories": "Long grain rices",
+    "serving_size": "100grs",
+    "nutriments": {
+      "proteins_100g": 3.3,
+      "carbohydrates_100g": 34.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 157.0
+    }
+  },
+  {
+    "code": "3083681163155",
+    "product_name": "Lunch bowl Riz & haricots 250g",
+    "brands": "Bonduelle",
+    "categories": "Prepared salads, Rice dishes, Rices, Microwave meals, fr:C\u00e9r\u00e9ales et l\u00e9gumes pr\u00e9cuites en sachet",
+    "serving_size": "250 g",
+    "nutriments": {
+      "proteins_100g": 4.2,
+      "carbohydrates_100g": 22.0,
+      "fat_100g": 3.4,
+      "energy-kcal_100g": 143.0
+    }
+  },
+  {
+    "code": "3256220367981",
+    "product_name": "Riz basmati 500g",
+    "brands": "U, U Bio",
+    "categories": "Meals, Basmati rices",
+    "serving_size": "60 g",
+    "nutriments": {
+      "proteins_100g": 7.5,
+      "carbohydrates_100g": 78.0,
+      "fat_100g": 0.6,
+      "energy-kcal_100g": 351.0
+    }
+  },
+  {
+    "code": "8001420003406",
+    "product_name": "Risotto Tradition",
+    "brands": "Riso Gallo S.p.A.",
+    "categories": "Arborio rices",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 6.9,
+      "carbohydrates_100g": 77.3,
+      "fat_100g": 1.0,
+      "energy-kcal_100g": 348.0
+    }
+  },
+  {
+    "code": "8410184013086",
+    "product_name": "Arroz redondo tradicional 125g",
+    "brands": "Brillante, Herba Ricemills",
+    "categories": "Rices, Microwave meals, Precooked rices",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 2.7,
+      "carbohydrates_100g": 31.0,
+      "fat_100g": 2.3,
+      "energy-kcal_100g": 156.0
+    }
+  },
+  {
+    "code": "6111099000247",
+    "product_name": "Hule D'olive",
+    "brands": "\u0632\u064a\u062a \u0627\u0644\u0632\u064a\u062a\u0648\u0646 \u0648\u0627\u062f \u0633\u0648\u0633",
+    "categories": "Virgin olive oils",
+    "serving_size": "900g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 90.0,
+      "energy-kcal_100g": 822.0
+    }
+  },
+  {
+    "code": "6111099000254",
+    "product_name": "Huile d'olive",
+    "brands": "oued souss",
+    "categories": "Extra-virgin olive oils, ar:huile-d-olive",
+    "serving_size": "100ml",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 92.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6111024004746",
+    "product_name": "Huile d'olive vierge de Maroc",
+    "brands": "ALHORRA",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "8002470023727",
+    "product_name": "Huile d'olive vierge extra Bio Classico",
+    "brands": "Carapelli",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 821.0
+    }
+  },
+  {
+    "code": "6111024002186",
+    "product_name": "Houilor",
+    "brands": "Huilor",
+    "categories": "Olive oils",
+    "serving_size": "450g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3265474000018",
+    "product_name": "Huile Isio 4",
+    "brands": "Lesieur",
+    "categories": "Flavoured oils, Mixed vegetable oils, combined-oil-blended-vegetable-oils",
+    "serving_size": "10g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6111024001202",
+    "product_name": "Huile de tournesol",
+    "brands": "Lesieur Cristal",
+    "categories": "Sunflower oils",
+    "serving_size": "450g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3560070910366",
+    "product_name": "Huile d\\'olive vierge extra",
+    "brands": "Carrefour BIO",
+    "categories": "Extra-virgin olive oils, Olive-oil-blends",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 823.0
+    }
+  },
+  {
+    "code": "6111245470023",
+    "product_name": "Afia",
+    "brands": "AFIA",
+    "categories": "Soybean oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3178050000749",
+    "product_name": "Huile d'olive",
+    "brands": "Puget",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "10 g, Une cuill\u00e8re \u00e0 soupe",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6111024004753",
+    "product_name": "Huille",
+    "brands": "horra",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6111099000582",
+    "product_name": "Lio huile de table",
+    "brands": "lio",
+    "categories": "Olive oils, ar:6.50dh 1/2litr",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6191509900671",
+    "product_name": "EXTRA VIRGIN OLIVE OIL",
+    "brands": "TERRA DELYSSA",
+    "categories": "Extra-virgin olive oils, Olive oils from Tunisia",
+    "serving_size": "1 Tbsp (15 ml)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 821.0
+    }
+  },
+  {
+    "code": "6191509900855",
+    "product_name": "Organic Extra Virgin Olive Oil",
+    "brands": "Terra Delyssa",
+    "categories": "Extra-virgin olive oils, Olive oils from Tunisia",
+    "serving_size": "1 portion (15 ml)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 86.6666666666667,
+      "energy-kcal_100g": 800.0
+    }
+  },
+  {
+    "code": "4056489141877",
+    "product_name": "Huile d'olive vierge extra",
+    "brands": "Primadonna",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "10 g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.1,
+      "energy-kcal_100g": 820.0
+    }
+  },
+  {
+    "code": "6111024001530",
+    "product_name": "Huile Lesieur 3 Graines",
+    "brands": "Lesieur",
+    "categories": "Vegetable oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "8005510001525",
+    "product_name": "Huile d'olive vierge extra GranFruttato",
+    "brands": "Monini",
+    "categories": "Olive oils from Italy, Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 92.0,
+      "energy-kcal_100g": 828.0
+    }
+  },
+  {
+    "code": "3265474573000",
+    "product_name": "Fleur de Colza",
+    "brands": "Lesieur",
+    "categories": "Rapeseed oils",
+    "serving_size": "10g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "8964000577066",
+    "product_name": "Hemani Coconut Oil Pure & Natural (400ML)",
+    "brands": "Hemani",
+    "categories": "Coconut oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.7,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 126.0
+    }
+  },
+  {
+    "code": "8410179009391",
+    "product_name": "Huile d'olive vierge extra",
+    "brands": "Tramier",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "4056489608264",
+    "product_name": "Huile d'olive bio",
+    "brands": "PRIMADONNA",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 92.0,
+      "energy-kcal_100g": 828.0
+    }
+  },
+  {
+    "code": "8002470030923",
+    "product_name": "Huile d'olive vierge extra Classico",
+    "brands": "Carapelli",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 821.0
+    }
+  },
+  {
+    "code": "4335619019287",
+    "product_name": "Huile d'olive vierge extra",
+    "brands": "Primadonna",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.6,
+      "energy-kcal_100g": 824.0
+    }
+  },
+  {
+    "code": "3564707000031",
+    "product_name": "Huile d'Olive Vierge Extra",
+    "brands": "Bio Village, Marque Rep\u00e8re",
+    "categories": "Extra-virgin olive oils, Olive oils from Tunisia",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 819.0
+    }
+  },
+  {
+    "code": "6111245470016",
+    "product_name": "Afia",
+    "brands": "Savola Morocco",
+    "categories": "Vegetable oils",
+    "serving_size": "1l",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3250391594245",
+    "product_name": "Huile d'olive Bio BO 75cl",
+    "brands": "Bouton d'or",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "10 ml",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "8410179012230",
+    "product_name": "Huile d\\'olive vierge extra bio",
+    "brands": "Tramier",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "4335619018532",
+    "product_name": "Huile d'olive vierge extra",
+    "brands": "PRIMADONNA",
+    "categories": "Frozen foods, Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.6,
+      "energy-kcal_100g": 824.0
+    }
+  },
+  {
+    "code": "3270190008262",
+    "product_name": "Huile d\\'olive",
+    "brands": "Carrefour",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 823.0
+    }
+  },
+  {
+    "code": "3265479432005",
+    "product_name": "Huile d'olive vierge extra - Bio",
+    "brands": "Puget",
+    "categories": "Extra-virgin olive oils, fr:Huile-d-olive-vierge-extra-bio",
+    "serving_size": "10 g (1 cuill\u00e8re \u00e0 soupe)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6191509909933",
+    "product_name": "Huile d'olive vierge extra",
+    "brands": "Terra Delyssa",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.2,
+      "energy-kcal_100g": 821.0
+    }
+  },
+  {
+    "code": "3256220280136",
+    "product_name": "huile d,olive",
+    "brands": "U, U Bio, u bio",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3178050000725",
+    "product_name": "Huile d'Olive Vierge Extra",
+    "brands": "Puget",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "10 g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "6191509905058",
+    "product_name": "Huile d'olive vierge extra (Biologique)",
+    "brands": "Terra Delyssa",
+    "categories": "Extra-virgin olive oils, Olive oils from Tunisia",
+    "serving_size": "1 serving (10 ml)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 90.0,
+      "energy-kcal_100g": 800.0
+    }
+  },
+  {
+    "code": "3256221712155",
+    "product_name": "Huile d'olive vierge extra Bouteille 1L",
+    "brands": "U",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "8005510007961",
+    "product_name": "Extra virgin olive oil",
+    "brands": "Monini",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "750 ml",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 92.0,
+      "energy-kcal_100g": 828.0
+    }
+  },
+  {
+    "code": "8002470023147",
+    "product_name": "Huile d'olive vierge extra Vivace",
+    "brands": "Carapelli",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 823.0
+    }
+  },
+  {
+    "code": "4056489973010",
+    "product_name": "EXTRA VIRGIN OLIVE OIL",
+    "brands": "PRIMADONNA",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "1 portion (15 g)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 92.0,
+      "energy-kcal_100g": 830.0
+    }
+  },
+  {
+    "code": "20633257",
+    "product_name": "Crema da pistacchio",
+    "brands": "Italiamo",
+    "categories": "Pistachio oils, Pistachio spreads",
+    "serving_size": "34 g",
+    "nutriments": {
+      "proteins_100g": 6.9,
+      "carbohydrates_100g": 47.0,
+      "fat_100g": 43.0,
+      "energy-kcal_100g": 603.0
+    }
+  },
+  {
+    "code": "5425600102483",
+    "product_name": "Coconut oil",
+    "brands": "Bumble bee foods",
+    "categories": "Refined coco oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3560070854998",
+    "product_name": "Huile d'olive",
+    "brands": "Carrefour",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 822.0
+    }
+  },
+  {
+    "code": "3265472382000",
+    "product_name": "Huile d'Olive Vierge Extra",
+    "brands": "Puget",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3265470063260",
+    "product_name": "Huile d'Olive Vierge Extra",
+    "brands": "Puget",
+    "categories": "Extra-virgin olive oils",
+    "serving_size": "10 g (1 cuill\u00e8re \u00e0 soupe)",
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "8002470023154",
+    "product_name": "Huile d'olive vierge extra Bio Delicato",
+    "brands": "Carapelli",
+    "categories": "Extra-virgin olive oils, Olive oil blends",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 823.0
+    }
+  },
+  {
+    "code": "8436001258195",
+    "product_name": "Aceite",
+    "brands": "Abril",
+    "categories": "Virgin olive oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 91.0,
+      "energy-kcal_100g": 819.0
+    }
+  },
+  {
+    "code": "8480000041937",
+    "product_name": "Aceite de coco virgen",
+    "brands": "Hacendado",
+    "categories": "Coconut oils",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 0.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 100.0,
+      "energy-kcal_100g": 900.0
+    }
+  },
+  {
+    "code": "3019081238643",
+    "product_name": "Sardines Huile d'Olive Vierge Extra",
+    "brands": "PARMENTIER",
+    "categories": "Sardines in olive oil",
+    "serving_size": "1 serving (41 g)",
+    "nutriments": {
+      "proteins_100g": 23.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 227.0
+    }
+  },
+  {
+    "code": "3263670162219",
+    "product_name": "Plain Sardines",
+    "brands": "Conn\u00e9table",
+    "categories": "Sardines in oil, Sardines without oil",
+    "serving_size": "95g",
+    "nutriments": {
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 7.8,
+      "energy-kcal_100g": 158.0
+    }
+  },
+  {
+    "code": "3165950211726",
+    "product_name": "Filet de maquereaux au naturel",
+    "brands": "Saupiquet",
+    "categories": "Plain mackerel fillets, Tinned Mackerels",
+    "serving_size": "95 g",
+    "nutriments": {
+      "proteins_100g": 18.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 206.0
+    }
+  },
+  {
+    "code": "3019081241216",
+    "product_name": "Filets de maquereaux vin blanc & aromates",
+    "brands": "Petit Navire",
+    "categories": "Mackerel fillets in white wine and herbs, Tinned Mackerels",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 155.0
+    }
+  },
+  {
+    "code": "3165958350014",
+    "product_name": "Filets de Maquereaux au Vin Blanc",
+    "brands": "SAUPIQUET",
+    "categories": "Mackerel fillets in white wine and herbs, Tinned Mackerels",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 0.9,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 160.0
+    }
+  },
+  {
+    "code": "3019089043584",
+    "product_name": "Filets de maquereaux nature",
+    "brands": "Petit Navire",
+    "categories": "Plain mackerel fillets, Tinned Mackerels",
+    "serving_size": "95 g \u00e9goutt\u00e9",
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 206.0
+    }
+  },
+  {
+    "code": "3019081241230",
+    "product_name": "Filets de maquereaux",
+    "brands": "Petit Navire",
+    "categories": "Mackerel fillets in white wine and herbs, Tinned Mackerels",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 11.0,
+      "energy-kcal_100g": 154.0
+    }
+  },
+  {
+    "code": "3263670128215",
+    "product_name": "Sardines marinade citron basilic sans huile",
+    "brands": "Conn\u00e9table",
+    "categories": "Sardines in oil, Sardines without oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 1.2,
+      "fat_100g": 7.2,
+      "energy-kcal_100g": 158.0
+    }
+  },
+  {
+    "code": "3019081238698",
+    "product_name": "Conserverie Parmentier sardines",
+    "brands": "Conserverie Parmentier",
+    "categories": "Sardines in sunflower oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 23.5,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 229.0
+    }
+  },
+  {
+    "code": "3165950049015",
+    "product_name": "Filets de Sardines Citron Basilic",
+    "brands": "Saupiquet",
+    "categories": "Sardine fillets, Sardines without oil, fr:Filets de sardines citron basilic",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 8.4,
+      "energy-kcal_100g": 147.0
+    }
+  },
+  {
+    "code": "3263670126419",
+    "product_name": "Sardines huile olive",
+    "brands": "Conn\u00e9table",
+    "categories": "Sardines in olive oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 24.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 208.163265306122
+    }
+  },
+  {
+    "code": "3165957822017",
+    "product_name": "Filet de sardine",
+    "brands": "Saupiquet",
+    "categories": "Sardine fillets in olive oil",
+    "serving_size": "70g",
+    "nutriments": {
+      "proteins_100g": 21.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 307.0
+    }
+  },
+  {
+    "code": "3263670113815",
+    "product_name": "Sardines",
+    "brands": "Conn\u00e9table",
+    "categories": "Sardines in olive oil",
+    "serving_size": "87 g \u00e9goutt\u00e9",
+    "nutriments": {
+      "proteins_100g": 24.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 234.48275862069
+    }
+  },
+  {
+    "code": "3019081238728",
+    "product_name": "Sardines huile d olive vierge",
+    "brands": "Parmentier",
+    "categories": "Sardines in olive oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 23.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 227.0
+    }
+  },
+  {
+    "code": "20290221",
+    "product_name": "Sardines huil.olive extra v.St Gil.",
+    "brands": "Saveurs de nos R\u00e9gions",
+    "categories": "Sardines in olive oil, Sardines in sunflower oil",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 23.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 200.0
+    }
+  },
+  {
+    "code": "20703622",
+    "product_name": "Sardines | In Extra Virgin Olive Oil",
+    "brands": "Nixe",
+    "categories": "Sardines in olive oil",
+    "serving_size": "1 serving (90 g)",
+    "nutriments": {
+      "proteins_100g": 20.5555555555556,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 17.7777777777778,
+      "energy-kcal_100g": 244.444444444444
+    }
+  },
+  {
+    "code": "3564700747322",
+    "product_name": "Filets maquereau naturel",
+    "brands": "Marque Rep\u00e8re, P\u00eache Oc\u00e9an",
+    "categories": "Plain mackerel fillets, Tinned Mackerels",
+    "serving_size": "95 g",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 238.0
+    }
+  },
+  {
+    "code": "3019081238650",
+    "product_name": "Sardines huile d'olives et piment",
+    "brands": "Parmentier",
+    "categories": "Sardines in olive oil, Sardines in oil and chili",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 23.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 227.0
+    }
+  },
+  {
+    "code": "4056489943556",
+    "product_name": "Filets de maquerau grilles",
+    "brands": "Nixe",
+    "categories": "Canned fishes, Mackerel fillets, fr:C",
+    "serving_size": "81 g",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 172.0
+    }
+  },
+  {
+    "code": "3188720001525",
+    "product_name": "Sardines Label Rouge huile d'olive",
+    "brands": "le Tr\u00e9sor des Dieux",
+    "categories": "Sardines in olive oil, fr:Sardines \u00e0 l'ancienne, fr:Produits labellis\u00e9s",
+    "serving_size": "86,3 g",
+    "nutriments": {
+      "proteins_100g": 23.3,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 15.5,
+      "energy-kcal_100g": 236.0
+    }
+  },
+  {
+    "code": "20043391",
+    "product_name": "Filets de maquereaux moutarde",
+    "brands": "Lidl, Nixe",
+    "categories": "Mackerel fillets in mustard sauce, Tinned Mackerels",
+    "serving_size": "169 g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 0.9,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 183.0
+    }
+  },
+  {
+    "code": "3019081241599",
+    "product_name": "Filets de maquereaux Huile d'Olive Vierge Extra",
+    "brands": "Petit Navire",
+    "categories": "Mackerel fillets in olive oil, Tinned Mackerels",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 20.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 17.0,
+      "energy-kcal_100g": 233.0
+    }
+  },
+  {
+    "code": "6111260550670",
+    "product_name": "Filet De Sardines",
+    "brands": "Marine",
+    "categories": "Canned sardines",
+    "serving_size": "90",
+    "nutriments": {
+      "proteins_100g": 19.3,
+      "carbohydrates_100g": 0.7,
+      "fat_100g": 4.6,
+      "energy-kcal_100g": 121.0
+    }
+  },
+  {
+    "code": "3165957222015",
+    "product_name": "Filets de Maquereaux Sauce Tomate et Basilic",
+    "brands": "Saupiquet",
+    "categories": "Mackerel fillets with tomato and basil, Tinned Mackerels",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 2.8,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 173.0
+    }
+  },
+  {
+    "code": "3263670138016",
+    "product_name": "Sardines au naturel",
+    "brands": "iPhare d'Eckm\u00fchl",
+    "categories": "Sardine fillets, Sardines without oil, fr:Filets-de-sardines-natures, fr:Sardines-natures",
+    "serving_size": "6 fishes (100 g)",
+    "nutriments": {
+      "proteins_100g": 22.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 8.4,
+      "energy-kcal_100g": 172.631578947368
+    }
+  },
+  {
+    "code": "3154230801795",
+    "product_name": "KNACKI 100% pur porc sans nitrite",
+    "brands": "Herta, Knacki",
+    "categories": "Meats, Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses.)",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.5,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 265.0
+    }
+  },
+  {
+    "code": "5060317350033",
+    "product_name": "HECK 97% 6 SAUSAGES",
+    "brands": "HECK",
+    "categories": "Meats, Pork sausages",
+    "serving_size": "2 Sausages (111 g)",
+    "nutriments": {
+      "proteins_100g": 21.6216216216216,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 18.018018018018,
+      "energy-kcal_100g": 245.945945945946
+    }
+  },
+  {
+    "code": "5060055251548",
+    "product_name": "6 Pork Sausages",
+    "brands": "Finnebrogue Naked",
+    "categories": "Meats, Pork sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 15.6,
+      "carbohydrates_100g": 0.2,
+      "fat_100g": 18.0,
+      "energy-kcal_100g": 227.0
+    }
+  },
+  {
+    "code": "3154230801313",
+    "product_name": "HERTA KNACKI Saucisses 100% pur porc x6 - 210g",
+    "brands": "Herta, Knacki",
+    "categories": "Meats, Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses.)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 1.2,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 259.8
+    }
+  },
+  {
+    "code": "3154230801368",
+    "product_name": "HERTA KNACKI Saucisses 100% pur porc x10 - 350g",
+    "brands": "Herta, Knacki",
+    "categories": "Frozen foods, Meats, Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses.)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 1.2,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 259.8
+    }
+  },
+  {
+    "code": "7613035289291",
+    "product_name": "HERTA KNACKI Saucisses 100% Poulet x10 - 350g",
+    "brands": "Nestl\u00e9, Herta, Knacki",
+    "categories": "Chicken preparations, Chickens, Chicken sausages, Industrial knacks",
+    "serving_size": "70 g (2 knacki.)",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 2.1,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 207.4
+    }
+  },
+  {
+    "code": "3154230801955",
+    "product_name": "HERTA KNACKI Saucisses 100% pur porc sans nitrite x10 350g",
+    "brands": "Herta, Knacki",
+    "categories": "Meats, Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses.)",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.5,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 265.0
+    }
+  },
+  {
+    "code": "8480000551085",
+    "product_name": "Fuet Espetec",
+    "brands": "Hacendado",
+    "categories": "Meats, French sausages, Sausages from Spain, Dried meats, fr:fouets-catalans",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 27.5,
+      "carbohydrates_100g": 1.4,
+      "fat_100g": 34.0,
+      "energy-kcal_100g": 421.0
+    }
+  },
+  {
+    "code": "3154230815945",
+    "product_name": "Original Knacki 100% Pur Porc -25% de sel",
+    "brands": "Herta, Knacki",
+    "categories": "Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses)",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.3,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 264.2
+    }
+  },
+  {
+    "code": "5060317350040",
+    "product_name": "CHICKEN ITALIA 10 CHIPOLATAS",
+    "brands": "HECK",
+    "categories": "Chicken preparations, Chicken sausages, Chipolatas",
+    "serving_size": "2 chipolatas (58 g)",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 3.4,
+      "fat_100g": 2.7,
+      "energy-kcal_100g": 136.0
+    }
+  },
+  {
+    "code": "7613035287167",
+    "product_name": "HERTA KNACKI Saucisses 100% Poulet x6 - 210g",
+    "brands": "Herta, Knacki",
+    "categories": "Chicken preparations, Chickens, Chicken sausages, Knakworst, Knakworsten, Vlees, Vleesconserven",
+    "serving_size": "70 g (2 knacki.)",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 2.1,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 207.4
+    }
+  },
+  {
+    "code": "20437022",
+    "product_name": "Salami",
+    "brands": "Dulano",
+    "categories": "Meats, Sausages, Salami",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 21.5,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 32.0,
+      "energy-kcal_100g": 377.0
+    }
+  },
+  {
+    "code": "8410843077657",
+    "product_name": "Fuetec Original",
+    "brands": "Elpozo",
+    "categories": "Meats, Sausages, Dry sausages, fr:Saucisses s\u00e8ches",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 27.5,
+      "carbohydrates_100g": 4.0,
+      "fat_100g": 35.5,
+      "energy-kcal_100g": 445.5
+    }
+  },
+  {
+    "code": "0123456789012",
+    "product_name": "Peanut Butter Crunch",
+    "brands": "Fleischer, Selbst gemacht, The Wholesome Bar, Uberti",
+    "categories": "Meats, Breads, Sausages, Dried fruits",
+    "serving_size": "66 g (66 g)",
+    "nutriments": {
+      "proteins_100g": 10.588235294118,
+      "carbohydrates_100g": 2.9411764705882,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 52.941176470588
+    }
+  },
+  {
+    "code": "5060317351474",
+    "product_name": "Simply Chicken 10 Chipolatas",
+    "brands": "HECK",
+    "categories": "Chipolatas",
+    "serving_size": "2 chipolatas (57 g)",
+    "nutriments": {
+      "proteins_100g": 19.2982456140351,
+      "carbohydrates_100g": 5.6140350877193,
+      "fat_100g": 2.98245614035088,
+      "energy-kcal_100g": 130.0
+    }
+  },
+  {
+    "code": "8480000531414",
+    "product_name": "Salchichas Frankfurt",
+    "brands": "Hacendado",
+    "categories": "Meats, German sausages, Frankfurter sausages",
+    "serving_size": "176 g",
+    "nutriments": {
+      "proteins_100g": 11.5,
+      "carbohydrates_100g": 5.2,
+      "fat_100g": 14.9,
+      "energy-kcal_100g": 201.1
+    }
+  },
+  {
+    "code": "3154230801269",
+    "product_name": "KNACKI 100% pur porc",
+    "brands": "Herta, Knacki",
+    "categories": "Meats, Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses.)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 1.2,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 259.8
+    }
+  },
+  {
+    "code": "3235080008654",
+    "product_name": "Francfort",
+    "brands": "Stoeffler",
+    "categories": "Meats, German sausages, Frankfurter sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 25.0,
+      "energy-kcal_100g": 276.0
+    }
+  },
+  {
+    "code": "3154230801825",
+    "product_name": "HERTA KNACKI Original saucisse Porc sans nitrite x4 - 140g",
+    "brands": "Herta, Knacki",
+    "categories": "Meats, Pork sausages, Industrial knacks",
+    "serving_size": "70 g (2 saucisses.)",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.5,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 265.0
+    }
+  },
+  {
+    "code": "7613035286733",
+    "product_name": "HERTA KNACKI Saucisses 100% Poulet x4 - 140g",
+    "brands": "Herta, Knacki",
+    "categories": "Chicken preparations, Chickens, Chicken sausages, Industrial knacks",
+    "serving_size": "70 g (2 knacki.)",
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 2.1,
+      "fat_100g": 15.0,
+      "energy-kcal_100g": 207.4
+    }
+  },
+  {
+    "code": "5013683305527",
+    "product_name": "Lincolnshire sausages",
+    "brands": "Cauldron",
+    "categories": "Plant-based foods, Meats, Sausages, Vegetarian sausages",
+    "serving_size": "2 sausages (92 g)",
+    "nutriments": {
+      "proteins_100g": 19.5652173913043,
+      "carbohydrates_100g": 10.7608695652174,
+      "fat_100g": 6.73913043478261,
+      "energy-kcal_100g": 176.086956521739
+    }
+  },
+  {
+    "code": "5010498509218",
+    "product_name": "Outdoor Bred Proper Porkers 6 British Sausages with rubbed sage",
+    "brands": "The Jolly Hog",
+    "categories": "Sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 4.3,
+      "fat_100g": 22.3,
+      "energy-kcal_100g": 242.572985930766
+    }
+  },
+  {
+    "code": "3250391160464",
+    "product_name": "SAUCISSE DE MONTBELIARD CUITE x2 250g IDS",
+    "brands": "Intermarch\u00e9, Itin\u00e9raire de nos regions",
+    "categories": "Meats, Montb\u00e9liard sausages, fr:Autres produits, fr:Autres saucisses",
+    "serving_size": "125 g",
+    "nutriments": {
+      "proteins_100g": 17.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 29.0,
+      "energy-kcal_100g": 329.0
+    }
+  },
+  {
+    "code": "3256228956620",
+    "product_name": "Saucisses de Francfort - x4, 200g",
+    "brands": "U, U Bio",
+    "categories": "Frozen foods, Meats, German sausages, Frankfurter sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 1.5,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 267.0
+    }
+  },
+  {
+    "code": "8410762005014",
+    "product_name": "FUET EXTRA",
+    "brands": "ESPETEC",
+    "categories": "French sausages, Sausages from Spain, fr:fouets-catalans",
+    "serving_size": "1 porci\u00f3n (100 g)",
+    "nutriments": {
+      "proteins_100g": 27.5,
+      "carbohydrates_100g": 1.4,
+      "fat_100g": 34.0,
+      "energy-kcal_100g": 421.0
+    }
+  },
+  {
+    "code": "3154230816324",
+    "product_name": "HERTA KNACKI Gourmande Saucisses Porc x4 - 280g",
+    "brands": "Herta, Knacki",
+    "categories": "Pork sausages, Industrial knacks",
+    "serving_size": "70 g (1 saucisse.)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 1.0,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 259.0
+    }
+  },
+  {
+    "code": "3560070846788",
+    "product_name": "Saucisses de Toulouse Aux lentilles vertes du Berry IGP",
+    "brands": "Carrefour",
+    "categories": "Meats, Pork meals, Microwave meals, Toulouse sausages, fr:Saucisses de Toulouse aux lentilles",
+    "serving_size": "300 g",
+    "nutriments": {
+      "proteins_100g": 9.5,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 10.0,
+      "energy-kcal_100g": 172.0
+    }
+  },
+  {
+    "code": "8480000530592",
+    "product_name": "Salchichas cocidas de pollo y pavo sabor ahumado",
+    "brands": "Hacendado",
+    "categories": "Meats, Poultry sausages",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 13.5,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 202.0
+    }
+  },
+  {
+    "code": "8480000530561",
+    "product_name": "Salchichas de pollo y pavo",
+    "brands": "Hacendado",
+    "categories": "Meats, German sausages, Poultry sausages, Frankfurter sausages",
+    "serving_size": "200 g",
+    "nutriments": {
+      "proteins_100g": 13.5,
+      "carbohydrates_100g": 0.8,
+      "fat_100g": 16.0,
+      "energy-kcal_100g": 202.5
+    }
+  },
+  {
+    "code": "4056489416791",
+    "product_name": "Frankfurters",
+    "brands": "Dulano",
+    "categories": "Meats, German sausages, Frankfurter sausages",
+    "serving_size": "1 frankfurter (35 g)",
+    "nutriments": {
+      "proteins_100g": 11.1428571428571,
+      "carbohydrates_100g": 2.0,
+      "fat_100g": 25.1428571428571,
+      "energy-kcal_100g": 280.0
+    }
+  },
+  {
+    "code": "3250392105655",
+    "product_name": "VERITABLE KNACK D'ALSACE x4 240g IDR",
+    "brands": "Itineraire des saveurs",
+    "categories": "Meats, Strasbourg sausages, fr:Knacks d'Alsace, fr:Saucisses a pate fine de porc",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 14.0,
+      "carbohydrates_100g": 1.0,
+      "fat_100g": 24.0,
+      "energy-kcal_100g": 287.0
+    }
+  },
+  {
+    "code": "5060317350408",
+    "product_name": "Chipolatas",
+    "brands": "Heck",
+    "categories": "Meats, Chipolatas",
+    "serving_size": "2 sausages (56 g)",
+    "nutriments": {
+      "proteins_100g": 20.99,
+      "carbohydrates_100g": 0.74,
+      "fat_100g": 9.88,
+      "energy-kcal_100g": 185.0
+    }
+  },
+  {
+    "code": "20154974",
+    "product_name": "korv",
+    "brands": "Alpenfest style, Dulano",
+    "categories": "Meats, German sausages, Smoked sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 19.0,
+      "energy-kcal_100g": 221.0
+    }
+  },
+  {
+    "code": "3245415407311",
+    "product_name": "Saucisse de Toulouse",
+    "brands": "Reflets de France, Carrefour",
+    "categories": "Fresh foods, Meats, Toulouse sausages, fr:Charcuteries \u00e0 cuire",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 16.0,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 12.0,
+      "energy-kcal_100g": 174.0
+    }
+  },
+  {
+    "code": "3154230807322",
+    "product_name": "HERTA Cervelas Saucisson Pur Porc sans nitrite 400g",
+    "brands": "Herta",
+    "categories": "Meats, Pork sausages, Cervelat",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 11.0,
+      "carbohydrates_100g": 1.1,
+      "fat_100g": 23.0,
+      "energy-kcal_100g": 255.4
+    }
+  },
+  {
+    "code": "3235080008647",
+    "product_name": "La Strasbourg",
+    "brands": "Stoeffler",
+    "categories": "Meats, Strasbourg sausages",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 0.5,
+      "fat_100g": 24.0,
+      "energy-kcal_100g": 269.0
+    }
+  },
+  {
+    "code": "0853016002076",
+    "product_name": "Beef Stick Mini",
+    "brands": "Archer",
+    "categories": "Beef, Sausages, Beef jerkies",
+    "serving_size": "1 portion (14 g)",
+    "nutriments": {
+      "proteins_100g": 28.5714285714286,
+      "carbohydrates_100g": 0.0,
+      "fat_100g": 21.4285714285714,
+      "energy-kcal_100g": 285.714285714286
+    }
+  },
+  {
+    "code": "20815394",
+    "product_name": "Mixed fruit and nut",
+    "brands": "Alesto",
+    "categories": "Mix of grains and raisins, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "1 portion (30 g)",
+    "nutriments": {
+      "proteins_100g": 11.2,
+      "carbohydrates_100g": 40.9,
+      "fat_100g": 30.4,
+      "energy-kcal_100g": 497.0
+    }
+  },
+  {
+    "code": "20150907",
+    "product_name": "Cranberries",
+    "brands": "Alesto Selection",
+    "categories": "Berries, Dried cranberries, \u041f\u043b\u043e\u0434\u043e\u0432\u0435, \u0420\u0430\u0441\u0442\u0438\u0442\u0435\u043b\u043d\u0438 \u0445\u0440\u0430\u043d\u0438, \u0420\u0430\u0441\u0442\u0438\u0442\u0435\u043b\u043d\u0438 \u0445\u0440\u0430\u043d\u0438 \u0438 \u043d\u0430\u043f\u0438\u0442\u043a\u0438, \u0421\u0443\u0448\u0435\u043d\u0438 \u043f\u043b\u043e\u0434\u043e\u0432\u0435, \u0421\u0443\u0448\u0435\u043d\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438, \u0421\u0443\u0448\u0435\u043d\u0438 \u0440\u0430\u0441\u0442\u0438\u0442\u0435\u043b\u043d\u0438 \u0445\u0440\u0430\u043d\u0438, \u0421\u0443\u0448\u0435\u043d\u0438 \u0447\u0435\u0440\u0432\u0435\u043d\u0438 \u0431\u043e\u0440\u043e\u0432\u0438\u043d\u043a\u0438, \u0427\u0435\u0440\u0432\u0435\u043d\u0438 \u0431\u043e\u0440\u043e\u0432\u0438\u043d\u043a\u0438",
+    "serving_size": "1 serving (30 g)",
+    "nutriments": {
+      "proteins_100g": 0.5,
+      "carbohydrates_100g": 76.2,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 330.0
+    }
+  },
+  {
+    "code": "20534455",
+    "product_name": "Dried Soft Apricots",
+    "brands": "Alesto",
+    "categories": "Dried fruits, albaricoques-deshidratados, alimentos-de-origen-vegetal, alimentos-de-origen-vegetal-deshidratados, alimentos-y-bebidas-de-origen-vegetal, fruchte, frutas-deshidratadas, frutas-y-sus-productos, frutas-y-verduras-y-sus-productos, productos-deshidratados",
+    "serving_size": "1 serving (30 g)",
+    "nutriments": {
+      "proteins_100g": 2.03,
+      "carbohydrates_100g": 43.3,
+      "fat_100g": 0.29,
+      "energy-kcal_100g": 193.333333333333
+    }
+  },
+  {
+    "code": "20815400",
+    "product_name": "Noix de cajou & cranberries",
+    "brands": "Alesto",
+    "categories": "Mix of grains and raisins, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 10.5,
+      "carbohydrates_100g": 50.6,
+      "fat_100g": 23.6,
+      "energy-kcal_100g": 468.0
+    }
+  },
+  {
+    "code": "3270720001596",
+    "product_name": "Formule boost",
+    "brands": "Daco Bello",
+    "categories": "Appetizers, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 21.0,
+      "carbohydrates_100g": 32.0,
+      "fat_100g": 27.0,
+      "energy-kcal_100g": 465.0
+    }
+  },
+  {
+    "code": "20816445",
+    "product_name": "Mixed Nuts",
+    "brands": "Alesto, LIDL Alesto",
+    "categories": "Almonds, Hazelnuts, Shelled nuts, Cashew nuts, Dried fruits, Walnuts, fr:Melange-de-noix",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 20.1,
+      "carbohydrates_100g": 6.6,
+      "fat_100g": 58.3,
+      "energy-kcal_100g": 648.0
+    }
+  },
+  {
+    "code": "4008258154229",
+    "product_name": "Studentenfutter Luxury Nut and Raisin Mix",
+    "brands": "Seeberger",
+    "categories": "Mix of grains and raisins, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "50g",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 36.0,
+      "fat_100g": 33.0,
+      "energy-kcal_100g": 507.0
+    }
+  },
+  {
+    "code": "4008258274019",
+    "product_name": "Bananenchips",
+    "brands": "Seeberger",
+    "categories": "Chips and fries, Dried bananas",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 1.9,
+      "carbohydrates_100g": 59.0,
+      "fat_100g": 31.0,
+      "energy-kcal_100g": 528.0
+    }
+  },
+  {
+    "code": "4008258276006",
+    "product_name": "Mango",
+    "brands": "Seeberger",
+    "categories": "Dried mangoes, D\u00f6rrobst, Frucht- und gem\u00fcsebasierte Lebensmittel, Fruchtbasierte Lebensmittel, Getrocknete Mangos, Getrocknete Produkte, Getrocknete Produkte auf pflanzlicher Basis, Pflanzliche Lebensmittel, Pflanzliche Lebensmittel und Getr\u00e4nke",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.8,
+      "carbohydrates_100g": 71.0,
+      "fat_100g": 0.9,
+      "energy-kcal_100g": 326.0
+    }
+  },
+  {
+    "code": "3502490001545",
+    "product_name": "Abricots secs moelleux",
+    "brands": "Ma\u00eetre Prunille",
+    "categories": "Dried apricots, fr:Aliments-a-base-de-plantes-seches",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 2.0,
+      "carbohydrates_100g": 42.0,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 193.0
+    }
+  },
+  {
+    "code": "3270720090095",
+    "product_name": "Daco Bello Formule detente",
+    "brands": "Daco Bello",
+    "categories": "Nuts, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 12.0,
+      "carbohydrates_100g": 47.0,
+      "fat_100g": 25.0,
+      "energy-kcal_100g": 468.0
+    }
+  },
+  {
+    "code": "3270720090057",
+    "product_name": "Formule Zen",
+    "brands": "Daco Bello",
+    "categories": "Dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 9.8,
+      "carbohydrates_100g": 49.0,
+      "fat_100g": 20.0,
+      "energy-kcal_100g": 424.0
+    }
+  },
+  {
+    "code": "20005726",
+    "product_name": "Nut & Fruit Mix Classic",
+    "brands": "Alesto",
+    "categories": "Mix of grains and raisins, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "1 serving (30 g)",
+    "nutriments": {
+      "proteins_100g": 13.4,
+      "carbohydrates_100g": 33.8,
+      "fat_100g": 36.9,
+      "energy-kcal_100g": 534.0
+    }
+  },
+  {
+    "code": "8718403887518",
+    "product_name": "Banana chips",
+    "brands": "suny bites",
+    "categories": "Dried bananas, fr:Acide gras satur\u00e9 29g, fr:Energie 549kcal, fr:Glucide 54.5g, fr:Mati\u00e8res grasses 33.6g, fr:Proteine 2.3g",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.0,
+      "carbohydrates_100g": 56.0,
+      "fat_100g": 32.0,
+      "energy-kcal_100g": 528.0
+    }
+  },
+  {
+    "code": "4056489167037",
+    "product_name": "Cranberries dried & sweetened",
+    "brands": "Alesto",
+    "categories": "Snacks, Cranberries, Dried cranberries",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 0.4,
+      "carbohydrates_100g": 75.9,
+      "fat_100g": 0.8,
+      "energy-kcal_100g": 329.0
+    }
+  },
+  {
+    "code": "20534479",
+    "product_name": "Datteln",
+    "brands": "Alesto, LIDL",
+    "categories": "Dried fruits, Deglet Noor dates, Pitted dates",
+    "serving_size": "25 g",
+    "nutriments": {
+      "proteins_100g": 2.2,
+      "carbohydrates_100g": 64.0,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 285.0
+    }
+  },
+  {
+    "code": "8480000200204",
+    "product_name": "Ciruelas desecadas sin hueso",
+    "brands": "Hacendado",
+    "categories": "Plums, Dried prunes",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 2.2,
+      "carbohydrates_100g": 57.0,
+      "fat_100g": 0.4,
+      "energy-kcal_100g": 240.0
+    }
+  },
+  {
+    "code": "4335619014480",
+    "product_name": "Californian Pistachios roasred & salted",
+    "brands": "Alesto",
+    "categories": "Dried fruits, Roasted nuts, Roasted pistachios, Salted pistachios",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 23.6,
+      "carbohydrates_100g": 7.8,
+      "fat_100g": 51.6,
+      "energy-kcal_100g": 613.33
+    }
+  },
+  {
+    "code": "4008258442012",
+    "product_name": "Morceaux de Gingembre confit",
+    "brands": "Seeberger",
+    "categories": "Candied fruits, Dried fruits, Ginger, Crystallized ginger",
+    "serving_size": "100g",
+    "nutriments": {
+      "proteins_100g": 0.2,
+      "carbohydrates_100g": 79.0,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 323.0
+    }
+  },
+  {
+    "code": "20840785",
+    "product_name": "Pruneaux d'Agen",
+    "brands": "Saveurs de nos R\u00e9gions",
+    "categories": "fr:Pruneaux d'Agen, fr:Aliments \u00e0 base de plantes s\u00e9ch\u00e9s",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 1.4,
+      "carbohydrates_100g": 55.0,
+      "fat_100g": 0.4,
+      "energy-kcal_100g": 250.0
+    }
+  },
+  {
+    "code": "3256223800218",
+    "product_name": "PRUNEAU  D\\'AGEN",
+    "brands": "u",
+    "categories": "Frozen foods, fr:Pruneaux d'Agen, fr:Aliments \u00e0 base de plantes s\u00e9ch\u00e9s",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 2.4,
+      "carbohydrates_100g": 52.3,
+      "fat_100g": 3.3,
+      "energy-kcal_100g": 192.0
+    }
+  },
+  {
+    "code": "4047247956246",
+    "product_name": "Nut-Mix Natural",
+    "brands": "Trader Joe's",
+    "categories": "Dried fruits, Mixed nuts",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 19.0,
+      "carbohydrates_100g": 10.0,
+      "fat_100g": 59.0,
+      "energy-kcal_100g": 657.0
+    }
+  },
+  {
+    "code": "10082584",
+    "product_name": "Mendiant de luxe",
+    "brands": "Seeberger",
+    "categories": "Salty snacks, Nuts, Dried fruits",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 2.4,
+      "carbohydrates_100g": 69.0,
+      "fat_100g": 0.6,
+      "energy-kcal_100g": 317.0
+    }
+  },
+  {
+    "code": "8480000342317",
+    "product_name": "Cocktail Mezcla",
+    "brands": "Hacendado",
+    "categories": "Nuts, Mix of grains and dried fruit, Mixed dried fruits",
+    "serving_size": "1 serving (100 g)",
+    "nutriments": {
+      "proteins_100g": 14.8,
+      "carbohydrates_100g": 41.0,
+      "fat_100g": 28.8,
+      "energy-kcal_100g": 498.0
+    }
+  },
+  {
+    "code": "3068233500404",
+    "product_name": "Dattes Deglet Nour de Tunisie",
+    "brands": "Color Foods, La Favorite",
+    "categories": "Dried fruits, Deglet Noor dates",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.0,
+      "carbohydrates_100g": 64.0,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 287.0
+    }
+  },
+  {
+    "code": "8711299100211",
+    "product_name": "Nut & Fruit mix",
+    "brands": "Natural Happiness",
+    "categories": "Dried fruits, Mixed nuts and dried fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 12.6,
+      "carbohydrates_100g": 36.2,
+      "fat_100g": 33.5,
+      "energy-kcal_100g": 513.0
+    }
+  },
+  {
+    "code": "20840792",
+    "product_name": "Pruneaux d'Agen",
+    "brands": "Saveurs de nos Regions",
+    "categories": "fr:Pruneaux d'Agen",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 1.4,
+      "carbohydrates_100g": 55.0,
+      "fat_100g": 0.4,
+      "energy-kcal_100g": 250.0
+    }
+  },
+  {
+    "code": "4018077753206",
+    "product_name": "aperifruits",
+    "brands": "Vico, Ap\u00e9rifruit, Intersnack",
+    "categories": "Appetizers, Mixed dried fruits, fr:M\u00e9lange de fruits et de noix",
+    "serving_size": "30g",
+    "nutriments": {
+      "proteins_100g": 1.7,
+      "carbohydrates_100g": 64.0,
+      "fat_100g": 13.0,
+      "energy-kcal_100g": 409.0
+    }
+  },
+  {
+    "code": "20412074",
+    "product_name": "Dried Mango",
+    "brands": "Alesto",
+    "categories": "Dried mangoes",
+    "serving_size": "1 portion (100 g)",
+    "nutriments": {
+      "proteins_100g": 2.9,
+      "carbohydrates_100g": 67.0,
+      "fat_100g": 0.2,
+      "energy-kcal_100g": 293.333333333333
+    }
+  },
+  {
+    "code": "8480000349248",
+    "product_name": "Cocktail de fruta",
+    "brands": "Hacendado",
+    "categories": "Mixed dried fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.3,
+      "carbohydrates_100g": 70.0,
+      "fat_100g": 14.0,
+      "energy-kcal_100g": 425.0
+    }
+  },
+  {
+    "code": "8480000230102",
+    "product_name": "Passas Sultanas",
+    "brands": "Hacendado",
+    "categories": "Sultana raisins",
+    "serving_size": "100 g",
+    "nutriments": {
+      "proteins_100g": 3.1,
+      "carbohydrates_100g": 73.0,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 324.0
+    }
+  },
+  {
+    "code": "3245414088184",
+    "product_name": "Figues moelleuses",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Dried figs, Figs",
+    "serving_size": "50g",
+    "nutriments": {
+      "proteins_100g": 2.8,
+      "carbohydrates_100g": 48.0,
+      "fat_100g": 2.4,
+      "energy-kcal_100g": 246.0
+    }
+  },
+  {
+    "code": "4056489362043",
+    "product_name": "Dattes Deglet Nour",
+    "brands": "Alesto",
+    "categories": "Dried fruits, Deglet Noor dates",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 1.8,
+      "carbohydrates_100g": 64.7,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 283.0
+    }
+  },
+  {
+    "code": "4056489124320",
+    "product_name": "Mieszanka studencka",
+    "brands": "Alesto",
+    "categories": "Roasted nuts, Mix of grains and dried fruit, Mixed dried fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 15.5,
+      "carbohydrates_100g": 37.2,
+      "fat_100g": 31.6,
+      "energy-kcal_100g": 507.0
+    }
+  },
+  {
+    "code": "5060139430364",
+    "product_name": "Yoyos Strawberry Multipack 5 x",
+    "brands": "BEAR",
+    "categories": "Confectioneries, Dried fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 1.9,
+      "carbohydrates_100g": 63.0,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 280.0
+    }
+  },
+  {
+    "code": "4008258154236",
+    "product_name": "mendiant de luxe",
+    "brands": "Seeberger",
+    "categories": "Nuts, Mix of grains and raisins, Mixed dried fruits, Mixed nuts and dried fruits",
+    "serving_size": "1 portion (50 g)",
+    "nutriments": {
+      "proteins_100g": 13.0,
+      "carbohydrates_100g": 36.0,
+      "fat_100g": 33.0,
+      "energy-kcal_100g": 508.0
+    }
+  },
+  {
+    "code": "8480000342096",
+    "product_name": "Mango deshidratado",
+    "brands": "Hacendado",
+    "categories": "Dried mangoes",
+    "serving_size": "30 g",
+    "nutriments": {
+      "proteins_100g": 2.9,
+      "carbohydrates_100g": 70.0,
+      "fat_100g": 1.1,
+      "energy-kcal_100g": 318.0
+    }
+  },
+  {
+    "code": "3245414088153",
+    "product_name": "Abricots moelleux bio",
+    "brands": "Carrefour BIO, Carrefour",
+    "categories": "Dried apricots",
+    "serving_size": "50 g",
+    "nutriments": {
+      "proteins_100g": 2.2,
+      "carbohydrates_100g": 48.0,
+      "fat_100g": 0.0,
+      "energy-kcal_100g": 220.0
+    }
+  },
+  {
+    "code": "8480000600097",
+    "product_name": "Cocktail tostado ahumado",
+    "brands": "Hacendado",
+    "categories": "Nuts and their products, Dried fruits, Mixed nuts and dried fruits",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 22.8,
+      "carbohydrates_100g": 16.0,
+      "fat_100g": 47.2,
+      "energy-kcal_100g": 598.0
+    }
+  },
+  {
+    "code": "4056489900344",
+    "product_name": "Soft Pitted Apricots",
+    "brands": "Alesto",
+    "categories": "Dried apricots",
+    "serving_size": "2 apricots (30 g)",
+    "nutriments": {
+      "proteins_100g": 2.66666666666667,
+      "carbohydrates_100g": 47.3333333333333,
+      "fat_100g": 0.333333333333333,
+      "energy-kcal_100g": 216.666666666667
+    }
+  },
+  {
+    "code": "3560070439942",
+    "product_name": "Pruneaux d'Agen",
+    "brands": "Reflets de France, Carrefour",
+    "categories": "fr:Pruneaux d'Agen, fr:Aliments \u00e0 base de plantes s\u00e9ch\u00e9s",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 1.4,
+      "carbohydrates_100g": 55.0,
+      "fat_100g": 0.5,
+      "energy-kcal_100g": 242.0
+    }
+  },
+  {
+    "code": "3068232250003",
+    "product_name": "Dattes Deglet Nour",
+    "brands": "La Favorite",
+    "categories": "Dried fruits, Deglet Noor dates, Whole dates",
+    "serving_size": null,
+    "nutriments": {
+      "proteins_100g": 2.0,
+      "carbohydrates_100g": 64.0,
+      "fat_100g": 0.3,
+      "energy-kcal_100g": 287.0
+    }
+  },
+  {
+    "code": "4088600565019",
+    "product_name": "Pitted Dates",
+    "brands": "Aldi",
+    "categories": "Dried fruits, Pitted dates",
+    "serving_size": "100",
+    "nutriments": {
+      "proteins_100g": 5.4,
+      "carbohydrates_100g": 58.7,
+      "fat_100g": 0.6,
+      "energy-kcal_100g": 265.0
+    }
   }
 ]
