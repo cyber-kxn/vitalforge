@@ -14,6 +14,7 @@ from bbapp.foods import Pantry
 from bbapp.foods.schema import FoodItem
 from bbapp.foods.sources import OffAdapter, UsdaAdapter
 from bbapp.foods.sources.off import SAMPLE_DATA as OFF_SAMPLE
+from bbapp.foods.sources.usda import SAMPLE_DATA as USDA_SAMPLE
 from bbapp.macros import FEASIBLE_TOL, MacroTargets, targets_from_calories
 from bbapp.planner import (
     LogBook,
@@ -33,7 +34,7 @@ TARGETS = targets_from_calories(2400, protein_pct=35, carb_pct=40, fat_pct=25)
 
 # -- adapter / schema -------------------------------------------------------
 def test_adapter_loads_and_normalises():
-    items = UsdaAdapter().load()
+    items = UsdaAdapter(USDA_SAMPLE).load()
     assert len(items) >= 10, "expected a meaningful bundled sample"
     for it in items:
         assert it.id.startswith("usda:")

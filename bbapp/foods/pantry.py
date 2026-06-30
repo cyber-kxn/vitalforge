@@ -31,16 +31,21 @@ def _tokens(text: str) -> list[str]:
 
 def _score(query_tokens: list[str], name: str) -> float:
     """Cheap word-level relevance: full-word matches score highest, word-prefix
-    matches (plurals, 'oat' -> 'Oats') a bit less. Matching whole words rather
-    than raw substrings avoids nonsense like 'oil' hitting 'hard-bOILed'."""
+    matches (plurals, 'oat' -> 'Oats') a bit less, with a bonus when the query
+    hits the headword (first word). Matching whole words rather than raw
+    substrings avoids nonsense like 'oil' hitting 'hard-bOILed'; the headword
+    bonus ranks 'Chicken, breast' above 'Fat, chicken' for the query 'chicken'."""
     name_tokens = _tokens(name)
     name_set = set(name_tokens)
+    head = name_tokens[0] if name_tokens else ""
     score = 0.0
     for q in query_tokens:
         if q in name_set:
             score += 2.0
         elif any(w.startswith(q) for w in name_tokens):
             score += 1.0
+        if q == head:
+            score += 1.5
     return score
 
 
@@ -55,8 +60,9 @@ class Pantry:
 
     @classmethod
     def from_usda(cls, path=None) -> "Pantry":
-        """Convenience: a pantry backed by the bundled USDA snapshot."""
-        return cls([UsdaAdapter(path)])
+        """Convenience: a pantry backed by the curated USDA sample (deterministic;
+        used by tests). Pass a path to load a different file."""
+        return cls([UsdaAdapter(path or USDA_SAMPLE)])
 
     @classmethod
     def from_default(cls) -> "Pantry":

@@ -66,9 +66,11 @@ class UsdaAdapter(FoodSource):
             n["nutrientId"]: n.get("value", 0.0)
             for n in record.get("foodNutrients", [])
         }
-        protein = float(amount.get(PROTEIN, 0.0))
-        carb = float(amount.get(CARB, 0.0))
-        fat = float(amount.get(FAT, 0.0))
+        # "Carbohydrate, by difference" is computed and can come out slightly
+        # negative for some foods; clamp macros to >= 0 at ingestion.
+        protein = max(0.0, float(amount.get(PROTEIN, 0.0)))
+        carb = max(0.0, float(amount.get(CARB, 0.0)))
+        fat = max(0.0, float(amount.get(FAT, 0.0)))
         # Prefer USDA's reported energy; fall back to Atwater if it's absent.
         kcal = amount.get(ENERGY_KCAL)
         if kcal is None:

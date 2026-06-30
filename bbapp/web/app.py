@@ -31,6 +31,9 @@ STATIC = Path(__file__).parent / "static"
 LIB = ExerciseLibrary.from_default()
 HUB = TheoryHub.from_default()
 STORE = Store()
+# Load the full food catalog once (it's large + read-only); per-request toggles
+# are passed as disabled_ids rather than mutating this shared instance.
+CATALOG = Pantry.from_default()
 
 
 def _short(name: str) -> str:
@@ -57,11 +60,10 @@ def index() -> FileResponse:
 
 @app.get("/api/foods")
 def foods(q: str = "", limit: int = 200) -> list[dict]:
-    pantry = Pantry.from_default()
     # Empty query -> the recommendable staples (the toggle list that steers the
     # recommender). A query -> the full catalog (so build-your-own / logging can
-    # reach any branded product).
-    items = pantry.search(q, limit=limit) if q.strip() else pantry.recommendable()
+    # reach any of the thousands of foods).
+    items = CATALOG.search(q, limit=limit) if q.strip() else CATALOG.recommendable()
     return [_food_json(it) for it in items[:limit]]
 
 
@@ -76,17 +78,10 @@ class RecommendReq(BaseModel):
 
 @app.post("/api/recommend")
 def recommend(req: RecommendReq) -> dict:
-    pantry = Pantry.from_default()
-    for fid in req.disabled_ids:
-        try:
-            pantry.disable(fid)
-        except KeyError:
-            pass
-    if not pantry.enabled():
-        raise HTTPException(400, "no foods enabled — turn some back on")
     try:
         targets = MacroTargets(req.protein, req.carb, req.fat)
-        rec = recommend_day(pantry, targets, meals=max(1, min(req.meals, 6)))
+        rec = recommend_day(CATALOG, targets, meals=max(1, min(req.meals, 6)),
+                            disabled_ids=set(req.disabled_ids))
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
 
@@ -105,9 +100,8 @@ class BuildReq(BaseModel):
 @app.post("/api/build")
 def build(req: BuildReq) -> dict:
     """Build-your-own: caller picks the foods, the solver finds the grams."""
-    pantry = Pantry.from_default()
     try:
-        foods = [pantry.get(i) for i in req.food_ids]
+        foods = [CATALOG.get(i) for i in req.food_ids]
     except KeyError as e:
         raise HTTPException(400, str(e)) from e
     if not foods:
@@ -220,9 +214,8 @@ class LogPlanReq(BaseModel):
 
 
 def _portions_from(foods: list[dict]) -> list[Portion]:
-    pantry = Pantry.from_default()
     try:
-        return [Portion.from_item(pantry.get(f["food_id"]), float(f["grams"])) for f in foods]
+        return [Portion.from_item(CATALOG.get(f["food_id"]), float(f["grams"])) for f in foods]
     except KeyError as e:
         raise HTTPException(400, str(e)) from e
 

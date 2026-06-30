@@ -349,22 +349,26 @@ def recommend_day(
     *,
     weights: list[float] | None = None,
     role_minimums: dict[str, float] | None = None,
+    disabled_ids: set[str] | None = None,
     max_grams: float = 1000.0,
 ) -> DayRecommendation:
-    """Build a `meals`-meal day from the enabled pantry foods to hit `targets`.
+    """Build a `meals`-meal day from the recommendable pantry foods to hit `targets`.
 
-    Only enabled foods are used (toggles). Daily targets are split across meals
-    (even by default, or by `weights`). Each meal draws meal-appropriate,
-    flavor-coherent, well-pairing foods (see `_select_meal`), then the same engine
-    build-your-own uses finds the grams. `role_minimums` floors each role's portion.
+    Daily targets are split across meals (even by default, or by `weights`). Each
+    meal draws meal-appropriate, flavor-coherent, well-pairing foods (see
+    `_select_meal`), then the same engine build-your-own uses finds the grams.
+    `disabled_ids` are toggled-off foods to skip (without mutating the pantry).
     """
     if meals < 1:
         raise ValueError("meals must be >= 1")
-    if not pantry.enabled():
-        raise ValueError("no foods enabled in the pantry")
     # Auto-generate from curated staples, not the noisy full catalog (which is for
     # search/build-your-own/logging). Fall back to everything if nothing's marked.
-    enabled = pantry.recommendable() or pantry.enabled()
+    skip = disabled_ids or set()
+    enabled = [f for f in pantry.recommendable() if f.id not in skip]
+    if not enabled:
+        enabled = [f for f in pantry.enabled() if f.id not in skip]
+    if not enabled:
+        raise ValueError("no foods available to build from")
 
     mins = DEFAULT_ROLE_MINIMUMS if role_minimums is None else role_minimums
     labels = _labels(meals)
