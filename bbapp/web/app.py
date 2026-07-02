@@ -450,12 +450,18 @@ def _day_json(day: DayLog) -> dict:
 
 @app.post("/api/log/plan")
 def log_plan(req: LogPlanReq) -> dict:
+    """Create or REPLACE the day's plan. Replanning (e.g. regenerating the meal
+    suggestions mid-day) must never erase what's already been eaten."""
     book = STORE.load_logbook()
-    book.days[req.date] = DayLog(
+    day = DayLog(
         date=req.date,
         targets=MacroTargets(req.protein, req.carb, req.fat),
         planned=_portions_from(req.foods),
     )
+    existing = book.days.get(req.date)
+    if existing:
+        day.eaten = existing.eaten
+    book.days[req.date] = day
     STORE.save_logbook(book)
     return _day_json(book.days[req.date])
 

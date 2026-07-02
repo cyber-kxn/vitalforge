@@ -513,9 +513,27 @@ const ICON = {
 /* ---------------- HOME ---------------- */
 async function loadHome(){
   const d = await api('/api/today');
-  if(d.has_plan){ TARGET=d.target; EATEN=d.eaten; renderHome(); refreshMeals(); }
+  if(d.has_plan){
+    TARGET=d.target; EATEN=d.eaten;
+    // Restore the last-shown meal grouping so the carousel matches the saved
+    // plan across reloads (the plan itself is stored flat, without meal labels).
+    const stored = loadStoredMeals();
+    if(stored){ MEALS=stored; MEAL_COUNT=stored.length||MEAL_COUNT; renderHome(); }
+    else { renderHome(); refreshMeals(); }
+  }
   else renderSetup();
   loadStreak();
+}
+const mealsKey = ()=>'vf_meals_'+today;
+function loadStoredMeals(){ try{ const m=JSON.parse(localStorage.getItem(mealsKey())||'null'); return Array.isArray(m)&&m.length?m:null; }catch(e){ return null; } }
+function storeMeals(){ try{ localStorage.setItem(mealsKey(), JSON.stringify(MEALS)); }catch(e){} }
+async function savePlanFromMeals(){
+  // The suggestions on screen ARE the day's plan — keep the saved plan in sync
+  // so "Mark plan as eaten" always logs exactly what the carousel shows.
+  if(!TARGET || !MEALS.length) return;
+  const foods = MEALS.flatMap(m=>m.foods).map(f=>({food_id:f.id,grams:f.grams}));
+  await api('/api/log/plan',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({date:today,foods,protein:TARGET.protein,carb:TARGET.carb,fat:TARGET.fat})});
 }
 function renderSetup(){
   $('#homeBody').innerHTML = `<div class="card">
@@ -547,7 +565,7 @@ async function buildDay(){
     const rec = await api('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...g,meals:MEAL_COUNT,disabled_ids:[],round_to:5})});
     const foods = rec.meals.flatMap(m=>m.foods).map(f=>({food_id:f.id,grams:f.grams}));
     const day = await api('/api/log/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,foods,protein:g.protein,carb:g.carb,fat:g.fat})});
-    TARGET=day.target; EATEN=day.eaten; MEALS=rec.meals; renderHome(); renderMeals();
+    TARGET=day.target; EATEN=day.eaten; MEALS=rec.meals; storeMeals(); renderHome(); renderMeals();
     toast('Day planned — start logging meals');
   }catch(e){ $('#setupHint').className='hint err'; $('#setupHint').textContent=e.message; btn.disabled=false; btn.innerHTML='Build my day'; }
 }
@@ -593,8 +611,8 @@ async function refreshMeals(regen){
     const body={protein:TARGET.protein,carb:TARGET.carb,fat:TARGET.fat,meals:MEAL_COUNT,disabled_ids:[],round_to:5};
     if(regen) body.seed=Math.floor(Math.random()*1e9);   // fresh plate each Regenerate / count change
     const rec=await api('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    MEALS=rec.meals; renderMeals();
-    if(regen) toast('New plan generated');
+    MEALS=rec.meals; renderMeals(); storeMeals();
+    if(regen){ await savePlanFromMeals(); toast('New plan generated & saved'); }
   }catch(e){ toast(e.message||'Could not regenerate'); }
   if(box) box.style.opacity='';
 }
@@ -654,7 +672,8 @@ function openMealDetail(i){
       const nm=await api('/api/recommend-meal',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({protein:TARGET.protein,carb:TARGET.carb,fat:TARGET.fat,meals:MEAL_COUNT,index:i,used_ids:used,disabled_ids:[],round_to:5,seed:Math.floor(Math.random()*1e9)})});
       MEALS[i]=nm; render(); renderMeals();   // refresh the sheet + the carousel card
-      toast(`${nm.label} regenerated`);
+      storeMeals(); await savePlanFromMeals();
+      toast(`${nm.label} regenerated & plan updated`);
     }catch(e){ toast(e.message); render(); }
   }
   async function logMeal(){
@@ -1195,7 +1214,20 @@ async function loadProfile(){
       <div style="flex:1"><div class="num" style="font-size:22px;font-weight:800;color:var(--protein)">${d.macros.protein}</div><div class="bl">protein</div></div>
       <div style="flex:1"><div class="num" style="font-size:22px;font-weight:800;color:var(--carb)">${d.macros.carb}</div><div class="bl">carb</div></div>
       <div style="flex:1"><div class="num" style="font-size:22px;font-weight:800;color:var(--fat)">${d.macros.fat}</div><div class="bl">fat</div></div></div>
-      <div class="muted" style="font-size:12px;margin-top:12px">Why: ${d.rationale.map(r=>r.title).join(' · ')}</div></div>`;
+      <div class="muted" style="font-size:12px;margin-top:12px">Why: ${d.rationale.map(r=>r.title).join(' · ')}</div>
+      <button class="btn" id="useTargets" style="margin-top:14px">Use these targets for today</button></div>`;
+    $('#useTargets').addEventListener('click', async()=>{
+      const btn=$('#useTargets'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Replanning…';
+      try{
+        TARGET=d.macros;
+        const t=await api('/api/today');           // keep the ring truthful if food's already logged
+        EATEN=(t.has_plan&&t.eaten)?t.eaten:{protein:0,carb:0,fat:0,kcal:0};
+        document.querySelector('.tab[data-tab="home"]').click();
+        renderHome();
+        await refreshMeals(true);                   // new suggestions, saved as today's plan
+        toast('Targets applied — day replanned');
+      }catch(e){ toast(e.message); btn.disabled=false; btn.innerHTML='Use these targets for today'; }
+    });
   });
 }
 

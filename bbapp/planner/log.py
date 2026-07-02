@@ -169,10 +169,26 @@ class LogBook:
         self._require(date).eaten.append(Portion.from_item(item, grams))
 
     def eat_as_planned(self, date: str) -> None:
-        """Shortcut: ate exactly what was planned."""
+        """Ensure everything planned is logged as eaten. Idempotent and additive:
+        planned portions already present in the eaten log (matched by food and
+        grams, with multiplicity) aren't duplicated, and anything logged
+        individually on top of the plan is left untouched — marking the plan as
+        eaten must never erase a separately-logged snack."""
         day = self._require(date)
-        day.eaten = [Portion(p.food_id, p.name, p.per100, p.grams, p.kcal_per_100g)
-                     for p in day.planned]
+        remaining = list(day.eaten)
+
+        def already_eaten(p: Portion) -> bool:
+            for i, e in enumerate(remaining):
+                if e.food_id == p.food_id and abs(e.grams - p.grams) < 1e-6:
+                    remaining.pop(i)
+                    return True
+            return False
+
+        for p in day.planned:
+            if not already_eaten(p):
+                day.eaten.append(
+                    Portion(p.food_id, p.name, p.per100, p.grams, p.kcal_per_100g)
+                )
 
     def save(self, path: str | Path) -> None:
         Path(path).write_text(

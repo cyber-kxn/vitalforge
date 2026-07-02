@@ -171,6 +171,53 @@ def test_short_name_keeps_cut_species_and_cooking_method():
     assert _short("Bananas, raw") == "Bananas, raw"
 
 
+def test_eat_as_planned_is_additive_and_idempotent():
+    """Regression: eat_as_planned used to REPLACE the eaten list with the plan,
+    erasing separately-logged items (e.g. a snack). It must add only what's
+    missing, keep extras, and be safe to call twice."""
+    from bbapp.web import app as W
+
+    orig = W.STORE
+    W.STORE = _fresh_store()
+    try:
+        chicken = W.CATALOG.search("chicken breast", limit=1)[0]
+        rice = W.CATALOG.search("rice white cooked", limit=1)[0]
+        W.log_plan(W.LogPlanReq(date="2026-06-22",
+                                foods=[{"food_id": chicken.id, "grams": 200},
+                                       {"food_id": rice.id, "grams": 250}],
+                                protein=120, carb=200, fat=50))
+        W.log_eat(W.EatReq(date="2026-06-22", food_id=chicken.id, grams=50))  # extra snack
+        day = W.eat_as_planned(W.DateReq(date="2026-06-22"))
+        grams = sorted(f["grams"] for f in day["eaten_foods"])
+        assert grams == [50, 200, 250], grams          # snack kept + both planned added
+        day = W.eat_as_planned(W.DateReq(date="2026-06-22"))   # second click: no-op
+        assert sorted(f["grams"] for f in day["eaten_foods"]) == [50, 200, 250]
+    finally:
+        W.STORE = orig
+
+
+def test_replan_preserves_eaten():
+    """Regression: /api/log/plan used to build a fresh DayLog, so replanning a
+    day (regenerated suggestions now save themselves as the plan) silently
+    erased everything already eaten that day."""
+    from bbapp.web import app as W
+
+    orig = W.STORE
+    W.STORE = _fresh_store()
+    try:
+        chicken = W.CATALOG.search("chicken breast", limit=1)[0]
+        W.log_plan(W.LogPlanReq(date="2026-06-21", foods=[{"food_id": chicken.id, "grams": 100}],
+                                protein=100, carb=100, fat=30))
+        W.log_eat(W.EatReq(date="2026-06-21", food_id=chicken.id, grams=150))
+        day = W.log_plan(W.LogPlanReq(date="2026-06-21", foods=[{"food_id": chicken.id, "grams": 200}],
+                                      protein=120, carb=90, fat=40))
+        assert day["eaten_foods"] and day["eaten_foods"][0]["grams"] == 150  # eaten survived
+        assert day["planned_foods"][0]["grams"] == 200                       # plan replaced
+        assert day["target"]["protein"] == 120                               # targets replaced
+    finally:
+        W.STORE = orig
+
+
 def test_recipe_roundtrips_through_sqlite():
     from bbapp.planner.recipe import from_ingredients, from_manual_macros
 
