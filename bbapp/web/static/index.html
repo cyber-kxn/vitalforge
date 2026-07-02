@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <title>VitalForge</title>
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="manifest" href="/static/manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="VitalForge" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,6 +30,12 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
+  /* app-feel on touch: no double-tap zoom delay, no accidental text selection
+     on controls, no horizontal rubber-banding */
+  button, .tab, .pill, .extile, .meal, .recipe-row, .setpill, .why-chip, .learn-item summary,
+  .food-row, .feed-item, nav.tabbar, .stepper, .caro-arrow, .seg, .mtag {
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  body { overscroll-behavior-x: none; }
   body {
     margin: 0; font-family: var(--font); color: var(--ink); font-size: 15px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -46,13 +59,14 @@
       repeating-linear-gradient(90deg, rgba(100,116,139,.05) 0 1px, transparent 1px 26px),
       var(--bg);
     box-shadow: 0 0 60px rgba(15,23,42,.06);
-    padding-bottom: 96px; overflow: hidden;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); overflow: hidden;
   }
   @media (min-width: 460px) { .app { margin: 18px 0; border-radius: 30px; min-height: calc(100dvh - 36px); border: 1px solid var(--line-2); } }
 
   /* header */
   header {
-    position: sticky; top: 0; z-index: 30; padding: 16px 20px 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 12px;
     background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.74));
     backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
     border-bottom: 1px solid var(--line);
@@ -198,7 +212,8 @@
 
   /* inputs / buttons */
   label.lab { display:block; font-size: 12px; font-weight: 700; color: var(--slate); margin: 0 0 7px 2px; }
-  input, select, textarea { width: 100%; font-family: inherit; font-size: 15px; color: var(--ink); min-height: 48px;
+  /* 16px minimum stops mobile browsers zoom-jumping into focused fields */
+  input, select, textarea { width: 100%; font-family: inherit; font-size: 16px; color: var(--ink); min-height: 48px;
     background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 12px 14px; }
   textarea { resize: vertical; line-height: 1.5; }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(34,211,238,.15); background:#fff; }
@@ -339,7 +354,8 @@
   @keyframes spin { to { transform: rotate(360deg);} }
 
   /* bottom nav */
-  nav.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 40;
+  nav.tabbar { position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
     width: min(404px, calc(100% - 32px)); display: flex; justify-content: space-around; align-items: center;
     background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(248,250,252,.78)); backdrop-filter: blur(20px) saturate(1.4);
     border: 1px solid rgba(255,255,255,.8); border-radius: 22px; padding: 8px 5px; box-shadow: 0 14px 36px rgba(15,23,42,.14); }
@@ -470,6 +486,8 @@ const MAC = { protein:'var(--protein)', carb:'var(--carb)', fat:'var(--fat)' };
 let TARGET = null, EATEN = null, MEALS = [], FOODS = [], MEAL_COUNT = 3;
 let toastT;
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+/* one short tick of haptic feedback on satisfying actions (Android; silently unsupported elsewhere) */
+function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
 function gramsFrom(kcal,p,c,f){ return { protein:kcal*p/100/4, carb:kcal*c/100/4, fat:kcal*f/100/9 }; }
 const fmtDate = d => new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
 
@@ -594,7 +612,7 @@ function renderHome(){
     </div>
     <div class="sect-head"><h3>Recent Activity</h3></div>
     <div class="card" id="activityCard"><div class="empty">No workouts logged yet.</div></div>`;
-  $('#ateBtn').addEventListener('click', async()=>{ const d=await api('/api/log/eat-as-planned',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today})}); EATEN=d.eaten; renderHome(); renderMeals(); toast('Logged your plan as eaten'); });
+  $('#ateBtn').addEventListener('click', async()=>{ const d=await api('/api/log/eat-as-planned',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today})}); EATEN=d.eaten; buzz(); renderHome(); renderMeals(); toast('Logged your plan as eaten'); });
   $('#regenLink').addEventListener('click', ()=>refreshMeals(true));
   $('#mealCount').addEventListener('change', e=>{ MEAL_COUNT=+e.target.value; refreshMeals(true); });
   $('#mealPrev').addEventListener('click', ()=>scrollMeals(-1));
@@ -735,7 +753,7 @@ function foodRow(f){
 async function eatFood(id,grams,name){
   if(!TARGET){ toast('Set up your day on Home first'); document.querySelector('.tab[data-tab="home"]').click(); return false; }
   try{ const d=await api('/api/log/eat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,food_id:id,grams})});
-    EATEN=d.eaten; toast(`Logged ${name||'food'} (${grams} g)`); loadRecent(); return true;
+    EATEN=d.eaten; buzz(); toast(`Logged ${name||'food'} (${grams} g)`); loadRecent(); return true;
   }catch(e){ toast(e.message); return false; }
 }
 async function loadRecent(){
@@ -928,7 +946,7 @@ function openRecipeBuilder(){
     const btn=sheet.querySelector('#saveRecipe'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Saving…';
     try{
       await api('/api/recipes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-      toast(`"${name}" saved`); close(); loadRecipes();
+      buzz(); toast(`"${name}" saved`); close(); loadRecipes();
     }catch(e){ hint.className='hint err'; hint.textContent=e.message; btn.disabled=false; btn.innerHTML='Save recipe'; }
   });
 }
@@ -1067,7 +1085,7 @@ async function openExercise(id){
     if(reps<=0){ toast('Enter your reps first'); return; }
     try{
       await api('/api/workout/set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:TRAIN_DATE,exercise_id:id,reps,weight})});
-      refreshSets(id, ex.name); toast('Set added to your day');
+      refreshSets(id, ex.name); buzz(); toast('Set added to your day');
     }catch(e){ toast(e.message); }
   });
 }
@@ -1241,6 +1259,20 @@ async function loadStreak(){
 /* init */
 $('#dateLine').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
 loadHome();
+
+/* PWA: offline shell + installability (registration is a no-op outside a
+   secure context, i.e. anywhere but HTTPS/localhost) */
+if('serviceWorker' in navigator && window.isSecureContext){
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+/* app-shortcut deep links (long-press the launcher icon -> Log food / Train) */
+{
+  const t=new URLSearchParams(location.search).get('tab');
+  if(t && document.querySelector(`.tab[data-tab="${CSS.escape(t)}"]`)){
+    document.querySelector(`.tab[data-tab="${CSS.escape(t)}"]`).click();
+    history.replaceState(null,'','/');
+  }
+}
 </script>
 </body>
 </html>

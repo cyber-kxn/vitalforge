@@ -171,6 +171,37 @@ def test_short_name_keeps_cut_species_and_cooking_method():
     assert _short("Bananas, raw") == "Bananas, raw"
 
 
+def test_pwa_assets_are_complete_and_consistent():
+    """The PWA contract: a valid manifest, real PNG icons at the declared paths,
+    a root-scoped service worker that never caches /api, and an index.html that
+    links it all up. Breaking any of these silently breaks Android install."""
+    import json as _json
+
+    static = Path(__file__).parent.parent / "web" / "static"
+
+    manifest = _json.loads((static / "manifest.json").read_text(encoding="utf-8"))
+    for field in ("name", "start_url", "display", "icons", "theme_color", "background_color"):
+        assert field in manifest, f"manifest missing {field!r}"
+    assert manifest["display"] == "standalone"
+    sizes = {icon["sizes"] for icon in manifest["icons"]}
+    assert {"192x192", "512x512"} <= sizes
+    assert any(icon.get("purpose") == "maskable" for icon in manifest["icons"])
+    for icon in manifest["icons"]:
+        # declared as /static/<rel>; the file must exist and actually be a PNG
+        path = static / icon["src"].removeprefix("/static/")
+        assert path.exists(), f"declared icon missing: {icon['src']}"
+        assert path.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f"not a PNG: {icon['src']}"
+
+    sw = (static / "sw.js").read_text(encoding="utf-8")
+    assert "VERSION" in sw, "service worker needs a bumpable cache version"
+    assert "/api/" in sw and "return" in sw, "service worker must skip /api requests"
+
+    html = (static / "index.html").read_text(encoding="utf-8")
+    assert 'rel="manifest"' in html
+    assert "serviceWorker" in html and "register('/sw.js')" in html
+    assert 'name="theme-color"' in html
+
+
 def test_eat_as_planned_is_additive_and_idempotent():
     """Regression: eat_as_planned used to REPLACE the eaten list with the plan,
     erasing separately-logged items (e.g. a snack). It must add only what's

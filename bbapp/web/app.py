@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .store import Store
@@ -153,6 +154,16 @@ def _food_json(item) -> dict:
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    # Served from the root (not /static/) so its scope covers the whole app.
+    return FileResponse(STATIC / "sw.js", media_type="application/javascript")
+
+
+# Manifest + icons (the PWA identity) live under /static/.
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 @app.get("/api/foods")
@@ -645,7 +656,10 @@ def main() -> None:
     import uvicorn
 
     # Honour $PORT (preview harness assigns one; Render/most hosts set it too).
-    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("PORT", "8000")))
+    # HOST=0.0.0.0 exposes the app on the local network (e.g. to open it on a
+    # phone during development); the safe loopback default stays otherwise.
+    uvicorn.run(app, host=os.environ.get("HOST", "127.0.0.1"),
+                port=int(os.environ.get("PORT", "8000")))
 
 
 if __name__ == "__main__":
