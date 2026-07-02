@@ -26,10 +26,16 @@ KEEP = {1003, 1004, 1005, 1008}
 # (search query, data type) — a spread of protein / carb / fat / veg staples.
 STAPLES = [
     "chicken breast roasted meat only",
+    "chicken thigh roasted meat only",          # cut variety alongside breast
     "ground beef 90 lean cooked",
     "salmon atlantic cooked dry heat",
     "egg whole cooked hard boiled",
     "tuna light canned in water drained",
+    "cod cooked dry heat",                      # fish species variety
+    "tilapia cooked dry heat",                  # fish species variety
+    "turkey breast roasted meat only",          # lean poultry alternative
+    "pork tenderloin roasted",                  # lean red-meat variety
+    "shrimp cooked",                            # lean seafood variety
     "yogurt greek plain nonfat",
     "cheese cottage lowfat 2%",
     "rice white long-grain cooked",
@@ -76,7 +82,15 @@ def fetch_one(query: str) -> dict | None:
 
 
 def main() -> None:
-    out: list[dict] = []
+    # Merge into the existing file by fdcId rather than overwrite: the shared
+    # DEMO_KEY is rate-limited, so a transient failure on one query must not
+    # silently drop foods a prior run already fetched successfully.
+    dest = Path(__file__).parent / "data" / "usda_sample.json"
+    existing: dict[int, dict] = {}
+    if dest.exists():
+        for rec in json.loads(dest.read_text(encoding="utf-8")):
+            existing[rec["fdcId"]] = rec
+
     for q in STAPLES:
         try:
             rec = fetch_one(q)
@@ -87,10 +101,10 @@ def main() -> None:
             print(f"  none  {q!r}")
             continue
         print(f"  ok    {rec['fdcId']:>7}  {rec['description']}")
-        out.append(rec)
+        existing[rec["fdcId"]] = rec
         time.sleep(1.5)  # be gentle with the shared DEMO_KEY
 
-    dest = Path(__file__).parent / "data" / "usda_sample.json"
+    out = list(existing.values())
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"\nwrote {len(out)} foods -> {dest}")

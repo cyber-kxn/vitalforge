@@ -91,6 +91,16 @@ class Pantry:
         return [self._items[i] for i in self._items
                 if i in self._enabled and self._items[i].recommendable]
 
+    def add_item(self, item: FoodItem) -> None:
+        """Register a single food (e.g. a user-created recipe) into an
+        already-built pantry, enabled by default."""
+        self._items[item.id] = item
+        self._enabled.add(item.id)
+
+    def remove_item(self, food_id: str) -> None:
+        self._items.pop(food_id, None)
+        self._enabled.discard(food_id)
+
     # -- access -------------------------------------------------------------
     def __len__(self) -> int:
         return len(self._items)

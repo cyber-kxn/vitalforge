@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import uuid
 from pathlib import Path
 
 import numpy as np
@@ -11,13 +12,17 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from .store import Store
-from ..connect import targets_for_profile
+from ..connect import targets_for_profile, theory_for_exercise
 from ..foods import Pantry
 from ..macros import MacroTargets
 from ..planner import (
+    Recipe,
     build_your_own,
+    from_ingredients,
+    from_manual_macros,
     portions_macros,
     recommend_day,
+    recommend_meal,
     role_of,
     round_portions,
 )
@@ -35,10 +40,101 @@ STORE = Store()
 # Load the full food catalog once (it's large + read-only); per-request toggles
 # are passed as disabled_ids rather than mutating this shared instance.
 CATALOG = Pantry.from_default()
+# Recipes are persisted separately (so they survive a restart) but live in the
+# same searchable/loggable catalog as everything else once built.
+for _r in STORE.load_recipes():
+    CATALOG.add_item(_r.to_food_item())
 
 
-def _short(name: str) -> str:
-    return name.split(",")[0].strip()
+_FEDB_IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises"
+# Theory tags that mark an entry as nutrition-side; everything else is training.
+_NUTRITION_TAGS = {"nutrition", "protein", "calories", "carb", "carbs", "fat",
+                   "energy-balance", "bulk", "cut", "fat-loss", "timing"}
+
+
+# USDA names are comma-delimited descriptions, e.g. "Chicken, broilers or fryers,
+# breast, meat only, cooked, roasted" or "Fish, salmon, Atlantic, farmed, cooked,
+# dry heat". Cutting at the first comma (the old behaviour) collapsed every cut and
+# every cooking method down to the base food — tuna and salmon both became "Fish",
+# chicken breast and thigh both became "Chicken" — even though the underlying
+# macros (and the data) are already specific per cut/species/prep. These segments
+# carry no macro-relevant information, so they're safe to drop from the display name.
+_NAME_FILLER = {
+    "meat only", "all commercial varieties", "commercially prepared",
+    "drained solids", "broilers or fryers", "broiler or fryer", "mature seeds",
+    "not further specified", "nfs", "regular",
+    "enriched",  # a fortification regulatory term, not a macro or cooking detail
+}
+# Cooking-method cues (matched as a substring of a segment) — always kept, since
+# this is exactly the "how is it cooked" detail that changes the calorie count.
+_COOKING_KW = (
+    "roasted", "baked", "boiled", "grilled", "fried", "broiled", "steamed",
+    "poached", "canned", "smoked", "stewed", "braised", "microwaved",
+    "rotisserie", "dry heat", "moist heat", "scrambled", "raw",
+)
+# USDA's own lab-methodology vocabulary, not how anyone actually talks about food.
+# "Dry heat"/"moist heat" are USDA's broad cooking-method *categories*, not a
+# specific technique — their data genuinely doesn't track grill vs. oven vs. air
+# fryer (that distinction doesn't exist in the source), so translate to the
+# honest, non-overclaiming English equivalent of the category rather than
+# guessing a specific method the data doesn't actually support.
+_PLAIN_ENGLISH = {
+    "dry heat": "baked/grilled",
+    "moist heat": "boiled/steamed",
+}
+
+
+def _plain(segment: str) -> str:
+    low = segment.lower()
+    return _PLAIN_ENGLISH.get(low, segment)
+
+
+def _short(name: str, max_len: int = 34) -> str:
+    """A descriptive but compact name: base food + cut/species + cooking method,
+    instead of just the text before the first comma. Drops generic USDA filler
+    segments; a specific cooking-method segment (roasted/canned/boiled/...) is
+    always kept even if it pushes past `max_len`, since that's the detail that
+    actually changes the macros."""
+    segs = [s.strip() for s in name.split(",") if s.strip()
+            and s.strip().lower() not in _NAME_FILLER]
+    if not segs:
+        return name.strip()
+    base, rest = segs[0], segs[1:]
+
+    def is_cooking(s: str) -> bool:
+        low = s.lower()
+        return low == "cooked" or any(k in low for k in _COOKING_KW)
+
+    cooking = [s for s in rest if is_cooking(s)]
+    specific = [s for s in cooking if s.lower() != "cooked"]
+    if specific:                                   # a real method beats the generic "cooked"
+        cooking = specific
+        rest = [s for s in rest if s.lower() != "cooked"]
+    other = [s for s in rest if s not in cooking]
+
+    kept: list[str] = []
+    for s in other + cooking:                      # "what it is" first, "how it's cooked" last
+        candidate = ", ".join([base, *kept, s])
+        if s in cooking or len(candidate) <= max_len:
+            kept.append(_plain(s) if s in cooking else s)
+    return ", ".join([base, *kept])
+
+
+def _exercise_images(ex) -> list[str]:
+    """Start/end position diagram URLs (free-exercise-db hosts two per movement).
+    Built from the source id so the bundled dataset stays image-path-free."""
+    if ex.source == "fedb" and ex.source_id:
+        return [f"{_FEDB_IMG}/{ex.source_id}/{n}.jpg" for n in (0, 1)]
+    return []
+
+
+def _theory_category(tags) -> str:
+    return "nutrition" if any(t.lower() in _NUTRITION_TAGS for t in tags) else "training"
+
+
+def _theory_brief(e) -> dict:
+    return {"id": e.id, "title": e.title, "summary": e.summary,
+            "category": _theory_category(e.tags)}
 
 
 def _food_json(item) -> dict:
@@ -68,6 +164,82 @@ def foods(q: str = "", limit: int = 200) -> list[dict]:
     return [_food_json(it) for it in items[:limit]]
 
 
+# ----- recipes (user-created; become a regular searchable/loggable food) ---
+def _recipe_json(r: Recipe) -> dict:
+    totals = np.array([r.protein, r.carb, r.fat])
+    return {
+        "id": r.id, "name": r.name,
+        "instructions": list(r.instructions),
+        "ingredients": [
+            {"name": i.name, "grams": i.grams, "food_id": i.food_id}
+            for i in r.ingredients
+        ],
+        "total_grams": round(r.total_grams),
+        "totals": _macros_json(totals),
+        "per100": _macros_json(totals * (100.0 / r.total_grams)),
+    }
+
+
+class RecipeIngredientReq(BaseModel):
+    food_id: str
+    grams: float
+
+
+class CreateRecipeReq(BaseModel):
+    name: str
+    instructions: list[str] = []
+    mode: str = "auto"                       # "auto" | "manual"
+    ingredients: list[RecipeIngredientReq] = []   # auto mode: real catalog foods
+    ingredient_names: list[str] = []         # manual mode: freeform/descriptive only
+    protein: float = 0.0                     # manual mode
+    carb: float = 0.0
+    fat: float = 0.0
+    serving_grams: float = 100.0             # manual mode
+
+
+@app.post("/api/recipes")
+def create_recipe(req: CreateRecipeReq) -> dict:
+    name = req.name.strip()
+    if not name:
+        raise HTTPException(400, "name your recipe")
+    recipe_id = f"recipe:{uuid.uuid4().hex[:10]}"
+    try:
+        if req.mode == "manual":
+            recipe = from_manual_macros(
+                name, req.ingredient_names, req.instructions,
+                protein=req.protein, carb=req.carb, fat=req.fat,
+                serving_grams=req.serving_grams, recipe_id=recipe_id,
+            )
+        else:
+            picks = [(CATALOG.get(i.food_id), i.grams) for i in req.ingredients]
+            recipe = from_ingredients(name, picks, req.instructions, recipe_id=recipe_id)
+    except (ValueError, KeyError) as e:
+        raise HTTPException(400, str(e)) from e
+    STORE.save_recipe(recipe)
+    CATALOG.add_item(recipe.to_food_item())
+    return _recipe_json(recipe)
+
+
+@app.get("/api/recipes")
+def list_recipes() -> list[dict]:
+    return [_recipe_json(r) for r in STORE.load_recipes()]
+
+
+@app.get("/api/recipes/{recipe_id}")
+def get_recipe(recipe_id: str) -> dict:
+    for r in STORE.load_recipes():
+        if r.id == recipe_id:
+            return _recipe_json(r)
+    raise HTTPException(404, f"no recipe {recipe_id!r}")
+
+
+@app.delete("/api/recipes/{recipe_id}")
+def delete_recipe(recipe_id: str) -> dict:
+    STORE.delete_recipe(recipe_id)
+    CATALOG.remove_item(recipe_id)
+    return {"deleted": True}
+
+
 class RecommendReq(BaseModel):
     protein: float
     carb: float
@@ -75,6 +247,7 @@ class RecommendReq(BaseModel):
     meals: int = 3
     disabled_ids: list[str] = []
     round_to: float = 5.0
+    seed: int | None = None       # set (e.g. by Regenerate) to vary the plan
 
 
 @app.post("/api/recommend")
@@ -82,12 +255,42 @@ def recommend(req: RecommendReq) -> dict:
     try:
         targets = MacroTargets(req.protein, req.carb, req.fat)
         rec = recommend_day(CATALOG, targets, meals=max(1, min(req.meals, 6)),
-                            disabled_ids=set(req.disabled_ids))
+                            disabled_ids=set(req.disabled_ids), seed=req.seed)
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
 
     meals = [(m.label, m.plan.used()) for m in rec.meals]
     return _plan_response(meals, rec.targets, req.round_to)
+
+
+class RecommendMealReq(BaseModel):
+    protein: float                # the DAY's targets — split server-side per meal
+    carb: float
+    fat: float
+    meals: int = 3
+    index: int = 0                # which meal slot to rebuild
+    used_ids: list[str] = []      # foods on the other meals (keeps protein/carb varied)
+    disabled_ids: list[str] = []
+    round_to: float = 5.0
+    seed: int | None = None
+
+
+@app.post("/api/recommend-meal")
+def recommend_one_meal(req: RecommendMealReq) -> dict:
+    """Regenerate a single meal of the day (the per-meal Regenerate in the UI)."""
+    try:
+        targets = MacroTargets(req.protein, req.carb, req.fat)
+        meal = recommend_meal(
+            CATALOG, targets, meals=max(1, min(req.meals, 6)), index=req.index,
+            seed=req.seed, disabled_ids=set(req.disabled_ids), used_ids=set(req.used_ids),
+        )
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+    used = meal.plan.used()
+    if req.round_to and req.round_to > 0:
+        used = round_portions(used, increment=req.round_to)
+    return {"label": meal.label, "foods": _portion_json(used),
+            "macros": _macros_json(portions_macros(used))}
 
 
 class BuildReq(BaseModel):
@@ -113,11 +316,18 @@ def build(req: BuildReq) -> dict:
 
 
 def _portion_json(used) -> list[dict]:
-    return [
-        {"id": pf.item.id, "name": pf.item.name, "short": _short(pf.item.name),
-         "grams": round(pf.grams), "role": role_of(pf.item)}
-        for pf in used if pf.grams > 0
-    ]
+    out = []
+    for pf in used:
+        if pf.grams <= 0:
+            continue
+        it, f = pf.item, pf.grams / 100.0
+        out.append({
+            "id": it.id, "name": it.name, "short": _short(it.name),
+            "grams": round(pf.grams), "role": role_of(it),
+            "protein": round(it.protein * f, 1), "carb": round(it.carb * f, 1),
+            "fat": round(it.fat * f, 1), "kcal": round(it.kcal * f),
+        })
+    return out
 
 
 def _plan_response(meals, targets, round_to) -> dict:
@@ -191,7 +401,10 @@ def exercise(id: str) -> dict:
         "id": ex.id, "name": ex.name,
         "primary": list(ex.primary_muscles), "secondary": list(ex.secondary_muscles),
         "equipment": ex.equipment, "mechanic": ex.mechanic, "level": ex.level,
+        "force": ex.force, "category": ex.category,
         "instructions": list(ex.instructions),
+        "images": _exercise_images(ex),
+        "theory": [_theory_brief(e) for e in theory_for_exercise(ex, HUB)[:3]],
     }
 
 
@@ -200,7 +413,8 @@ def theory(q: str = "") -> list[dict]:
     found = HUB.search(q) if q.strip() else HUB.all()
     return [
         {"id": e.id, "title": e.title, "summary": e.summary,
-         "body": e.body, "tags": list(e.tags)}
+         "body": e.body, "tags": list(e.tags),
+         "category": _theory_category(e.tags)}
         for e in found
     ]
 
@@ -316,6 +530,66 @@ def workout_set(req: WorkoutSetReq) -> dict:
     return _workout_json(wl)
 
 
+def _save_and_return(workouts, date) -> dict:
+    """Persist a workouts dict (dropping a now-empty day) and echo that day back."""
+    wl = workouts.get(date)
+    if wl and not wl.exercises:
+        workouts.pop(date, None)
+        wl = None
+    STORE.save_workouts(workouts)
+    return _workout_json(wl) if wl else {"exists": False, "exercises": []}
+
+
+class RemoveSetReq(BaseModel):
+    date: str
+    exercise_id: str
+    index: int
+
+
+@app.post("/api/workout/remove-set")
+def workout_remove_set(req: RemoveSetReq) -> dict:
+    """Drop one set by position; removes the exercise if it was its last set."""
+    workouts = STORE.load_workouts(LIB)
+    wl = workouts.get(req.date)
+    if wl:
+        for le in wl.exercises:
+            if le.exercise.id == req.exercise_id:
+                if 0 <= req.index < len(le.sets):
+                    le.sets.pop(req.index)
+                if not le.sets:
+                    wl.exercises.remove(le)
+                break
+    return _save_and_return(workouts, req.date)
+
+
+class RemoveExerciseReq(BaseModel):
+    date: str
+    exercise_id: str
+
+
+@app.post("/api/workout/remove-exercise")
+def workout_remove_exercise(req: RemoveExerciseReq) -> dict:
+    workouts = STORE.load_workouts(LIB)
+    wl = workouts.get(req.date)
+    if wl:
+        wl.exercises = [le for le in wl.exercises if le.exercise.id != req.exercise_id]
+    return _save_and_return(workouts, req.date)
+
+
+@app.get("/api/exercise/last")
+def exercise_last(id: str, before: str = "") -> dict:
+    """The most recent prior session for this movement — the 'beat your logbook'
+    reference behind progressive overload. `before` excludes the current day."""
+    workouts = STORE.load_workouts(LIB)
+    dates = sorted(d for d in workouts if not before or d < before)
+    for d in reversed(dates):
+        for le in workouts[d].exercises:
+            if le.exercise.id == id:
+                return {"exists": True, "date": d, "volume": le.total_volume,
+                        "sets": [{"reps": s.reps, "weight": s.weight} for s in le.sets]}
+    return {"exists": False}
+
+
 @app.get("/api/workout/{date}")
 def get_workout(date: str) -> dict:
     workouts = STORE.load_workouts(LIB)
@@ -360,9 +634,12 @@ def workout_history(days: int = 30) -> list[dict]:
 
 
 def main() -> None:
+    import os
+
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    # Honour $PORT (preview harness assigns one; Render/most hosts set it too).
+    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("PORT", "8000")))
 
 
 if __name__ == "__main__":

@@ -200,6 +200,42 @@ def test_recommender_varies_foods_across_meals():
     assert len(set(proteins)) >= 2, "recommender repeated the same protein every meal"
 
 
+def _plan_ids(rec):
+    return [pf.item.id for meal in rec.meals for pf in meal.plan.foods]
+
+
+def test_recommender_seed_makes_regenerate_reproducible_and_variable():
+    # No seed = deterministic (same plate twice); same seed = reproducible.
+    assert _plan_ids(recommend_day(PANTRY, TARGETS, meals=3)) \
+        == _plan_ids(recommend_day(PANTRY, TARGETS, meals=3))
+    assert _plan_ids(recommend_day(PANTRY, TARGETS, meals=3, seed=7)) \
+        == _plan_ids(recommend_day(PANTRY, TARGETS, meals=3, seed=7))
+    # Across many seeds at least one plate differs from the deterministic one,
+    # and every seeded plate still hits the target (variety must not break macros).
+    base = _plan_ids(recommend_day(PANTRY, TARGETS, meals=3))
+    plates = [recommend_day(PANTRY, TARGETS, meals=3, seed=s) for s in range(8)]
+    assert any(_plan_ids(p) != base for p in plates), "seeding never changed the plan"
+    assert all(p.max_pct_error < FEASIBLE_TOL * 100 for p in plates), "a varied plan missed target"
+
+
+def test_recommend_meal_rebuilds_a_single_slot():
+    from bbapp.planner import recommend_meal
+    breakfast = recommend_meal(PANTRY, TARGETS, meals=3, index=0, seed=1)
+    assert breakfast.label == "Breakfast"
+    assert breakfast.plan.feasible, "a regenerated meal must still be solvable"
+    # the per-meal endpoint depends on a seed being reproducible
+    again = recommend_meal(PANTRY, TARGETS, meals=3, index=0, seed=1)
+    assert [pf.item.id for pf in breakfast.plan.foods] \
+        == [pf.item.id for pf in again.plan.foods]
+    assert recommend_meal(PANTRY, TARGETS, meals=3, index=2).label == "Dinner"  # slot label
+    try:
+        recommend_meal(PANTRY, TARGETS, meals=3, index=5)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("index 5 of a 3-meal day should raise")
+
+
 def test_recommender_respects_toggles():
     chicken = PANTRY.find("chicken breast")
     PANTRY.disable(chicken.id)
@@ -251,6 +287,54 @@ def test_flavor_and_family_classification():
     assert family(PANTRY.find("rice white cooked")) == "grain"
     assert family(PANTRY.find("broccoli")) == "vegetable"
     assert family(PANTRY.find("peanut butter")) == "nut"
+
+
+def test_recommender_stays_accurate_for_small_users_and_many_meals():
+    """Regression: fixed role floors used to dominate small meals — a 60 kg user
+    on 5 meals got a day 32% over on protein (the 40 g whey floor alone exceeded
+    a snack's entire protein share; floors can only push UP). `_lower_bounds`
+    now caps each floor to a share of the meal's own macro target."""
+    from bbapp.connect import targets_for_profile
+    cat = Pantry.from_default()
+    for bw in (60.0, 82.0, 100.0):
+        for goal in ("cut", "maintain", "bulk"):
+            for meals in (3, 4, 5):
+                rx = targets_for_profile(bw, goal, "moderate")
+                rec = recommend_day(cat, rx.targets, meals=meals)
+                assert rec.max_pct_error < 8.0, (
+                    f"bw{bw} {goal} meals={meals}: {rec.max_pct_error:.1f}%\n"
+                    + rec.report()
+                )
+
+
+def test_recommendable_set_has_cut_and_species_variety():
+    """Kane's complaint: the curated recommendable list used to have exactly one
+    chicken cut and only two fish species, so 'is that breast or thigh, cod or
+    salmon' had only one real answer either way. Lock in the wider variety."""
+    cat = Pantry.from_default()
+    names = {it.name.lower() for it in cat.recommendable()}
+
+    def has(*words):
+        return [n for n in names if all(w in n for w in words)]
+
+    chicken_cuts = [has("chicken", "breast"), has("chicken", "thigh")]
+    assert all(chicken_cuts), "expected both chicken breast and thigh as recommendable"
+
+    fish_species = [has("salmon"), has("tuna"), has("cod"), has("tilapia")]
+    assert all(fish_species), "expected salmon, tuna, cod and tilapia all present"
+
+    assert has("turkey", "breast"), "expected a lean turkey option"
+    assert has("pork", "tenderloin"), "expected a lean pork option"
+    assert has("shrimp"), "expected a lean seafood option"
+
+    # distinct entries must carry distinct macros (not the same food twice) —
+    # searched within recommendable specifically; the full catalog has enough
+    # similarly-named branded items that a catalog-wide find() isn't reliable here.
+    rec = cat.recommendable()
+    breast = next(it for it in rec if "breast" in it.name.lower() and "chicken" in it.name.lower())
+    thigh = next(it for it in rec if "thigh" in it.name.lower() and "chicken" in it.name.lower())
+    assert breast.id != thigh.id
+    assert abs(breast.fat - thigh.fat) > 1.0, "breast and thigh should differ in fat"
 
 
 def test_recommender_uses_recommendable_and_one_main_per_meal():

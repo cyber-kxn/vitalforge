@@ -23,6 +23,7 @@ the role" so macros stay reachable. The solver never changes.
 
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
 
 import numpy as np
@@ -61,6 +62,12 @@ _OPPOSITE_FLAVOR = {"sweet": "savory", "savory": "sweet"}
 
 # Minimum grams per role so a chosen food shows up as a real portion.
 DEFAULT_ROLE_MINIMUMS: dict[str, float] = {PROTEIN: 40.0, CARB: 40.0, FAT: 5.0, VEG: 80.0}
+# ...but a floor must never dominate a small meal: for a light user on many
+# meals, a fixed 40g whey floor alone can exceed the meal's entire protein
+# target, systematically overshooting the day (the solver can only go UP from
+# a floor). Cap each floor so the food's own-macro contribution at the floor
+# stays within this share of the meal's target for that macro.
+_FLOOR_SHARE_CAP = 0.5
 
 # Variety (don't repeat within a day) applies to the centerpiece roles only — you
 # vary protein/carb across meals, but reusing oil or a vegetable is normal and
@@ -151,11 +158,11 @@ def flavor(item: FoodItem) -> str:
              "peach", "pear", "honey", "jam", "chocolate", "cookie", "vanilla",
              "caramel", "cinnamon", "granola", "corn flake", "cornflake", "raisin",
              "date", "sweet", "dessert", "cocoa", "fruit")
-    savory = ("chicken", "beef", "pork", "fish", "salmon", "tuna", "egg", "broccoli",
-              "spinach", "kale", "bean", "lentil", "tofu", "rice", "potato", "pasta",
-              "cheese", "vegetable", "carrot", "pepper", "tomato", "mushroom", "oil",
-              "avocado", "sausage", "ham", "savory", "savoury", "cod", "onion",
-              "garlic", "pesto")
+    savory = ("chicken", "turkey", "beef", "pork", "fish", "salmon", "tuna", "shrimp",
+              "egg", "broccoli", "spinach", "kale", "bean", "lentil", "tofu", "rice",
+              "potato", "pasta", "cheese", "vegetable", "carrot", "pepper", "tomato",
+              "mushroom", "oil", "avocado", "sausage", "ham", "savory", "savoury",
+              "cod", "onion", "garlic", "pesto")
     if any(k in n for k in sweet):
         return "sweet"
     if any(k in n for k in savory):
@@ -261,15 +268,24 @@ def _score(item: FoodItem, role: str, chosen: list[FoodItem]) -> float:
     return 2.0 * affinity + density
 
 
+# When sampling for variety, how many of the top-ranked candidates to choose among.
+_VARIETY_TOP_K = 4
+
+
 def _select_meal(
     enabled: list[FoodItem],
     kind: str | None,
     template: tuple[str, ...],
     used: set[str],
+    rng: random.Random | None = None,
 ) -> list[FoodItem]:
     """Fill a meal's roles. Protein (the anchor) is chosen first; the rest are scored
     for how well they pair with what's on the plate. Each filter degrades to the
-    wider pool so macros stay reachable."""
+    wider pool so macros stay reachable.
+
+    With no `rng` the best-scored food always wins (deterministic). Given an `rng`,
+    each role is sampled from its top few candidates — same quality of pairing, but a
+    different plate each time, which is what "Regenerate" needs."""
     lean = _MEAL_FLAVOR.get(kind) if kind is not None else None
     chosen: list[FoodItem] = []
     for role in template:
@@ -286,10 +302,31 @@ def _select_meal(
             pool = [f for f in pool if flavor(f) != _OPPOSITE_FLAVOR[lean]] or pool  # flavor
         if role in _VARIETY_ROLES:
             pool = [f for f in pool if f.id not in used] or pool                    # vary protein/carb
-        pick = sorted(pool, key=lambda f: (-_score(f, role, chosen), f.name))[0]
+        ranked = sorted(pool, key=lambda f: (-_score(f, role, chosen), f.name))
+        pick = rng.choice(ranked[:_VARIETY_TOP_K]) if rng is not None else ranked[0]
         used.add(pick.id)
         chosen.append(pick)
     return chosen
+
+
+def _lower_bounds(
+    foods: list[FoodItem], meal_targets: MacroTargets, mins: dict[str, float]
+) -> list[float]:
+    """Per-food gram floors for one meal: the role minimum, capped so the floor's
+    own-macro contribution can't exceed `_FLOOR_SHARE_CAP` of the meal's target
+    for that macro. Veg keeps its full floor (it's low-energy by definition, so
+    it can't dominate anything)."""
+    tgt = {PROTEIN: meal_targets.protein, CARB: meal_targets.carb, FAT: meal_targets.fat}
+    out = []
+    for f in foods:
+        role = role_of(f)
+        floor = mins.get(role, 0.0)
+        if role in tgt and tgt[role] > 0:
+            density = _ROLE_DENSITY[role](f) / 100.0   # g of the macro per g of food
+            if density > 1e-9:
+                floor = min(floor, _FLOOR_SHARE_CAP * tgt[role] / density)
+        out.append(floor)
+    return out
 
 
 @dataclass
@@ -351,6 +388,7 @@ def recommend_day(
     role_minimums: dict[str, float] | None = None,
     disabled_ids: set[str] | None = None,
     max_grams: float = 1000.0,
+    seed: int | None = None,
 ) -> DayRecommendation:
     """Build a `meals`-meal day from the recommendable pantry foods to hit `targets`.
 
@@ -358,9 +396,12 @@ def recommend_day(
     meal draws meal-appropriate, flavor-coherent, well-pairing foods (see
     `_select_meal`), then the same engine build-your-own uses finds the grams.
     `disabled_ids` are toggled-off foods to skip (without mutating the pantry).
+    `seed` turns on variety: a given seed is reproducible, a fresh one each call
+    (what the UI's Regenerate sends) yields a different plate every time.
     """
     if meals < 1:
         raise ValueError("meals must be >= 1")
+    rng = random.Random(seed) if seed is not None else None
     # Auto-generate from curated staples, not the noisy full catalog (which is for
     # search/build-your-own/logging). Fall back to everything if nothing's marked.
     skip = disabled_ids or set()
@@ -381,10 +422,60 @@ def recommend_day(
     for label, mt in zip(labels, meal_targets):
         kind = _meal_kind(label)
         template = _MEAL_TEMPLATES.get(kind, _DEFAULT_TEMPLATE)
-        foods = _select_meal(enabled, kind, template, used)
+        foods = _select_meal(enabled, kind, template, used, rng=rng)
         if not foods:
-            foods = _select_meal(enabled, None, _DEFAULT_TEMPLATE, used)
-        lower = [mins.get(role_of(f), 0.0) for f in foods]
-        plan = build_your_own(foods, mt, lower=lower, max_grams=max_grams)
+            foods = _select_meal(enabled, None, _DEFAULT_TEMPLATE, used, rng=rng)
+        plan = build_your_own(foods, mt, lower=_lower_bounds(foods, mt, mins),
+                              max_grams=max_grams)
         out.append(Meal(label=label, plan=plan))
     return DayRecommendation(targets=targets, meals=out)
+
+
+def recommend_meal(
+    pantry: Pantry,
+    targets: MacroTargets,
+    meals: int,
+    index: int,
+    *,
+    seed: int | None = None,
+    disabled_ids: set[str] | None = None,
+    used_ids: set[str] | None = None,
+    role_minimums: dict[str, float] | None = None,
+    max_grams: float = 1000.0,
+) -> Meal:
+    """Rebuild just one meal slot of a `meals`-meal day — the per-meal Regenerate.
+
+    Mirrors `recommend_day`'s per-meal step (same target split, label, template and
+    build engine), so a single refreshed meal stays consistent with the rest of the
+    day. `used_ids` are the foods already on the other meals' plates, passed in as the
+    "used" set so the refreshed meal still varies its protein/carb from them. A fresh
+    `seed` makes each refresh a different plate.
+    """
+    if meals < 1:
+        raise ValueError("meals must be >= 1")
+    if not 0 <= index < meals:
+        raise ValueError(f"index must be in [0, {meals}), got {index}")
+    rng = random.Random(seed) if seed is not None else None
+    skip = disabled_ids or set()
+    enabled = [f for f in pantry.recommendable() if f.id not in skip]
+    if not enabled:
+        enabled = [f for f in pantry.enabled() if f.id not in skip]
+    if not enabled:
+        raise ValueError("no foods available to build from")
+
+    mins = DEFAULT_ROLE_MINIMUMS if role_minimums is None else role_minimums
+    labels = _labels(meals)
+    weights = [_SNACK_WEIGHT if _meal_kind(lbl) == SNACK else 1.0 for lbl in labels]
+    meal_target = _split_targets(targets, meals, weights)[index]
+
+    label = labels[index]
+    kind = _meal_kind(label)
+    template = _MEAL_TEMPLATES.get(kind, _DEFAULT_TEMPLATE)
+    used = set(used_ids or ())
+    foods = _select_meal(enabled, kind, template, used, rng=rng)
+    if not foods:
+        foods = _select_meal(enabled, None, _DEFAULT_TEMPLATE, used, rng=rng)
+    plan = build_your_own(foods, meal_target,
+                          lower=_lower_bounds(foods, meal_target, mins),
+                          max_grams=max_grams)
+    return Meal(label=label, plan=plan)

@@ -10,12 +10,14 @@ WorkoutLog) the rest of the app already speaks, so callers don't change.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 
 from ..macros import MacroTargets
 from ..planner.log import DayLog, LogBook, Portion
+from ..planner.recipe import Recipe, RecipeIngredient
 from ..training.log import WorkoutLog
 
 DATA = Path(__file__).parent / "data"
@@ -35,6 +37,12 @@ CREATE TABLE IF NOT EXISTS portions (
 CREATE TABLE IF NOT EXISTS workout_sets (
   user_id TEXT NOT NULL, date TEXT NOT NULL, exercise_id TEXT NOT NULL,
   reps INTEGER, weight REAL, seq INTEGER
+);
+CREATE TABLE IF NOT EXISTS recipes (
+  user_id TEXT NOT NULL, id TEXT NOT NULL,
+  name TEXT NOT NULL, instructions TEXT, ingredients TEXT,
+  total_grams REAL, protein REAL, carb REAL, fat REAL, kcal REAL,
+  PRIMARY KEY (user_id, id)
 );
 """
 
@@ -122,3 +130,40 @@ class Store:
                             (user_id, date, le.exercise.id, s.reps, s.weight, seq),
                         )
                         seq += 1
+
+    # -- recipes --------------------------------------------------------------
+    def load_recipes(self, user_id: str = DEFAULT_USER) -> list[Recipe]:
+        with closing(self._conn()) as conn:
+            rows = conn.execute(
+                "SELECT id, name, instructions, ingredients, total_grams, "
+                "protein, carb, fat, kcal FROM recipes WHERE user_id=? ORDER BY name",
+                (user_id,),
+            ).fetchall()
+        out = []
+        for id_, name, instr, ing, total_grams, protein, carb, fat, kcal in rows:
+            ingredients = tuple(RecipeIngredient(**d) for d in json.loads(ing))
+            out.append(Recipe(
+                id=id_, name=name, ingredients=ingredients,
+                instructions=tuple(json.loads(instr)), total_grams=total_grams,
+                protein=protein, carb=carb, fat=fat, kcal=kcal,
+            ))
+        return out
+
+    def save_recipe(self, recipe: Recipe, user_id: str = DEFAULT_USER) -> None:
+        ingredients = [
+            {"name": i.name, "grams": i.grams, "food_id": i.food_id}
+            for i in recipe.ingredients
+        ]
+        with closing(self._conn()) as conn, conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO recipes "
+                "(user_id,id,name,instructions,ingredients,total_grams,protein,carb,fat,kcal) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (user_id, recipe.id, recipe.name, json.dumps(list(recipe.instructions)),
+                 json.dumps(ingredients), recipe.total_grams,
+                 recipe.protein, recipe.carb, recipe.fat, recipe.kcal),
+            )
+
+    def delete_recipe(self, recipe_id: str, user_id: str = DEFAULT_USER) -> None:
+        with closing(self._conn()) as conn, conn:
+            conn.execute("DELETE FROM recipes WHERE user_id=? AND id=?", (user_id, recipe_id))

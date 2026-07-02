@@ -10,6 +10,7 @@ MODULES = [
     "bbapp.tests.test_theory",
     "bbapp.tests.test_connect",
     "bbapp.tests.test_web",
+    "bbapp.tests.test_recipe",
 ]
 
 
