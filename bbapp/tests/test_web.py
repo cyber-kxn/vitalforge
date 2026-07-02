@@ -171,6 +171,50 @@ def test_short_name_keeps_cut_species_and_cooking_method():
     assert _short("Bananas, raw") == "Bananas, raw"
 
 
+def test_remove_eaten_entry():
+    """Un-log a fat-fingered portion: removes exactly the indexed entry, and
+    out-of-range indices are a clean 400 (not a crash)."""
+    from fastapi import HTTPException
+    from bbapp.web import app as W
+
+    orig = W.STORE
+    W.STORE = _fresh_store()
+    try:
+        chicken = W.CATALOG.search("chicken breast", limit=1)[0]
+        W.log_plan(W.LogPlanReq(date="2026-06-23", foods=[], protein=100, carb=100, fat=30))
+        W.log_eat(W.EatReq(date="2026-06-23", food_id=chicken.id, grams=500))  # oops
+        W.log_eat(W.EatReq(date="2026-06-23", food_id=chicken.id, grams=150))
+        day = W.remove_eaten(W.RemoveEatenReq(date="2026-06-23", index=0))
+        assert [f["grams"] for f in day["eaten_foods"]] == [150]
+        try:
+            W.remove_eaten(W.RemoveEatenReq(date="2026-06-23", index=5))
+        except HTTPException as e:
+            assert e.status_code == 400
+        else:
+            raise AssertionError("out-of-range index should 400")
+    finally:
+        W.STORE = orig
+
+
+def test_exercise_history_lists_recent_sessions():
+    from bbapp.web import app as W
+
+    orig = W.STORE
+    W.STORE = _fresh_store()
+    try:
+        bench = W.LIB.lookup("bench press").id
+        for date, weight in (("2026-06-10", 60), ("2026-06-12", 62.5), ("2026-06-14", 65)):
+            W.workout_set(W.WorkoutSetReq(date=date, exercise_id=bench, reps=8, weight=weight))
+            W.workout_set(W.WorkoutSetReq(date=date, exercise_id=bench, reps=6, weight=weight + 5))
+        hist = W.exercise_history(bench, before="2026-06-15", limit=2)
+        assert [h["date"] for h in hist] == ["2026-06-14", "2026-06-12"]  # newest first
+        assert hist[0]["top"] == {"reps": 6, "weight": 70}                # heaviest set
+        assert len(hist[0]["sets"]) == 2
+        assert W.exercise_history(bench, before="2026-06-10") == []       # nothing earlier
+    finally:
+        W.STORE = orig
+
+
 def test_pwa_assets_are_complete_and_consistent():
     """The PWA contract: a valid manifest, real PNG icons at the declared paths,
     a root-scoped service worker that never caches /api, and an index.html that

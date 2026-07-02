@@ -730,8 +730,8 @@ async function loadLog(){
   loadRecipes();
 }
 function renderQuickAdd(){
-  $('#quickAdd').innerHTML = FOODS.slice(0,10).map(f=>`<button class="pill" data-id="${f.id}" data-g="${f.id.includes('whey')||f.protein>60?30:100}" title="${f.name}"><span class="p" style="background:${f.protein>=f.carb&&f.protein>=f.fat?'var(--protein)':f.carb>=f.fat?'var(--carb)':'var(--fat)'}"></span>${f.short}</button>`).join('');
-  $('#quickAdd').querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>eatFood(p.dataset.id,+p.dataset.g,p.textContent.trim())));
+  $('#quickAdd').innerHTML = FOODS.slice(0,10).map((f,i)=>`<button class="pill" data-i="${i}" title="${f.name}"><span class="p" style="background:${f.protein>=f.carb&&f.protein>=f.fat?'var(--protein)':f.carb>=f.fat?'var(--carb)':'var(--fat)'}"></span>${f.short}</button>`).join('');
+  $('#quickAdd').querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>openLogSheet(FOODS[+p.dataset.i])));
 }
 $('#foodSearch').addEventListener('input',e=>{ clearTimeout(logTimer); logTimer=setTimeout(()=>searchFoods(e.target.value),220); });
 async function searchFoods(q){
@@ -740,29 +740,66 @@ async function searchFoods(q){
   const box=$('#recentCard');
   $('#recentHead').textContent = 'Results';
   box.innerHTML = res.length ? res.map(f=>foodRow(f)).join('') : '<div class="empty">No matches.</div>';
-  box.querySelectorAll('.food-row').forEach(r=>r.addEventListener('click',()=>{ const g=r.dataset.serv>0?+r.dataset.serv:100; eatFood(r.dataset.id,g,r.dataset.name); }));
+  box.querySelectorAll('.food-row').forEach((r,i)=>r.addEventListener('click',()=>openLogSheet(res[i])));
 }
 function foodRow(f){
   const max=Math.max(f.protein,f.carb,f.fat,1);
   const bars=[['protein',f.protein],['carb',f.carb],['fat',f.fat]].map(([k,v])=>`<i style="width:${Math.max(8,v/max*46)}px;background:${MAC[k]}"></i>`).join('');
-  return `<div class="food-row" data-id="${f.id}" data-name="${f.short}" data-serv="100">
+  return `<div class="food-row">
     <div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11h14l-1 9H6z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <div style="min-width:0"><div class="n" title="${f.name}">${f.short}</div><div class="sub num">${f.kcal} kcal · ${f.protein}P ${f.carb}C ${f.fat}F /100g</div><div class="macbars">${bars}</div></div>
     <div class="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div>`;
 }
+/* portion picker: choose grams (serving-size default) with a live macro preview */
+function openLogSheet(f){
+  if(!f) return;
+  const sheet=el('div','sheet-wrap'); document.body.appendChild(sheet);
+  const close=()=>{ sheet.classList.remove('open'); setTimeout(()=>sheet.remove(),260); };
+  sheet.innerHTML=`<div class="sheet-bg"></div>
+    <div class="sheet">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head"><div><div class="eyebrow" style="color:var(--teal-deep)">Log food</div>
+        <h3 style="margin-top:2px" title="${f.name}">${f.short}</h3></div>
+        <button class="sheet-x" aria-label="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="mt-grid" id="lsPreview"></div>
+      <div style="margin-top:14px"><label class="lab">How much? (grams)</label>${stepper('lsGrams', f.serving||100, 10, 1)}</div>
+      <div class="sheet-actions"><button class="btn" id="lsLog">Log it</button></div>
+    </div>`;
+  const preview=()=>{ const g=(+$('#lsGrams').value||0)/100;
+    const t=[['Calories',Math.round(f.kcal*g),'',''],['Protein',Math.round(f.protein*g*10)/10,'g','var(--protein)'],
+      ['Carbs',Math.round(f.carb*g*10)/10,'g','var(--carb)'],['Fat',Math.round(f.fat*g*10)/10,'g','var(--fat)']];
+    $('#lsPreview').innerHTML=t.map(([l,v,u,c])=>`<div class="mt-tile"><div class="mt-v num" style="${c?`color:${c}`:''}">${v}${u}</div><div class="mt-l">${l}</div></div>`).join(''); };
+  preview();
+  sheet.addEventListener('click',e=>{ if(e.target.closest('.stepper button')) preview(); });
+  sheet.querySelector('#lsGrams').addEventListener('input',preview);
+  sheet.querySelector('.sheet-bg').addEventListener('click',close);
+  sheet.querySelector('.sheet-x').addEventListener('click',close);
+  sheet.querySelector('#lsLog').addEventListener('click', async()=>{
+    const g=+$('#lsGrams').value||0;
+    if(g<=0){ toast('Enter the grams first'); return; }
+    if(await eatFood(f.id,g,f.short)) close();
+  });
+  requestAnimationFrame(()=>sheet.classList.add('open'));
+}
 async function eatFood(id,grams,name){
   if(!TARGET){ toast('Set up your day on Home first'); document.querySelector('.tab[data-tab="home"]').click(); return false; }
   try{ const d=await api('/api/log/eat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,food_id:id,grams})});
-    EATEN=d.eaten; buzz(); toast(`Logged ${name||'food'} (${grams} g)`); loadRecent(); return true;
+    EATEN=d.eaten; buzz(); toast(`Logged ${name||'food'} (${grams} g)`); loadRecent(); loadStreak(); return true;
   }catch(e){ toast(e.message); return false; }
 }
 async function loadRecent(){
   $('#recentHead').textContent='Recent';
   try{ const d=await api('/api/today'); const box=$('#recentCard');
     if(!d.has_plan || !d.eaten_foods || !d.eaten_foods.length){ box.innerHTML='<div class="empty">Nothing logged yet today.</div>'; return; }
-    box.innerHTML = d.eaten_foods.slice().reverse().map(f=>`<div class="food-row"><div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11h14l-1 9H6z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    const n=d.eaten_foods.length;   // rows render newest-first; map back to log order
+    box.innerHTML = d.eaten_foods.slice().reverse().map((f,i)=>`<div class="food-row"><div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11h14l-1 9H6z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
       <div><div class="n" title="${f.name}">${f.short}</div><div class="sub num">${f.grams} g</div></div>
-      <div class="meta num" style="margin-left:auto;font-weight:800;color:var(--teal-deep)">✓</div></div>`).join('');
+      <button class="setx" data-idx="${n-1-i}" aria-label="remove entry" style="margin-left:auto;width:26px;height:26px;font-size:17px">×</button></div>`).join('');
+    box.querySelectorAll('.setx').forEach(b=>b.addEventListener('click', async()=>{
+      try{ const day=await api('/api/log/remove-eaten',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:today,index:+b.dataset.idx})});
+        EATEN=day.eaten; toast('Entry removed'); loadRecent();
+      }catch(e){ toast(e.message); }
+    }));
   }catch(e){}
 }
 
@@ -1020,14 +1057,15 @@ document.addEventListener('click', e=>{
 });
 
 async function openExercise(id){
-  const [ex, last] = await Promise.all([
+  const [ex, hist] = await Promise.all([
     api('/api/exercise?id='+encodeURIComponent(id)),
-    api('/api/exercise/last?id='+encodeURIComponent(id)+'&before='+TRAIN_DATE).catch(()=>({exists:false})),
+    api('/api/exercise/history?id='+encodeURIComponent(id)+'&before='+TRAIN_DATE+'&limit=5').catch(()=>[]),
   ]);
+  const last = hist[0] || null;
   const meta=[ex.mechanic,ex.equipment,ex.level].filter(Boolean).join(' · ');
   const bodyweight = !ex.equipment || /body only|none/i.test(ex.equipment);
   // Prefill the steppers from last session's final set (beat your logbook); else smart defaults.
-  const ref = last.exists && last.sets.length ? last.sets[last.sets.length-1] : null;
+  const ref = last && last.sets.length ? last.sets[last.sets.length-1] : null;
   const defReps = ref ? ref.reps : 8;
   const defWeight = ref ? ref.weight : (bodyweight ? 0 : 60);
   const diagram = (ex.images&&ex.images.length)
@@ -1037,11 +1075,18 @@ async function openExercise(id){
          <div class="frame-dots"><i class="on"></i><i></i></div></div>` : '';
   const muscles = ex.primary.map(m=>`<span class="mtag prim">${m}</span>`).join('')
     + ex.secondary.map(m=>`<span class="mtag sec">${m}</span>`).join('');
-  const lastDate = new Date(last.date+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  const fmtShort = d => new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
   const lastCard = ref ? `<div class="lastsesh">
-      <div style="min-width:0"><div class="ls-lbl">Last session · ${lastDate}</div>
+      <div style="min-width:0"><div class="ls-lbl">Last session · ${fmtShort(last.date)}</div>
         <div class="ls-sets num">${last.sets.map(s=>s.reps+'×'+s.weight).join('  ·  ')}</div></div>
       <div class="ls-beat">Beat it 💪</div></div>` : '';
+  const histCard = hist.length>1 ? `<div class="card">
+      <div class="eyebrow" style="color:var(--slate)">Recent sessions</div>
+      ${hist.map(h=>`<div class="feed-item">
+        <div style="min-width:0"><div class="t" style="font-size:13px">${fmtShort(h.date)}</div>
+          <div class="s num">${h.sets.map(s=>s.reps+'×'+s.weight).join(' · ')}</div></div>
+        <div class="meta num">${h.top.reps}×${h.top.weight}<small>top set · vol ${Math.round(h.volume).toLocaleString()}</small></div></div>`).join('')}
+    </div>` : '';
   const theoryChips = (ex.theory&&ex.theory.length) ? `
     <div class="eyebrow" style="margin-top:16px;color:var(--slate)">Why this matters</div>
     <div class="why-chips">${ex.theory.map(t=>`<button class="why-chip" data-topic="${t.id}">${t.title}
@@ -1062,6 +1107,8 @@ async function openExercise(id){
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Add set</button>
       <div class="sets" id="setsBox"></div>
     </div>
+
+    ${histCard}
 
     <div class="card">
       <h3 style="margin-bottom:3px">${ex.name}</h3>
@@ -1162,13 +1209,13 @@ async function loadProgress(){
  try {
   const [hist, wk] = await Promise.all([api('/api/history?days=14'), api('/api/workout-history?days=14')]);
   const daysLogged = hist.length, volTotal = wk.reduce((a,d)=>a+d.volume,0);
-  let streak=0; const set=new Set(hist.filter(h=>h.eaten.kcal>0).map(h=>h.date));
-  for(let i=0;;i++){ const dt=new Date(); dt.setDate(dt.getDate()-i); if(set.has(localDate(dt))) streak++; else break; }
+  const set=new Set(hist.filter(h=>h.eaten.kcal>0).map(h=>h.date));
+  const streak=countStreak(set);
   $('#progressBody').innerHTML = `
     <div class="card"><div class="sect-head" style="margin:0 0 4px"><h3>Calories — last 14 days</h3></div>
       ${barChart(hist)}<div class="legend"><span><i style="background:var(--teal)"></i>Eaten</span><span><i style="background:var(--line-2)"></i>Target</span></div></div>
     <div class="card"><div class="sect-head" style="margin:0 0 8px"><h3>Training volume</h3></div>
-      ${wk.length? lineChart(wk.map(d=>d.volume)) : '<div class="empty">Log a workout to see your trend.</div>'}</div>
+      ${wk.length? lineChart(wk.map(d=>d.volume), wk.map(d=>d.date)) : '<div class="empty">Log a workout to see your trend.</div>'}</div>
     <div class="sect-head"><h3>Achievements</h3></div>
     <div class="badges">
       ${badge(true,'','flame',streak,'Day streak')}
@@ -1186,6 +1233,8 @@ function badge(unlocked,_e,kind,n,label){
   return `<div class="badge ${unlocked?'':'locked'}"><div class="bi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>
     <div class="bn num">${n}</div><div class="bl">${label}</div></div>`;
 }
+const AXIS_TXT='font-size="9" font-weight="600" fill="#94A3B8" font-family="Inter,sans-serif"';
+const dShort = d => new Date(d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'});
 function barChart(hist){
   const w=360,h=150,pad=18, n=Math.max(hist.length,1);
   const maxV=Math.max(...hist.map(d=>Math.max(d.eaten.kcal,d.target.kcal)),1);
@@ -1193,18 +1242,25 @@ function barChart(hist){
   let bars='';
   hist.forEach((d,i)=>{ const x=pad+i*gap+gap*0.22;
     const te=(h-pad-14)*(d.eaten.kcal/maxV), tt=(h-pad-14)*(d.target.kcal/maxV);
-    bars+=`<rect x="${x}" y="${h-14-tt}" width="${bw}" height="${tt}" rx="2" fill="#E2E8F0"/>`;
-    bars+=`<rect x="${x}" y="${h-14-te}" width="${bw}" height="${te}" rx="2" fill="url(#bg2)"/>`; });
-  return `<svg class="chart" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>${bars}</svg>`;
+    bars+=`<rect x="${x}" y="${h-14-tt}" width="${bw}" height="${tt}" rx="2" fill="#E2E8F0"><title>${dShort(d.date)}: target ${d.target.kcal} kcal</title></rect>`;
+    bars+=`<rect x="${x}" y="${h-14-te}" width="${bw}" height="${te}" rx="2" fill="url(#bg2)"><title>${dShort(d.date)}: eaten ${d.eaten.kcal} kcal</title></rect>`; });
+  const axis=`<line x1="${pad}" y1="${h-14-(h-pad-14)}" x2="${w-pad}" y2="${h-14-(h-pad-14)}" stroke="#EEF2F6" stroke-dasharray="3 4"/>
+    <text x="${pad}" y="${h-18-(h-pad-14)}" ${AXIS_TXT}>${Math.round(maxV).toLocaleString()} kcal</text>
+    <text x="${pad}" y="${h-2}" ${AXIS_TXT}>${hist.length?dShort(hist[0].date):''}</text>
+    <text x="${w-pad}" y="${h-2}" text-anchor="end" ${AXIS_TXT}>${hist.length?dShort(hist[hist.length-1].date):''}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>${bars}${axis}</svg>`;
 }
-function lineChart(vals){
+function lineChart(vals, dates){
   const w=360,h=150,pad=18, n=vals.length, max=Math.max(...vals,1), min=Math.min(...vals,0);
   const X=i=>pad+(w-2*pad)*(n>1?i/(n-1):.5), Y=v=>h-pad-(h-2*pad)*((v-min)/((max-min)||1));
   const pts=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
   const area=`${pad},${h-pad} ${pts} ${w-pad},${h-pad}`;
-  const dots=vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#06B6D4"/>`).join('');
+  const dots=vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#06B6D4"><title>${dates&&dates[i]?dShort(dates[i])+': ':''}${Math.round(v).toLocaleString()} volume</title></circle>`).join('');
+  const axis=`<text x="${pad}" y="${Math.max(Y(max)-6,9)}" ${AXIS_TXT}>${Math.round(max).toLocaleString()} vol</text>
+    ${dates&&dates.length?`<text x="${pad}" y="${h-2}" ${AXIS_TXT}>${dShort(dates[0])}</text>
+    <text x="${w-pad}" y="${h-2}" text-anchor="end" ${AXIS_TXT}>${dShort(dates[dates.length-1])}</text>`:''}`;
   return `<svg class="chart" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,211,238,.25)"/><stop offset="1" stop-color="rgba(34,211,238,0)"/></linearGradient></defs>
-    <polygon points="${area}" fill="url(#ar)"/><polyline points="${pts}" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+    <polygon points="${area}" fill="url(#ar)"/><polyline points="${pts}" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${axis}</svg>`;
 }
 
 /* ---------------- PROFILE ---------------- */
@@ -1250,9 +1306,16 @@ async function loadProfile(){
 }
 
 /* streak in header */
+function countStreak(loggedDates){
+  // A streak isn't broken by a day that's still in progress: if today has no
+  // log yet, count back from yesterday instead of showing 0 every morning.
+  let s=0, i=loggedDates.has(today)?0:1;
+  for(;;i++){ const dt=new Date(); dt.setDate(dt.getDate()-i); if(loggedDates.has(localDate(dt))) s++; else break; }
+  return s;
+}
 async function loadStreak(){
   try{ const hist=await api('/api/history?days=30'); const set=new Set(hist.filter(h=>h.eaten.kcal>0).map(h=>h.date));
-    let s=0; for(let i=0;;i++){ const dt=new Date(); dt.setDate(dt.getDate()-i); if(set.has(localDate(dt))) s++; else break; }
+    const s=countStreak(set);
     $('#streakN').textContent = s+' day'+(s===1?'':'s'); }catch(e){ $('#streakN').textContent='0 days'; }
 }
 

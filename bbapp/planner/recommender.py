@@ -154,6 +154,11 @@ def flavor(item: FoodItem) -> str:
     out of a yogurt breakfast. Neutral foods (oats, plain dairy, oil, nuts) go with
     either."""
     n = item.name.lower()
+    # "Sweet potato" is a savory staple despite the word — without this it gets
+    # banned from every savory meal and the recommender falls back to
+    # protein-heavy carbs (bread) that contaminate the day's protein total.
+    if "sweet potato" in n or "sweetcorn" in n or "sweet corn" in n:
+        return "savory"
     sweet = ("banana", "berry", "berries", "apple", "orange", "grape", "mango",
              "peach", "pear", "honey", "jam", "chocolate", "cookie", "vanilla",
              "caramel", "cinnamon", "granola", "corn flake", "cornflake", "raisin",

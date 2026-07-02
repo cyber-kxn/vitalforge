@@ -283,6 +283,8 @@ def test_flavor_and_family_classification():
     assert flavor(PANTRY.find("banana")) == "sweet"
     assert flavor(PANTRY.find("chicken breast")) == "savory"
     assert flavor(PANTRY.find("oats")) == "neutral"
+    # regression: the word "sweet" must not ban sweet potato from savory dinners
+    assert flavor(PANTRY.find("sweet potato")) == "savory"
     assert family(PANTRY.find("salmon")) == "fish"
     assert family(PANTRY.find("rice white cooked")) == "grain"
     assert family(PANTRY.find("broccoli")) == "vegetable"
@@ -301,7 +303,8 @@ def test_recommender_stays_accurate_for_small_users_and_many_meals():
             for meals in (3, 4, 5):
                 rx = targets_for_profile(bw, goal, "moderate")
                 rec = recommend_day(cat, rx.targets, meals=meals)
-                assert rec.max_pct_error < 8.0, (
+                # measured worst after the floor-cap + sweet-potato fixes: 5.6%
+                assert rec.max_pct_error < 6.5, (
                     f"bw{bw} {goal} meals={meals}: {rec.max_pct_error:.1f}%\n"
                     + rec.report()
                 )

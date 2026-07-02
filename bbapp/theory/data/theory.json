@@ -62,5 +62,101 @@
     "body": "Each meal triggers a burst of muscle protein synthesis up to a point, so dividing your daily protein into 3–5 feedings of about 0.4 g/kg gives a small edge over very uneven distribution. It's a minor optimisation — hitting your daily total is what matters most — but it's an easy one to apply when you're already planning meals.",
     "tags": ["protein", "nutrition", "timing"],
     "related": ["protein-intake"]
+  },
+  {
+    "id": "effort-rir",
+    "title": "Training Effort (Reps in Reserve)",
+    "summary": "Sets only build muscle when taken close to failure — about 0–3 reps left in the tank.",
+    "body": "Reps in reserve (RIR) is how many more reps you could have done when you racked the weight. Most productive hypertrophy sets sit at 0–3 RIR: close enough to failure to recruit the big motor units, far enough to keep form and recover between sets. Chronically stopping at 5+ RIR is the most common reason a program that looks good on paper doesn't grow anything. Judge it honestly — most lifters overestimate how close to failure they are until they occasionally test a true max-rep set.",
+    "tags": ["training", "hypertrophy", "effort", "reps"],
+    "related": ["hypertrophy-rep-ranges", "progressive-overload"]
+  },
+  {
+    "id": "warmup",
+    "title": "Warming Up",
+    "summary": "A few ramp-up sets of the first exercise beat long generic warm-ups — prepare the movement, not just the body.",
+    "body": "The goal of a warm-up is to be ready for your first hard set, not to burn energy. Five minutes of easy cardio to raise temperature, then ramp the first exercise itself: something like bar × 10, 40% × 6, 60% × 4, 80% × 2, then your working weight. Later exercises for the same muscles need only one or two feeler sets. Long static-stretching sessions before lifting don't reduce injury risk and can temporarily reduce force output.",
+    "tags": ["training", "warmup", "injury-prevention"],
+    "related": ["effort-rir"]
+  },
+  {
+    "id": "plateaus-deloads",
+    "title": "Plateaus and Deloads",
+    "summary": "When progress stalls for weeks, reduce volume or load for a week — recovery, not more grinding, restarts progress.",
+    "body": "Stalling for a session or two is noise; stalling for 3+ weeks with good sleep and food is a signal. A deload — about a week at 50–60% of your usual volume or load — dissipates accumulated fatigue so fitness can show again. If plateaus keep recurring, look at the basics in order: sleep, calories (are you eating enough to grow?), effort (are your sets actually 0–3 RIR?), then program volume. Changing exercises constantly is the least effective fix.",
+    "tags": ["training", "progression", "recovery", "deload"],
+    "related": ["progressive-overload", "recovery-sleep", "training-volume"]
+  },
+  {
+    "id": "cardio-for-lifters",
+    "title": "Cardio for Lifters",
+    "summary": "Moderate cardio supports recovery, heart health and appetite control without eating your gains.",
+    "body": "Cardio doesn't kill muscle at sensible doses — 2–4 easy-to-moderate sessions of 20–40 minutes a week improves work capacity, recovery between sets, and health markers, with negligible interference. Keep hard cardio away from hard leg sessions where you can, and prefer low-impact modes (incline walking, cycling) when training volume is high. On a cut, cardio is a tool to widen the calorie deficit without dropping food even lower.",
+    "tags": ["training", "cardio", "recovery"],
+    "related": ["recovery-sleep", "energy-balance"]
+  },
+  {
+    "id": "free-weights-vs-machines",
+    "title": "Free Weights vs Machines",
+    "summary": "Both build muscle; free weights train more stability, machines isolate with less setup and risk near failure.",
+    "body": "For hypertrophy the stimulus is tension on the target muscle taken close to failure — barbells, dumbbells, cables and machines can all deliver it. Free weights add stabiliser demand and load the movement pattern; machines let you push safely to failure without a spotter and are excellent late in a session when fatigue makes free-weight form degrade. A practical split: compound free-weight work early, machine and cable work to finish. Pick the tool that lets you load the muscle hardest with joints that feel good.",
+    "tags": ["training", "exercise-selection", "compound", "isolation"],
+    "related": ["compound-vs-isolation", "exercise-order"]
+  },
+  {
+    "id": "exercise-order",
+    "title": "Exercise Order",
+    "summary": "Do what matters most first — performance drops through a session, so priorities go early.",
+    "body": "Strength and focus are highest at the start of a session, so put the lift you most want to progress first — usually the heaviest compound. Muscles trained first receive the best stimulus; a lagging muscle can jump the queue even ahead of a bigger lift. Supersetting non-competing exercises (e.g. curls with triceps pushdowns) saves time without hurting performance, but avoid pairing anything with your main compound while you're still progressing it.",
+    "tags": ["training", "exercise-selection", "programming"],
+    "related": ["free-weights-vs-machines", "compound-vs-isolation"]
+  },
+  {
+    "id": "creatine",
+    "title": "Creatine",
+    "summary": "3–5 g of creatine monohydrate daily is the best-evidenced supplement in sport: a few percent more reps, slightly faster gains.",
+    "body": "Creatine tops up the phosphocreatine your muscles use for short, hard efforts, reliably adding a rep or two on heavy sets — which compounds into more muscle over months. Plain monohydrate, 3–5 g every day (training or not), no loading phase needed, timing irrelevant. Expect 1–2 kg of quick water weight inside the muscle — that's normal, not fat. Decades of research show it's safe for healthy people; fancier forms cost more and work no better.",
+    "tags": ["nutrition", "supplements", "strength"],
+    "related": ["protein-intake"]
+  },
+  {
+    "id": "caffeine",
+    "title": "Caffeine and Training",
+    "summary": "2–4 mg/kg of caffeine 30–60 minutes before training reliably adds a little strength, endurance and drive.",
+    "body": "Caffeine is the only pre-workout ingredient with large, consistent evidence: roughly 2–4 mg per kg of bodyweight (a strong coffee or two for most people) taken 30–60 minutes before training measurably improves reps to failure and perceived effort. Tolerance builds, so save it for the sessions that matter rather than every day, and cut it off 8+ hours before bed — trading sleep for a pre-workout is a badly losing swap.",
+    "tags": ["nutrition", "supplements", "timing"],
+    "related": ["recovery-sleep", "nutrient-timing"]
+  },
+  {
+    "id": "hydration",
+    "title": "Hydration",
+    "summary": "Even mild dehydration costs reps; drink through the day and keep water at hand while training.",
+    "body": "A 2% drop in body water measurably reduces training performance and makes effort feel harder. You don't need formulas: pale-yellow urine and a water bottle through the session cover it for most lifters — roughly 2–3 litres a day plus what you sweat out training. Salt matters too if you sweat heavily or eat mostly whole foods; a pinch more salt on food beats cramping mid-set.",
+    "tags": ["nutrition", "hydration", "recovery"],
+    "related": ["recovery-sleep"]
+  },
+  {
+    "id": "nutrient-timing",
+    "title": "Eating Around Training",
+    "summary": "A protein + carb meal 1–3 hours before and again after training covers everything the 'anabolic window' ever promised.",
+    "body": "Total daily intake dwarfs timing, but training fed beats training empty for most people: a normal meal with protein and carbs 1–3 hours before supports performance, and another within a few hours after supports recovery. The post-workout 'anabolic window' is hours wide, not minutes — no need to sprint for a shake. If you train fasted by preference, just make sure the day's protein still lands.",
+    "tags": ["nutrition", "timing", "protein", "carbs"],
+    "related": ["protein-distribution", "protein-intake"]
+  },
+  {
+    "id": "fiber-micros",
+    "title": "Fibre and Micronutrients",
+    "summary": "Vegetables, fruit and whole grains aren't garnish — they run digestion, recovery and appetite control.",
+    "body": "Aim for roughly 25–40 g of fibre a day from vegetables, fruit, legumes and whole grains. It keeps digestion regular under high food volumes, blunts hunger on a cut, and carries the micronutrients (iron, magnesium, potassium, vitamins) that hard training quietly drains. A simple heuristic that needs no tracking: a fist of vegetables or fruit at most meals. If your diet is mostly shakes and white rice, this is the first upgrade to make.",
+    "tags": ["nutrition", "fiber", "health"],
+    "related": ["energy-balance"]
+  },
+  {
+    "id": "alcohol",
+    "title": "Alcohol and Gains",
+    "summary": "Occasional moderate drinking won't erase progress; regular heavy drinking blunts muscle growth, sleep and recovery.",
+    "body": "Alcohol carries 7 kcal per gram that satisfies nothing, suppresses muscle protein synthesis at high doses, and reliably wrecks sleep quality the night you drink. A couple of drinks now and then is compatible with steady progress — plan them into the day's calories. Frequent heavy sessions are one of the few lifestyle factors that measurably hold back both fat loss and muscle gain at the same time.",
+    "tags": ["nutrition", "calories", "recovery"],
+    "related": ["energy-balance", "recovery-sleep"]
   }
 ]

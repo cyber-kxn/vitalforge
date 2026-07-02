@@ -148,6 +148,7 @@ def _food_json(item) -> dict:
         "carb": round(item.carb, 1),
         "fat": round(item.fat, 1),
         "kcal": round(item.kcal),
+        "serving": round(item.typical_serving_g),   # sensible default grams to log
     }
 
 
@@ -493,6 +494,25 @@ def log_eat(req: EatReq) -> dict:
     return _day_json(book.days[req.date])
 
 
+class RemoveEatenReq(BaseModel):
+    date: str
+    index: int          # position in the day's eaten list
+
+
+@app.post("/api/log/remove-eaten")
+def remove_eaten(req: RemoveEatenReq) -> dict:
+    """Un-log one eaten entry (a fat-fingered portion shouldn't wreck the day)."""
+    book = STORE.load_logbook()
+    if req.date not in book.days:
+        raise HTTPException(400, "nothing logged for this day")
+    day = book.days[req.date]
+    if not 0 <= req.index < len(day.eaten):
+        raise HTTPException(400, f"no eaten entry at index {req.index}")
+    day.eaten.pop(req.index)
+    STORE.save_logbook(book)
+    return _day_json(day)
+
+
 class DateReq(BaseModel):
     date: str
 
@@ -591,6 +611,26 @@ def workout_remove_exercise(req: RemoveExerciseReq) -> dict:
     if wl:
         wl.exercises = [le for le in wl.exercises if le.exercise.id != req.exercise_id]
     return _save_and_return(workouts, req.date)
+
+
+@app.get("/api/exercise/history")
+def exercise_history(id: str, before: str = "", limit: int = 5) -> list[dict]:
+    """The movement's recent sessions (newest first): sets, top set, volume —
+    the progression context a lifter wants next to the add-set card."""
+    workouts = STORE.load_workouts(LIB)
+    out = []
+    for d in sorted((d for d in workouts if not before or d < before), reverse=True):
+        for le in workouts[d].exercises:
+            if le.exercise.id == id and le.sets:
+                top = le.top_set
+                out.append({
+                    "date": d, "volume": le.total_volume,
+                    "sets": [{"reps": s.reps, "weight": s.weight} for s in le.sets],
+                    "top": {"reps": top.reps, "weight": top.weight},
+                })
+        if len(out) >= limit:
+            break
+    return out[:limit]
 
 
 @app.get("/api/exercise/last")
