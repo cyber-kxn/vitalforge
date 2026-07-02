@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bbapp",
+      "runtimeExecutable": "C:\\Users\\Kane\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "runtimeArgs": ["-m", "bbapp.web"],
+      "port": 8000,
+      "autoPort": true,
+      "env": { "PYTHONPATH": "." }
+    }
+  ]
+}

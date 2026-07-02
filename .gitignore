@@ -5,3 +5,6 @@ venv/
 
 # Runtime state written by the web app (not source).
 bbapp/web/data/*.db
+
+# Per-session scratch (assistant handoff notes).
+HANDOFF.md
