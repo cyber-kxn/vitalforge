@@ -3,7 +3,7 @@
 # the rest. (Equivalent one-liners exist for Railway/Fly — see the README.)
 services:
   - type: web
-    name: bbapp
+    name: vitalforge
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
