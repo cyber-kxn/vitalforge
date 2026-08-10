@@ -8,3 +8,7 @@ bbapp/web/data/*.db
 
 # Per-session scratch (assistant handoff notes).
 HANDOFF.md
+
+# Personal documents (contain contact details) - this repo is public.
+cv.txt
+cover_letter.txt
